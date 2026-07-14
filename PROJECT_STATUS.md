@@ -5,9 +5,9 @@
 
 ## Current position
 
-- **Current phase:** Phase 1 complete
-- **Next delivery:** Step 16 — Define UrduGo design tokens
-- **Next phase:** Phase 2 — Build the visual and accessibility foundations
+- **Current phase:** Phase 2 active
+- **Current review:** Step 16 — UrduGo design tokens
+- **Next delivery:** Step 17 — Add the application background and page container
 - **Blocked:** No
 
 ## Phase status
@@ -16,7 +16,7 @@
 | -------------------------------------------- | ------------: | -------- |
 | 0 — Build contract                           |           1–5 | Accepted |
 | 1 — Application foundation                   |          6–15 | Accepted |
-| 2 — Visual and accessibility foundations     |         16–26 | Pending  |
+| 2 — Visual and accessibility foundations     |         16–26 | Active   |
 | 3 — Supabase and database safety             |         27–38 | Pending  |
 | 4 — Authentication                           |         39–47 | Pending  |
 | 5 — Onboarding                               |         48–55 | Pending  |
@@ -45,8 +45,9 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |       3 | Accepted | `ACCEPTANCE_CRITERIA.md`, section A                   |
 |       4 | Accepted | `ACCEPTANCE_CRITERIA.md`, section B                   |
 |       5 | Accepted | This status ledger                                    |
-|    6–15 | Accepted | Application foundation and protected Vercel preview verified |
-|  16–212 | Pending  | Implement sequentially under their phase gates        |
+|    6–15 | Accepted | Application foundation and Vercel deployment verified |
+|       16 | Active   | `src/app/globals.css`; awaiting review                 |
+|   17–212 | Pending  | Implement sequentially under their phase gates        |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions

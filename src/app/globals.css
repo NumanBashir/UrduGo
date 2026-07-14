@@ -1,23 +1,170 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f7faf8;
-  --foreground: #17211b;
-}
+/*
+ * UrduGo design tokens
+ *
+ * Primitive tokens describe the visual language. Semantic aliases describe
+ * intent so components do not need to know exact palette values.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
+  /* Pakistan-inspired brand green */
+  --color-brand-50: #effaf3;
+  --color-brand-100: #d9f2e2;
+  --color-brand-200: #b6e3c8;
+  --color-brand-300: #83cea5;
+  --color-brand-400: #4fb481;
+  --color-brand-500: #279465;
+  --color-brand-600: #16764f;
+  --color-brand-700: #105f41;
+  --color-brand-800: #0d4c35;
+  --color-brand-900: #0b3f2e;
+  --color-brand-950: #05241a;
+
+  /* Green-tinted neutrals keep the interface warm without reducing clarity. */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f7faf8;
+  --color-neutral-100: #eef3f0;
+  --color-neutral-200: #dce6df;
+  --color-neutral-300: #c1d0c6;
+  --color-neutral-400: #91a79a;
+  --color-neutral-500: #6b8275;
+  --color-neutral-600: #4d6256;
+  --color-neutral-700: #38493f;
+  --color-neutral-800: #26342c;
+  --color-neutral-900: #17211b;
+  --color-neutral-950: #0c120f;
+
+  /* Achievement and feedback accents */
+  --color-gold-50: #fffaeb;
+  --color-gold-100: #fff0c2;
+  --color-gold-300: #f8ce68;
+  --color-gold-500: #d99a18;
+  --color-gold-700: #9a5f0b;
+  --color-blue-50: #eff8ff;
+  --color-blue-600: #1769aa;
+  --color-amber-50: #fff8e6;
+  --color-amber-700: #8a5200;
+  --color-red-50: #fff1f0;
+  --color-red-700: #a3312c;
+
+  /* Responsive spacing and minimum interactive size */
+  --spacing-page-x: clamp(1rem, 4vw, 2rem);
+  --spacing-page-y: clamp(2rem, 7vw, 4.5rem);
+  --spacing-section-sm: 2rem;
+  --spacing-section: clamp(2.5rem, 8vw, 5rem);
+  --spacing-stack-xs: 0.5rem;
+  --spacing-stack-sm: 0.75rem;
+  --spacing-stack: 1rem;
+  --spacing-stack-lg: 1.5rem;
+  --spacing-control-x: 1.25rem;
+  --spacing-control-y: 0.75rem;
+  --spacing-touch: 2.75rem;
+
+  /* Friendly rounded geometry */
+  --radius-control: 0.875rem;
+  --radius-card: 1.25rem;
+  --radius-dialog: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* Interface fonts remain local/system-only until the Urdu fonts in step 18. */
   --font-sans:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
+  --font-urdu-naskh: "Noto Naskh Arabic", "Noto Sans Arabic", serif;
+  --font-urdu-nastaliq: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-display: clamp(2.5rem, 8vw, 4rem);
+  --text-display--line-height: 1;
+  --text-display--font-weight: 750;
+  --text-title: clamp(2rem, 6vw, 3rem);
+  --text-title--line-height: 1.1;
+  --text-title--font-weight: 700;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.25;
+  --text-heading--font-weight: 700;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 650;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
+
+  /* Elevation stays subtle so learning content remains the focus. */
+  --shadow-resting: 0 1px 2px rgb(5 36 26 / 8%);
+  --shadow-raised: 0 8px 24px rgb(5 36 26 / 10%), 0 2px 6px rgb(5 36 26 / 8%);
+  --shadow-overlay:
+    0 24px 64px rgb(5 36 26 / 18%), 0 8px 20px rgb(5 36 26 / 10%);
+
+  /* Purposeful, restrained motion curves */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-celebrate: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root {
+  /* Semantic color aliases */
+  --surface-canvas: var(--color-neutral-50);
+  --surface-raised: var(--color-neutral-0);
+  --surface-subtle: var(--color-neutral-100);
+  --text-strong: var(--color-neutral-900);
+  --text-muted: var(--color-neutral-600);
+  --border-subtle: var(--color-neutral-200);
+  --border-strong: var(--color-neutral-400);
+  --interactive-primary: var(--color-brand-700);
+  --interactive-primary-hover: var(--color-brand-800);
+  --interactive-primary-soft: var(--color-brand-50);
+  --achievement: var(--color-gold-500);
+  --feedback-success: var(--color-brand-700);
+  --feedback-success-soft: var(--color-brand-50);
+  --feedback-info: var(--color-blue-600);
+  --feedback-info-soft: var(--color-blue-50);
+  --feedback-warning: var(--color-amber-700);
+  --feedback-warning-soft: var(--color-amber-50);
+  --feedback-danger: var(--color-red-700);
+  --feedback-danger-soft: var(--color-red-50);
+
+  /* Durations are separate from easing so reduced motion can override them. */
+  --motion-duration-instant: 0ms;
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 200ms;
+  --motion-duration-slow: 320ms;
+  --motion-distance-sm: 0.25rem;
+  --motion-distance: 0.5rem;
+}
+
+@theme inline {
+  /* Semantic Tailwind utilities: bg-surface, text-muted, border-border, etc. */
+  --color-background: var(--surface-canvas);
+  --color-surface: var(--surface-raised);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-foreground: var(--text-strong);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--interactive-primary);
+  --color-primary-hover: var(--interactive-primary-hover);
+  --color-primary-soft: var(--interactive-primary-soft);
+  --color-achievement: var(--achievement);
+  --color-success: var(--feedback-success);
+  --color-success-soft: var(--feedback-success-soft);
+  --color-info: var(--feedback-info);
+  --color-info-soft: var(--feedback-info-soft);
+  --color-warning: var(--feedback-warning);
+  --color-warning-soft: var(--feedback-warning-soft);
+  --color-danger: var(--feedback-danger);
+  --color-danger-soft: var(--feedback-danger-soft);
 }
 
 body {
   min-width: 320px;
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--surface-canvas);
+  color: var(--text-strong);
   font-family: var(--font-sans);
 }
 
@@ -27,6 +174,6 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid #2f855a;
+  outline: 3px solid var(--interactive-primary);
   outline-offset: 3px;
 }
