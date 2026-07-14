@@ -5,48 +5,51 @@
 
 ## Current position
 
-- **Current phase:** Phase 0 complete
-- **Next phase:** Phase 1 — Create the application foundation
-- **Next delivery step:** Step 6 — Scaffold the Next.js application
-- **Blocked:** No
+- **Current phase:** Phase 1 — Create the application foundation
+- **Active delivery:** Step 15 — Private Vercel preview
+- **Next phase:** Phase 2 — Build the visual and accessibility foundations
+- **Blocked:** No — awaiting explicit approval to upload the project to Vercel
 
 ## Phase status
 
-| Phase | Roadmap steps | Status |
-|---|---:|---|
-| 0 — Build contract | 1–5 | Accepted |
-| 1 — Application foundation | 6–15 | Pending |
-| 2 — Visual and accessibility foundations | 16–26 | Pending |
-| 3 — Supabase and database safety | 27–38 | Pending |
-| 4 — Authentication | 39–47 | Pending |
-| 5 — Onboarding | 48–55 | Pending |
-| 6 — Curriculum data model | 56–66 | Pending |
-| 7 — First polished vertical slice | 67–88 | Pending |
-| 8 — Complete exercise engine | 89–106 | Pending |
-| 9 — Learning-path progression | 107–116 | Pending |
-| 10 — Mastery and practice | 117–126 | Pending |
-| 11 — Curriculum administration | 127–143 | Pending |
-| 12 — Gamification | 144–151 | Pending |
-| 13 — Analytics | 152–160 | Pending |
-| 14 — Privacy, security, recovery, operations | 161–174 | Pending |
-| 15 — Broad curriculum production | 175–195 | Pending |
-| 16 — Release validation and personal launch | 196–207 | Pending |
-| 17 — Personal-use refinement | 208–212 | Pending |
-| 18 — Optional public-readiness gate | 213–223 | Pending |
+| Phase                                        | Roadmap steps | Status   |
+| -------------------------------------------- | ------------: | -------- |
+| 0 — Build contract                           |           1–5 | Accepted |
+| 1 — Application foundation                   |          6–15 | Active   |
+| 2 — Visual and accessibility foundations     |         16–26 | Pending  |
+| 3 — Supabase and database safety             |         27–38 | Pending  |
+| 4 — Authentication                           |         39–47 | Pending  |
+| 5 — Onboarding                               |         48–55 | Pending  |
+| 6 — Curriculum data model                    |         56–66 | Pending  |
+| 7 — First polished vertical slice            |         67–88 | Pending  |
+| 8 — Complete exercise engine                 |        89–106 | Pending  |
+| 9 — Learning-path progression                |       107–116 | Pending  |
+| 10 — Mastery and practice                    |       117–126 | Pending  |
+| 11 — Curriculum administration               |       127–143 | Pending  |
+| 12 — Gamification                            |       144–151 | Pending  |
+| 13 — Analytics                               |       152–160 | Pending  |
+| 14 — Privacy, security, recovery, operations |       161–174 | Pending  |
+| 15 — Broad curriculum production             |       175–195 | Pending  |
+| 16 — Release validation and personal launch  |       196–207 | Pending  |
+| 17 — Personal-use refinement                 |       208–212 | Pending  |
+| 18 — Optional public-readiness gate          |       213–223 | Pending  |
 
 ## Per-step state ledger
 
 The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. When work starts, the relevant number is split out of its range and marked Active; after review it becomes Accepted or Blocked.
 
-| Steps | State | Evidence or next action |
-|---:|---|---|
-| 1 | Accepted | `PRODUCT_REQUIREMENTS.md` |
-| 2 | Accepted | `DEFERRED_FEATURES.md` |
-| 3 | Accepted | `ACCEPTANCE_CRITERIA.md`, section A |
-| 4 | Accepted | `ACCEPTANCE_CRITERIA.md`, section B |
-| 5 | Accepted | This status ledger |
-| 6–212 | Pending | Implement sequentially under their phase gates |
-| 213–223 | Pending | Begin only after a separate public-readiness decision |
+|   Steps | State    | Evidence or next action                               |
+| ------: | -------- | ----------------------------------------------------- |
+|       1 | Accepted | `PRODUCT_REQUIREMENTS.md`                             |
+|       2 | Accepted | `DEFERRED_FEATURES.md`                                |
+|       3 | Accepted | `ACCEPTANCE_CRITERIA.md`, section A                   |
+|       4 | Accepted | `ACCEPTANCE_CRITERIA.md`, section B                   |
+|       5 | Accepted | This status ledger                                    |
+|     6–9 | Accepted | Next.js, Tailwind, formatting, linting, Vitest, and Playwright |
+|   10–14 | Accepted | Domain folders, env validation, routes, errors, and CI |
+|      15 | Active   | Vercel authenticated; project upload requires explicit approval |
+|  16–212 | Pending  | Implement sequentially under their phase gates        |
+| 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
 
@@ -56,3 +59,14 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - `ACCEPTANCE_CRITERIA.md` defines proof of completion for the vertical slice and personal release.
 - `PROJECT_ROADMAP.md` defines delivery order.
 - This file records live progress and is updated at each accepted, active, or blocked step.
+
+## Phase 1 verification
+
+- Formatting check: passed.
+- ESLint: passed.
+- TypeScript: passed.
+- Vitest: 2 files and 3 tests passed.
+- Next.js production build: passed; all six routes prerendered.
+- Playwright Chromium route test: passed.
+- Vercel authentication: completed for `numanbashir`.
+- Vercel preview: not yet created because uploading the local project requires explicit approval.

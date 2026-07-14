@@ -1,0 +1,34 @@
+# UrduGo
+
+UrduGo is a mobile-first Urdu learning web application planned from the alphabet through advanced starter tracks.
+
+## Local setup
+
+1. Use Node.js 20 (`nvm use`).
+2. Install dependencies with `npm install`.
+3. Copy `.env.example` to `.env.local` when environment-specific values are needed.
+4. Start the app with `npm run dev`.
+5. Open `http://localhost:3000`.
+
+No environment variable is required for the Phase 1 foundation. Supabase variables arrive in Phase 3.
+
+## Commands
+
+- `npm run dev` — local Next.js server
+- `npm run format:check` — verify formatting
+- `npm run lint` — ESLint
+- `npm run typecheck` — TypeScript without emitting files
+- `npm run test` — Vitest unit tests
+- `npm run test:e2e` — Playwright browser tests
+- `npm run build` — production build
+- `npm run check` — formatting, linting, types, unit tests, and build
+
+## Source organization
+
+- `src/app` contains App Router route groups and framework files.
+- `src/components` contains shared presentation components.
+- `src/features` separates authentication, learner profile, curriculum, lessons, progress, gamification, and administration by domain.
+- `src/lib` contains shared application infrastructure such as environment validation.
+- `tests/e2e` contains browser-level user-flow tests.
+
+The full scope and delivery sequence are documented in `PRODUCT_REQUIREMENTS.md` and `PROJECT_ROADMAP.md`.
