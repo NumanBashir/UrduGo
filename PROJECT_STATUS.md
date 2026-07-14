@@ -5,17 +5,17 @@
 
 ## Current position
 
-- **Current phase:** Phase 1 — Create the application foundation
-- **Active delivery:** Step 15 — Private Vercel preview
+- **Current phase:** Phase 1 complete
+- **Next delivery:** Step 16 — Define UrduGo design tokens
 - **Next phase:** Phase 2 — Build the visual and accessibility foundations
-- **Blocked:** No — awaiting explicit approval to upload the project to Vercel
+- **Blocked:** No
 
 ## Phase status
 
 | Phase                                        | Roadmap steps | Status   |
 | -------------------------------------------- | ------------: | -------- |
 | 0 — Build contract                           |           1–5 | Accepted |
-| 1 — Application foundation                   |          6–15 | Active   |
+| 1 — Application foundation                   |          6–15 | Accepted |
 | 2 — Visual and accessibility foundations     |         16–26 | Pending  |
 | 3 — Supabase and database safety             |         27–38 | Pending  |
 | 4 — Authentication                           |         39–47 | Pending  |
@@ -45,9 +45,7 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |       3 | Accepted | `ACCEPTANCE_CRITERIA.md`, section A                   |
 |       4 | Accepted | `ACCEPTANCE_CRITERIA.md`, section B                   |
 |       5 | Accepted | This status ledger                                    |
-|     6–9 | Accepted | Next.js, Tailwind, formatting, linting, Vitest, and Playwright |
-|   10–14 | Accepted | Domain folders, env validation, routes, errors, and CI |
-|      15 | Active   | Vercel authenticated; project upload requires explicit approval |
+|    6–15 | Accepted | Application foundation and protected Vercel preview verified |
 |  16–212 | Pending  | Implement sequentially under their phase gates        |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
@@ -69,4 +67,5 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Next.js production build: passed; all six routes prerendered.
 - Playwright Chromium route test: passed.
 - Vercel authentication: completed for `numanbashir`.
-- Vercel preview: not yet created because uploading the local project requires explicit approval.
+- Vercel preview: `https://urdugo-lcmnnf1of-numanbashirs-projects.vercel.app`.
+- Preview verification: `/` and `/home` returned HTTP 200 with expected content.
