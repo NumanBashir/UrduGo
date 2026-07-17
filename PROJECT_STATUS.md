@@ -5,9 +5,9 @@
 
 ## Current position
 
-- **Current phase:** Phase 2 implementation complete
-- **Current review:** Phase 2 visual and accessibility foundation gate
-- **Next delivery:** Step 27 — Create the Supabase project, after Phase 2 approval
+- **Current phase:** Phase 3 implementation complete
+- **Current review:** Phase 3 database rebuild and baseline security gate
+- **Next delivery:** Step 39 — Build the sign-in screen, after Phase 3 approval
 - **Blocked:** No
 
 ## Phase status
@@ -16,8 +16,8 @@
 | -------------------------------------------- | ------------: | -------- |
 | 0 — Build contract                           |           1–5 | Accepted |
 | 1 — Application foundation                   |          6–15 | Accepted |
-| 2 — Visual and accessibility foundations     |         16–26 | Active   |
-| 3 — Supabase and database safety             |         27–38 | Pending  |
+| 2 — Visual and accessibility foundations     |         16–26 | Accepted |
+| 3 — Supabase and database safety             |         27–38 | Active   |
 | 4 — Authentication                           |         39–47 | Pending  |
 | 5 — Onboarding                               |         48–55 | Pending  |
 | 6 — Curriculum data model                    |         56–66 | Pending  |
@@ -47,8 +47,9 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |       5 | Accepted | This status ledger                                    |
 |    6–15 | Accepted | Application foundation and Vercel deployment verified |
 |       16 | Accepted | `src/app/globals.css`                                  |
-|    17–26 | Active   | Visual foundation implemented; awaiting phase review  |
-|   27–212 | Pending  | Implement sequentially under their phase gates        |
+|    17–26 | Accepted | Visual and accessibility foundation                    |
+|    27–38 | Active   | Supabase/database implementation; awaiting phase review |
+|   39–212 | Pending  | Implement sequentially under their phase gates         |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
@@ -84,3 +85,23 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Original temporary Markhor placeholder: five reusable semantic states implemented.
 - Formatting, ESLint, TypeScript, six unit tests, production build, and three Chromium tests: passed.
 - Phase 2 showcase: `/showcase`.
+
+## Phase 3 verification
+
+- Hosted Supabase project: `uiricjdwbmahdnlsbxdx`, North EU (Stockholm).
+- Browser/server clients use `@supabase/ssr` with generated database types and
+  validated public environment variables.
+- A clean local reset rebuilt all identity, curriculum, authorization, and
+  storage objects from three versioned migrations and deterministic seed data.
+- RLS uses server-enforced roles in an unexposed schema; no admin decision relies
+  on client UI or user-editable metadata.
+- pgTAP: all 10 anonymous, learner, admin, profile-trigger, and storage assertions passed.
+- Strict local and hosted linting of the `public` and `private` schemas found no errors.
+- Hosted migration history matches all three local migrations; anonymous access
+  with the publishable key returns no unpublished curriculum.
+- Legacy JWT API keys are disabled; only the newer publishable key is used by the app.
+- Vercel Development, Preview, and Production environments contain the public
+  Supabase URL and publishable key; no privileged key is present in browser config.
+- Production deployment is Ready at `https://urdugo.vercel.app`; `/` and `/home`
+  both returned HTTP 200 after deployment.
+- Formatting, ESLint, TypeScript, eight unit tests, and the production build passed.

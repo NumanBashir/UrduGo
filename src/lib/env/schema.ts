@@ -5,7 +5,13 @@ const serverEnvironmentSchema = z.object({
   NEXT_PUBLIC_APP_URL: z.url().default("http://localhost:3000"),
 });
 
+const supabaseEnvironmentSchema = z.object({
+  NEXT_PUBLIC_SUPABASE_URL: z.url(),
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(20),
+});
+
 export type ServerEnvironment = z.infer<typeof serverEnvironmentSchema>;
+export type SupabaseEnvironment = z.infer<typeof supabaseEnvironmentSchema>;
 
 export function parseServerEnvironment(
   environment: NodeJS.ProcessEnv,
@@ -15,6 +21,25 @@ export function parseServerEnvironment(
   if (!result.success) {
     throw new Error(
       `Invalid server environment: ${z.prettifyError(result.error)}`,
+    );
+  }
+
+  return result.data;
+}
+
+export function parseSupabaseEnvironment(
+  environment: Partial<
+    Pick<
+      NodeJS.ProcessEnv,
+      "NEXT_PUBLIC_SUPABASE_URL" | "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
+    >
+  >,
+): SupabaseEnvironment {
+  const result = supabaseEnvironmentSchema.safeParse(environment);
+
+  if (!result.success) {
+    throw new Error(
+      `Invalid Supabase environment: ${z.prettifyError(result.error)}`,
     );
   }
 
