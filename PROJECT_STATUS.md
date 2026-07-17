@@ -1,13 +1,13 @@
 # UrduGo Project Status
 
-**Last updated:** 14 July 2026  
+**Last updated:** 17 July 2026
 **Status vocabulary:** Pending · Active · Accepted · Blocked
 
 ## Current position
 
-- **Current phase:** Phase 2 active
-- **Current review:** Step 16 — UrduGo design tokens
-- **Next delivery:** Step 17 — Add the application background and page container
+- **Current phase:** Phase 2 implementation complete
+- **Current review:** Phase 2 visual and accessibility foundation gate
+- **Next delivery:** Step 27 — Create the Supabase project, after Phase 2 approval
 - **Blocked:** No
 
 ## Phase status
@@ -46,8 +46,9 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |       4 | Accepted | `ACCEPTANCE_CRITERIA.md`, section B                   |
 |       5 | Accepted | This status ledger                                    |
 |    6–15 | Accepted | Application foundation and Vercel deployment verified |
-|       16 | Active   | `src/app/globals.css`; awaiting review                 |
-|   17–212 | Pending  | Implement sequentially under their phase gates        |
+|       16 | Accepted | `src/app/globals.css`                                  |
+|    17–26 | Active   | Visual foundation implemented; awaiting phase review  |
+|   27–212 | Pending  | Implement sequentially under their phase gates        |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
@@ -70,3 +71,16 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Vercel authentication: completed for `numanbashir`.
 - Vercel preview: `https://urdugo-lcmnnf1of-numanbashirs-projects.vercel.app`.
 - Preview verification: `/` and `/home` returned HTTP 200 with expected content.
+
+## Phase 2 verification
+
+- Dark-green responsive canvas and page container: verified on phone and desktop.
+- Noto Naskh Arabic and Noto Nastaliq Urdu: optimized through `next/font` and included in the production build.
+- LTR, RTL, mixed-language, and adjustable Urdu text-size behavior: verified in the showcase.
+- Accessible shared UI: Button, IconButton, Card, Input, Dialog, Progress, and Feedback implemented.
+- Learner shell and bottom navigation: verified at a 390 × 844 viewport.
+- Admin shell and navigation: verified at a 1440 × 1000 viewport.
+- Reduced-motion preference and system preference handling: implemented and persisted locally.
+- Original temporary Markhor placeholder: five reusable semantic states implemented.
+- Formatting, ESLint, TypeScript, six unit tests, production build, and three Chromium tests: passed.
+- Phase 2 showcase: `/showcase`.

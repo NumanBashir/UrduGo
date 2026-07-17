@@ -8,15 +8,19 @@ describe("foundation home", () => {
     render(<Home />);
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "UrduGo" }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Learn Urdu with clarity and confidence.",
+      }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute(
-      "href",
-      "/sign-in",
-    );
-    expect(screen.getByRole("link", { name: "Admin" })).toHaveAttribute(
-      "href",
-      "/admin",
-    );
+    expect(
+      screen.getByRole("link", { name: "Open learner home" }),
+    ).toHaveAttribute("href", "/home");
+    expect(
+      screen.getByRole("link", { name: "Explore components" }),
+    ).toHaveAttribute("href", "/showcase");
+    expect(
+      screen.getByRole("link", { name: "Open administration" }),
+    ).toHaveAttribute("href", "/admin");
   });
 });
