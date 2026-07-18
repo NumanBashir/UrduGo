@@ -1,7 +1,11 @@
+import { redirect } from "next/navigation";
+
 import { Markhor } from "@/components/mascot/markhor";
 import { UrduText } from "@/components/typography/urdu-text";
 import { Button, Card, Feedback, Icon, Progress } from "@/components/ui";
 import { requireViewer } from "@/features/auth/data-access";
+import { getOnboardingData } from "@/features/learner-profile/onboarding-data";
+import { startingPointLabel } from "@/features/learner-profile/onboarding-options";
 
 export default async function LearnerHomePage({
   searchParams,
@@ -9,6 +13,9 @@ export default async function LearnerHomePage({
   searchParams: Promise<{ notice?: string }>;
 }) {
   const viewer = await requireViewer("/home");
+  if (!viewer.onboardingCompletedAt) redirect("/onboarding");
+
+  const onboarding = await getOnboardingData(viewer.id);
   const params = await searchParams;
 
   return (
@@ -16,6 +23,18 @@ export default async function LearnerHomePage({
       {params.notice === "admin-required" ? (
         <Feedback tone="warning" title="Learner access only">
           <p>Your account does not have the database-admin role.</p>
+        </Feedback>
+      ) : params.notice === "onboarding-complete" ? (
+        <Feedback tone="success" title="Your learning plan is ready">
+          <p>
+            UrduGo saved every onboarding answer. You chose to{" "}
+            {startingPointLabel(
+              onboarding.startingPoint ??
+                onboarding.recommendedStartingPoint ??
+                "alphabet",
+            ).toLowerCase()}
+            .
+          </p>
         </Feedback>
       ) : null}
       <section className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
@@ -27,8 +46,8 @@ export default async function LearnerHomePage({
             Welcome, {viewer.displayName}
           </h1>
           <p className="text-body-lg text-muted max-w-2xl">
-            The alphabet course will appear here once the curriculum data is
-            ready.
+            Your {onboarding.dailyGoalMinutes}-minute daily plan is ready. The
+            full learning path will appear here as the curriculum is built.
           </p>
         </div>
         <Markhor state="welcome" size="md" className="mx-auto" />
@@ -44,10 +63,24 @@ export default async function LearnerHomePage({
             </UrduText>
           </div>
           <span className="rounded-pill bg-achievement/15 text-gold-700 px-3 py-1 text-sm font-bold">
-            0 / 6 lessons
+            {onboarding.dailyGoalMinutes} min daily
           </span>
         </div>
-        <Progress value={0} max={6} label="Section progress" />
+        <Progress
+          value={0}
+          max={onboarding.dailyGoalMinutes}
+          label="Today’s learning goal"
+        />
+        <p className="text-body text-muted">
+          Starting choice:{" "}
+          <span className="text-foreground font-semibold">
+            {startingPointLabel(
+              onboarding.startingPoint ??
+                onboarding.recommendedStartingPoint ??
+                "alphabet",
+            )}
+          </span>
+        </p>
         <Button className="w-full sm:w-fit" disabled>
           <Icon name="book" />
           Lessons arrive in Phase 7

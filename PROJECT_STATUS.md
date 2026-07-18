@@ -6,8 +6,8 @@
 ## Current position
 
 - **Current phase:** Phase 5 — Onboarding
-- **Current review:** Step 48 confidence-level question
-- **Next delivery:** User review and acceptance of Step 48
+- **Current review:** Complete Phase 5 onboarding flow
+- **Next delivery:** User acceptance and hosted Phase 5 deployment
 - **Blocked:** No
 
 ## Phase status
@@ -50,8 +50,9 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |    17–26 | Accepted | Visual and accessibility foundation                    |
 |    27–38 | Accepted | Supabase/database implementation and security gate     |
 |    39–47 | Accepted | Authentication deployed and accepted                    |
-|       48 | Active   | Confidence-level question ready for user review         |
-|   49–212 | Pending  | Implement sequentially under their phase gates         |
+|       48 | Accepted | Confidence-level question approved                       |
+|    49–55 | Active   | Complete onboarding flow ready for user review           |
+|   56–212 | Pending  | Implement sequentially under their phase gates         |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
@@ -128,3 +129,24 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
   policy assertions, strict schema linting, and the production build passed.
 - Production Google handoff from UrduGo through Supabase to Google's account
   chooser was verified after deployment.
+
+## Phase 5 verification
+
+- Confidence, learning-goal, and 5/10/15-minute daily-goal questions use
+  accessible native single-choice controls and mobile-first layouts.
+- Every answer is written before progression advances; an explicit database
+  step resumes interrupted onboarding at the next unanswered question.
+- The deterministic recommendation rule sends new/beginner learners and
+  reading-focused intermediate learners to the alphabet, and other confident
+  learners to a checkpoint.
+- The recommendation screen explains the rule and persists the learner's final
+  choice even when it differs from UrduGo's recommendation.
+- Completion records 13+ eligibility and time, redirects to Home, prevents
+  repeating onboarding, and exposes later learning-preference edits in Profile.
+- A clean local migration rebuild, 13 pgTAP policy assertions, and strict schema
+  linting passed.
+- Formatting, ESLint, TypeScript, 19 unit tests, the production build, and three
+  Chromium tests passed.
+- The complete sign-in → profile → interrupted onboarding → resume → override →
+  Home → preference-edit → sign-out lifecycle passed at 390 × 844 with no
+  horizontal overflow.

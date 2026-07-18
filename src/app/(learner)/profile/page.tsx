@@ -1,6 +1,8 @@
 import { Card, Icon } from "@/components/ui";
 import { requireViewer } from "@/features/auth/data-access";
 import { ProfileForm } from "@/features/auth/profile-form";
+import { getOnboardingData } from "@/features/learner-profile/onboarding-data";
+import { OnboardingPreferencesForm } from "@/features/learner-profile/onboarding-preferences-form";
 
 function initials(displayName: string) {
   return displayName
@@ -13,6 +15,9 @@ function initials(displayName: string) {
 
 export default async function ProfilePage() {
   const viewer = await requireViewer("/profile");
+  const onboarding = viewer.onboardingCompletedAt
+    ? await getOnboardingData(viewer.id)
+    : null;
 
   return (
     <div className="grid gap-8">
@@ -47,6 +52,22 @@ export default async function ProfilePage() {
           />
         </div>
       </Card>
+
+      {onboarding ? (
+        <Card elevated className="grid gap-6">
+          <div>
+            <p className="text-label text-primary tracking-[0.18em] uppercase">
+              Learning preferences
+            </p>
+            <h2 className="text-heading mt-1">Adjust your Urdu plan</h2>
+            <p className="text-body text-muted mt-2 max-w-2xl">
+              Update the answers from onboarding without resetting lesson
+              progress or locking any content.
+            </p>
+          </div>
+          <OnboardingPreferencesForm onboarding={onboarding} />
+        </Card>
+      ) : null}
     </div>
   );
 }

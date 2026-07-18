@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(10);
+select plan(13);
 
 insert into auth.users (id, email, raw_user_meta_data)
 values
@@ -31,6 +31,7 @@ select ok(
     select 1 from public.learner_preferences
     where user_id = '00000000-0000-4000-8000-000000000101'
       and daily_goal_minutes = 5
+      and onboarding_step = 1
   ),
   'creating an auth user automatically creates learner preferences'
 );
@@ -76,6 +77,42 @@ select is_empty(
     returning user_id
   $$,
   'learners cannot update another learner preferences'
+);
+
+select lives_ok(
+  $$
+    update public.learner_preferences
+    set
+      confidence_level = 'intermediate',
+      learning_goal = 'read',
+      daily_goal_minutes = 10,
+      onboarding_step = 4,
+      recommended_starting_point = 'alphabet',
+      starting_point = 'checkpoint'
+    where user_id = '00000000-0000-4000-8000-000000000101'
+  $$,
+  'learners can persist every onboarding answer and their final choice'
+);
+
+select results_eq(
+  $$
+    select onboarding_step, recommended_starting_point::text, starting_point::text
+    from public.learner_preferences
+    where user_id = '00000000-0000-4000-8000-000000000101'
+  $$,
+  $$ values (4::smallint, 'alphabet'::text, 'checkpoint'::text) $$,
+  'a learner final choice can differ from the transparent recommendation'
+);
+
+select lives_ok(
+  $$
+    update public.learner_profiles
+    set
+      age_confirmed_13_plus = true,
+      onboarding_completed_at = timezone('utc', now())
+    where id = '00000000-0000-4000-8000-000000000101'
+  $$,
+  'learners can mark their own onboarding complete'
 );
 
 select throws_ok(

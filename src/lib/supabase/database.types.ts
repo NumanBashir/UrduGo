@@ -17,7 +17,11 @@ export type Database = {
           leaderboard_opt_in: boolean;
           learning_goal: string | null;
           motion_preference: Database["public"]["Enums"]["motion_preference"];
+          onboarding_step: number;
+          recommended_starting_point:
+            Database["public"]["Enums"]["starting_point"] | null;
           roman_urdu_enabled: boolean;
+          starting_point: Database["public"]["Enums"]["starting_point"] | null;
           updated_at: string;
           urdu_text_size: Database["public"]["Enums"]["urdu_text_size"];
           user_id: string;
@@ -29,7 +33,11 @@ export type Database = {
           leaderboard_opt_in?: boolean;
           learning_goal?: string | null;
           motion_preference?: Database["public"]["Enums"]["motion_preference"];
+          onboarding_step?: number;
+          recommended_starting_point?:
+            Database["public"]["Enums"]["starting_point"] | null;
           roman_urdu_enabled?: boolean;
+          starting_point?: Database["public"]["Enums"]["starting_point"] | null;
           updated_at?: string;
           urdu_text_size?: Database["public"]["Enums"]["urdu_text_size"];
           user_id: string;
@@ -41,7 +49,11 @@ export type Database = {
           leaderboard_opt_in?: boolean;
           learning_goal?: string | null;
           motion_preference?: Database["public"]["Enums"]["motion_preference"];
+          onboarding_step?: number;
+          recommended_starting_point?:
+            Database["public"]["Enums"]["starting_point"] | null;
           roman_urdu_enabled?: boolean;
+          starting_point?: Database["public"]["Enums"]["starting_point"] | null;
           updated_at?: string;
           urdu_text_size?: Database["public"]["Enums"]["urdu_text_size"];
           user_id?: string;
@@ -302,6 +314,7 @@ export type Database = {
       confidence_level: "new" | "beginner" | "intermediate" | "advanced";
       content_status: "draft" | "published" | "archived";
       motion_preference: "system" | "reduced" | "full";
+      starting_point: "alphabet" | "checkpoint";
       urdu_text_size: "small" | "medium" | "large";
     };
     CompositeTypes: { [_ in never]: never };
@@ -414,6 +427,7 @@ export const Constants = {
       confidence_level: ["new", "beginner", "intermediate", "advanced"],
       content_status: ["draft", "published", "archived"],
       motion_preference: ["system", "reduced", "full"],
+      starting_point: ["alphabet", "checkpoint"],
       urdu_text_size: ["small", "medium", "large"],
     },
   },

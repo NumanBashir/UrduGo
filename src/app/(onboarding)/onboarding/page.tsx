@@ -1,39 +1,101 @@
-import { Wordmark } from "@/components/brand/wordmark";
-import { PageContainer } from "@/components/layout/page-container";
-import { Markhor } from "@/components/mascot/markhor";
-import { Progress } from "@/components/ui";
+import { redirect } from "next/navigation";
+
 import { requireViewer } from "@/features/auth/data-access";
-import { ConfidenceQuestion } from "@/features/learner-profile/confidence-question";
+import {
+  saveConfidenceAction,
+  saveDailyGoalAction,
+  saveLearningGoalAction,
+} from "@/features/learner-profile/onboarding-actions";
+import { OnboardingChoiceForm } from "@/features/learner-profile/onboarding-choice-form";
+import { getOnboardingData } from "@/features/learner-profile/onboarding-data";
+import { OnboardingFrame } from "@/features/learner-profile/onboarding-frame";
+import {
+  confidenceOptions,
+  dailyGoalOptions,
+  learningGoalOptions,
+} from "@/features/learner-profile/onboarding-options";
+import { RecommendationForm } from "@/features/learner-profile/recommendation-form";
+import { recommendStartingPoint } from "@/features/learner-profile/recommendation";
 
 export default async function OnboardingPage() {
-  await requireViewer("/onboarding");
+  const viewer = await requireViewer("/onboarding");
+
+  if (viewer.onboardingCompletedAt) redirect("/home");
+
+  const onboarding = await getOnboardingData(viewer.id);
+
+  if (onboarding.onboardingStep === 1) {
+    return (
+      <OnboardingFrame
+        step={1}
+        aside="There’s no wrong answer. This simply helps UrduGo find a comfortable starting point for you."
+      >
+        <OnboardingChoiceForm
+          action={saveConfidenceAction}
+          name="confidenceLevel"
+          title="How familiar are you with Urdu?"
+          description="Choose the answer that feels closest. You can change this later."
+          options={confidenceOptions}
+        />
+      </OnboardingFrame>
+    );
+  }
+
+  if (onboarding.onboardingStep === 2) {
+    return (
+      <OnboardingFrame
+        step={2}
+        aside="Your main goal helps UrduGo explain why a particular starting point may suit you."
+      >
+        <OnboardingChoiceForm
+          action={saveLearningGoalAction}
+          name="learningGoal"
+          title="What’s your main reason for learning Urdu?"
+          description="Pick one main goal for now. Other lessons and tracks will still remain available."
+          options={learningGoalOptions}
+        />
+      </OnboardingFrame>
+    );
+  }
+
+  if (onboarding.onboardingStep === 3) {
+    return (
+      <OnboardingFrame
+        step={3}
+        aside="A realistic daily target is more useful than an ambitious goal that is hard to maintain."
+      >
+        <OnboardingChoiceForm
+          action={saveDailyGoalAction}
+          name="dailyGoalMinutes"
+          title="How much Urdu would you like to study each day?"
+          description="Choose a comfortable target. Lessons and practice will count toward it."
+          options={dailyGoalOptions}
+        />
+      </OnboardingFrame>
+    );
+  }
+
+  if (!onboarding.learningGoal) {
+    throw new Error(
+      "Onboarding learning goal is missing at recommendation step.",
+    );
+  }
+
+  const recommendation = recommendStartingPoint(
+    onboarding.confidenceLevel,
+    onboarding.learningGoal,
+  );
 
   return (
-    <PageContainer>
-      <header className="px-page-x flex items-center justify-between gap-6 py-5">
-        <Wordmark />
-        <p className="text-label text-muted shrink-0">Question 1 of 3</p>
-      </header>
-
-      <main className="px-page-x pb-page-y mx-auto grid w-full max-w-6xl gap-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-center">
-        <section className="grid gap-7">
-          <Progress
-            label="Onboarding progress"
-            value={1}
-            max={3}
-            showValue={false}
-          />
-          <ConfidenceQuestion />
-        </section>
-
-        <aside className="bg-primary-soft rounded-card border-border grid justify-items-center gap-3 border p-5 text-center lg:p-6">
-          <Markhor state="thinking" size="md" />
-          <p className="text-body text-muted max-w-xs">
-            There’s no wrong answer. This simply helps UrduGo find a comfortable
-            starting point for you.
-          </p>
-        </aside>
-      </main>
-    </PageContainer>
+    <OnboardingFrame
+      step={4}
+      aside="This is a recommendation, not a restriction. You always choose where to begin."
+    >
+      <RecommendationForm
+        onboarding={onboarding}
+        recommendation={recommendation}
+        ageConfirmed13Plus={viewer.ageConfirmed13Plus}
+      />
+    </OnboardingFrame>
   );
 }

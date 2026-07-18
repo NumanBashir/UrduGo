@@ -52,6 +52,8 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   page,
   request,
 }) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 390, height: 844 });
   const email = `phase4-${Date.now()}@urdugo.test`;
 
   await page.goto("/profile");
@@ -84,12 +86,79 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   await expect(page.getByText("Your profile has been saved.")).toBeVisible();
 
   await page.goto("/home");
+  await expect(page).toHaveURL(/\/onboarding$/);
+  await expect(
+    page.getByRole("group", { name: "How familiar are you with Urdu?" }),
+  ).toBeVisible();
+  await page.getByText("I know a little Urdu", { exact: true }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+
+  await expect(
+    page.getByRole("group", {
+      name: "What’s your main reason for learning Urdu?",
+    }),
+  ).toBeVisible();
+  await page
+    .getByText("Understand family conversations", { exact: true })
+    .click();
+  await page.getByRole("button", { name: "Continue" }).click();
+
+  await page.goto("/profile");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Profile" }),
+  ).toBeVisible();
+  await page.goto("/home");
+  await expect(page).toHaveURL(/\/onboarding$/);
+  await expect(
+    page.getByRole("group", {
+      name: "How much Urdu would you like to study each day?",
+    }),
+  ).toBeVisible();
+  await page.getByText("10 minutes a day", { exact: true }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: /recommend begin with the Urdu alphabet/i,
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("How the rule works")).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    ),
+  ).toBe(false);
+  await page
+    .getByText("Try the next suitable checkpoint", { exact: true })
+    .click();
+  await page.getByRole("button", { name: "Finish onboarding" }).click();
+
+  await expect(page).toHaveURL(/\/home\?notice=onboarding-complete$/);
+  await expect(page.getByText("Your learning plan is ready")).toBeVisible();
   await expect(
     page.getByRole("heading", {
       level: 1,
       name: "Welcome, Phase Four Learner",
     }),
   ).toBeVisible();
+  await expect(page.getByText(/10-minute daily plan/i)).toBeVisible();
+
+  await page.goto("/onboarding");
+  await expect(page).toHaveURL(/\/home$/);
+
+  await page.goto("/profile");
+  await page.getByLabel("Urdu confidence").selectOption("advanced");
+  await page.getByLabel("Main learning goal").selectOption("advanced");
+  await page.getByLabel("Daily study target").selectOption("15");
+  await page.getByLabel("Chosen starting point").selectOption("alphabet");
+  await page.getByRole("button", { name: "Save learning preferences" }).click();
+  await expect(
+    page.getByText("Your learning preferences have been saved."),
+  ).toBeVisible();
+
+  await page.goto("/home");
+  await expect(page.getByText(/15-minute daily plan/i)).toBeVisible();
 
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/home\?notice=admin-required$/);
