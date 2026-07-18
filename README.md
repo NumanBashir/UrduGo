@@ -4,7 +4,7 @@ UrduGo is a mobile-first Urdu learning web application planned from the alphabet
 
 ## Local setup
 
-1. Use Node.js 20 (`nvm use`).
+1. Use Node.js 24 (`nvm use`).
 2. Install dependencies with `npm install`.
 3. Copy `.env.example` to `.env.local` and add the environment's public Supabase values.
 4. Start local Supabase with `npm run db:start`.
