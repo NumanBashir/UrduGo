@@ -5,11 +5,10 @@
 
 ## Current position
 
-- **Current phase:** Phase 4 implementation and local verification complete
-- **Current review:** Phase 4 authentication experience
-- **Next delivery:** Connect the external Google OAuth client, then run hosted acceptance
-- **Blocked:** Google OAuth requires a Google Cloud client ID and secret; hosted
-  six-digit email branding also requires custom SMTP or a paid Supabase plan
+- **Current phase:** Phase 4 implementation deployed
+- **Current review:** User acceptance of live Google sign-in
+- **Next delivery:** Complete one Google account sign-in, then accept Phase 4
+- **Blocked:** No
 
 ## Phase status
 
@@ -50,9 +49,7 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |       16 | Accepted | `src/app/globals.css`                                  |
 |    17–26 | Accepted | Visual and accessibility foundation                    |
 |    27–38 | Accepted | Supabase/database implementation and security gate     |
-|    39–40 | Active   | Sign-in UI and tested local email OTP flow              |
-|       41 | Blocked  | Google Cloud OAuth client credentials required          |
-|    42–47 | Active   | Callbacks, guards, sessions, profile, age gate, E2E     |
+|    39–47 | Active   | Authentication deployed; awaiting user acceptance       |
 |   48–212 | Pending  | Implement sequentially under their phase gates         |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
@@ -112,8 +109,8 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 
 ## Phase 4 verification
 
-- Responsive sign-in screen clearly presents email and Google methods; Google is
-  safely disabled until provider credentials exist.
+- Responsive sign-in screen clearly presents email and Google methods; the
+  hosted Google provider and production feature flag are enabled.
 - Email OTP was exercised end to end against local Supabase and the branded
   Mailpit template; hosted free-tier email uses its secure one-use-link fallback.
 - PKCE OAuth callback, token-hash email callback, expired-response screen, and
@@ -128,3 +125,5 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
   sign-out at small viewports.
 - Formatting, ESLint, TypeScript, 11 unit tests, three Chromium tests, 10 pgTAP
   policy assertions, strict schema linting, and the production build passed.
+- Production Google handoff from UrduGo through Supabase to Google's account
+  chooser was verified after deployment.

@@ -10,9 +10,9 @@ create the same private learner profile through the database trigger in
   hosted free-tier Supabase mailer sends a secure one-use link because custom
   templates require either custom SMTP or a paid Supabase plan. The app accepts
   either method.
-- **Google:** the application flow and callback are implemented. The button is
-  controlled by `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED` and must remain `false` until
-  the Google OAuth client is connected in hosted Supabase Auth.
+- **Google:** the application flow, callback, hosted Google OAuth client, and
+  Supabase provider are configured. `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED` is `true`
+  in Vercel and remains `false` by default for unconfigured environments.
 
 ## Route and session design
 
@@ -41,7 +41,7 @@ admin denial, signs out, and confirms the protected route is inaccessible.
 
 Mailpit can also be opened manually at `http://127.0.0.1:54324`.
 
-## Connect Google OAuth
+## Google OAuth configuration
 
 Create a Google Cloud OAuth 2.0 client of type **Web application** named
 `UrduGo`. Add this exact authorized redirect URI:
@@ -50,10 +50,9 @@ Create a Google Cloud OAuth 2.0 client of type **Web application** named
 https://uiricjdwbmahdnlsbxdx.supabase.co/auth/v1/callback
 ```
 
-Then configure the client ID and client secret under **Supabase Dashboard →
-Authentication → Sign In / Providers → Google**. After a successful hosted test,
-set `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true` in Vercel Development, Preview, and
-Production and redeploy.
+The hosted client ID and client secret are configured under **Supabase Dashboard
+→ Authentication → Sign In / Providers → Google**. The provider is enabled and
+the public feature flag is active in Vercel Development, Preview, and Production.
 
 OAuth secrets belong only in Google Cloud and Supabase Auth. They must never be
 placed in `.env.local`, Vercel public variables, source control, logs, or browser
