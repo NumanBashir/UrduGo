@@ -5,9 +5,9 @@
 
 ## Current position
 
-- **Current phase:** Phase 4 implementation deployed
-- **Current review:** User acceptance of live Google sign-in
-- **Next delivery:** Complete one Google account sign-in, then accept Phase 4
+- **Current phase:** Phase 5 — Onboarding
+- **Current review:** Step 48 confidence-level question
+- **Next delivery:** User review and acceptance of Step 48
 - **Blocked:** No
 
 ## Phase status
@@ -18,8 +18,8 @@
 | 1 — Application foundation                   |          6–15 | Accepted |
 | 2 — Visual and accessibility foundations     |         16–26 | Accepted |
 | 3 — Supabase and database safety             |         27–38 | Accepted |
-| 4 — Authentication                           |         39–47 | Active   |
-| 5 — Onboarding                               |         48–55 | Pending  |
+| 4 — Authentication                           |         39–47 | Accepted |
+| 5 — Onboarding                               |         48–55 | Active   |
 | 6 — Curriculum data model                    |         56–66 | Pending  |
 | 7 — First polished vertical slice            |         67–88 | Pending  |
 | 8 — Complete exercise engine                 |        89–106 | Pending  |
@@ -49,8 +49,9 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |       16 | Accepted | `src/app/globals.css`                                  |
 |    17–26 | Accepted | Visual and accessibility foundation                    |
 |    27–38 | Accepted | Supabase/database implementation and security gate     |
-|    39–47 | Active   | Authentication deployed; awaiting user acceptance       |
-|   48–212 | Pending  | Implement sequentially under their phase gates         |
+|    39–47 | Accepted | Authentication deployed and accepted                    |
+|       48 | Active   | Confidence-level question ready for user review         |
+|   49–212 | Pending  | Implement sequentially under their phase gates         |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
