@@ -7,6 +7,7 @@ describe("server environment", () => {
     expect(parseServerEnvironment({ NODE_ENV: "test" })).toEqual({
       NODE_ENV: "test",
       NEXT_PUBLIC_APP_URL: "http://localhost:3000",
+      NEXT_PUBLIC_GOOGLE_AUTH_ENABLED: false,
     });
   });
 

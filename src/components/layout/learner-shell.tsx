@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Wordmark } from "@/components/brand/wordmark";
 import { PageContainer } from "@/components/layout/page-container";
 import { Icon, type IconName } from "@/components/ui/icon";
+import { signOutAction } from "@/features/auth/actions";
 import { cn } from "@/lib/cn";
 
 const learnerNavigation: Array<{
@@ -15,7 +16,7 @@ const learnerNavigation: Array<{
   { label: "Learn", href: "/home", icon: "home", active: true },
   { label: "Practice", href: "/home#practice", icon: "practice" },
   { label: "Stories", href: "/home#stories", icon: "stories" },
-  { label: "Profile", href: "/home#profile", icon: "profile" },
+  { label: "Profile", href: "/profile", icon: "profile" },
 ];
 
 function LearnerNavLink({
@@ -45,7 +46,13 @@ function LearnerNavLink({
   );
 }
 
-export function LearnerShell({ children }: { children: ReactNode }) {
+export function LearnerShell({
+  children,
+  viewer,
+}: {
+  children: ReactNode;
+  viewer: { displayName: string; email: string | null };
+}) {
   return (
     <PageContainer className="bg-surface-subtle relative flex">
       <aside className="border-border bg-surface hidden w-64 shrink-0 flex-col border-r px-4 py-6 lg:flex">
@@ -56,21 +63,32 @@ export function LearnerShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="border-border mt-auto border-t px-2 pt-5">
-          <p className="text-caption text-muted">Daily goal</p>
-          <p className="mt-1 font-semibold">5 minutes · 0 day streak</p>
+          <p className="truncate font-semibold">{viewer.displayName}</p>
+          <p className="text-caption text-muted mt-1 truncate">
+            {viewer.email ?? "Signed in"}
+          </p>
+          <form action={signOutAction} className="mt-3">
+            <button
+              type="submit"
+              className="rounded-control hover:bg-surface-subtle text-muted min-h-touch w-full px-3 text-left text-sm font-semibold"
+            >
+              Sign out
+            </button>
+          </form>
         </div>
       </aside>
 
       <div className="min-w-0 flex-1 pb-24 lg:pb-0">
         <header className="border-border bg-surface/95 px-page-x sticky top-0 z-20 flex min-h-16 items-center justify-between border-b backdrop-blur lg:hidden">
           <Wordmark />
-          <div
-            className="text-label text-muted flex items-center gap-2"
-            aria-label="Zero experience points"
-          >
-            <Icon name="sparkle" className="text-achievement" />
-            <span>0 XP</span>
-          </div>
+          <form action={signOutAction}>
+            <button
+              type="submit"
+              className="rounded-control text-muted min-h-touch px-3 text-sm font-semibold"
+            >
+              Sign out
+            </button>
+          </form>
         </header>
         <main className="px-page-x py-page-y mx-auto w-full max-w-5xl">
           {children}

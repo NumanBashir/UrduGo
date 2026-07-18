@@ -24,7 +24,7 @@ export default function Home() {
         <div className="grid gap-7">
           <div className="grid gap-4">
             <p className="text-label text-primary tracking-[0.2em] uppercase">
-              Phase 2 foundation
+              Urdu from zero to fluent
             </p>
             <h1 className="text-display max-w-3xl tracking-tight">
               Learn Urdu with clarity and confidence.
@@ -46,10 +46,8 @@ export default function Home() {
             className="grid gap-3 sm:grid-cols-2"
           >
             {[
-              ["Open learner home", "/home"],
+              ["Start learning", "/sign-in"],
               ["Explore components", "/showcase"],
-              ["Preview onboarding", "/onboarding"],
-              ["Open administration", "/admin"],
             ].map(([label, href], index) => (
               <Link
                 key={href}

@@ -6,11 +6,12 @@ UrduGo is a mobile-first Urdu learning web application planned from the alphabet
 
 1. Use Node.js 20 (`nvm use`).
 2. Install dependencies with `npm install`.
-3. Copy `.env.example` to `.env.local` when environment-specific values are needed.
-4. Start the app with `npm run dev`.
-5. Open `http://localhost:3000`.
+3. Copy `.env.example` to `.env.local` and add the environment's public Supabase values.
+4. Start local Supabase with `npm run db:start`.
+5. Start the app with `npm run dev`.
+6. Open `http://localhost:3000`.
 
-No environment variable is required for the Phase 1 foundation. Supabase variables arrive in Phase 3.
+Authentication setup and testing are documented in `docs/AUTHENTICATION.md`.
 
 ## Commands
 

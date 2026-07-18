@@ -1,0 +1,52 @@
+import { Card, Icon } from "@/components/ui";
+import { requireViewer } from "@/features/auth/data-access";
+import { ProfileForm } from "@/features/auth/profile-form";
+
+function initials(displayName: string) {
+  return displayName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+}
+
+export default async function ProfilePage() {
+  const viewer = await requireViewer("/profile");
+
+  return (
+    <div className="grid gap-8">
+      <section className="grid gap-3">
+        <p className="text-label text-primary tracking-[0.18em] uppercase">
+          Your account
+        </p>
+        <h1 className="text-title tracking-tight">Profile</h1>
+        <p className="text-body-lg text-muted max-w-2xl">
+          Keep your learner identity simple and confirm that UrduGo is suitable
+          for your age.
+        </p>
+      </section>
+
+      <Card elevated className="grid gap-6 md:grid-cols-[auto_1fr]">
+        <div className="grid content-start justify-items-center gap-3">
+          <div className="bg-primary-soft text-primary flex size-24 items-center justify-center rounded-full text-2xl font-bold">
+            {initials(viewer.displayName) || <Icon name="profile" size={36} />}
+          </div>
+          <p className="text-caption text-muted">Avatar upload comes later</p>
+        </div>
+        <div className="grid gap-6">
+          <div>
+            <p className="text-caption text-muted">Signed-in email</p>
+            <p className="mt-1 font-semibold break-all">
+              {viewer.email ?? "Email unavailable"}
+            </p>
+          </div>
+          <ProfileForm
+            displayName={viewer.displayName}
+            ageConfirmed13Plus={viewer.ageConfirmed13Plus}
+          />
+        </div>
+      </Card>
+    </div>
+  );
+}

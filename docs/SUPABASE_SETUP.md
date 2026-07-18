@@ -42,8 +42,10 @@ The hosted project is **UrduGo**, in North EU (Stockholm):
 
 The repository is linked and migrations `20260717180000`, `20260717181000`, and
 `20260717182000` are applied. Auth redirects allow localhost, the production
-domain, and Vercel previews. The legacy `anon` and `service_role` JWT keys are
-disabled; UrduGo uses the newer publishable key.
+domain, and project-scoped Vercel previews. The legacy `anon` and `service_role`
+JWT keys are disabled; UrduGo uses the newer publishable key. Authentication
+flow, Google provider setup, and the hosted mailer limitation are documented in
+`docs/AUTHENTICATION.md`.
 
 For a new environment, the setup sequence is:
 
@@ -55,8 +57,8 @@ For a new environment, the setup sequence is:
 6. Apply migrations: `npx supabase db push`.
 7. Add the hosted project URL and publishable key to `.env.local` and to the
    Development, Preview, and Production environments in Vercel.
-8. Set the Supabase Auth site URL to the production URL and add the Vercel preview
-   callback pattern shown in `supabase/config.toml`.
+8. Set the Supabase Auth site URL to the production URL and allow only localhost,
+   the production URL, and this project's Vercel preview pattern.
 
 The seed contains deterministic, non-login-capable development identities. Do not
 run `supabase/seed.sql` against production. Create the real administrator through

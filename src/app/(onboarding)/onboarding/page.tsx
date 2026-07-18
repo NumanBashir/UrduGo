@@ -1,6 +1,9 @@
 import { FoundationPage } from "@/components/foundation/foundation-page";
+import { requireViewer } from "@/features/auth/data-access";
 
-export default function OnboardingPage() {
+export default async function OnboardingPage() {
+  await requireViewer("/onboarding");
+
   return (
     <FoundationPage
       eyebrow="Onboarding"

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Wordmark } from "@/components/brand/wordmark";
 import { PageContainer } from "@/components/layout/page-container";
 import { Icon, type IconName } from "@/components/ui/icon";
+import { signOutAction } from "@/features/auth/actions";
 import { cn } from "@/lib/cn";
 
 const adminNavigation: Array<{
@@ -18,7 +19,13 @@ const adminNavigation: Array<{
   { label: "Settings", href: "/admin#settings", icon: "settings" },
 ];
 
-export function AdminShell({ children }: { children: ReactNode }) {
+export function AdminShell({
+  children,
+  viewer,
+}: {
+  children: ReactNode;
+  viewer: { displayName: string };
+}) {
   return (
     <PageContainer className="flex bg-neutral-100">
       <aside className="bg-brand-950 hidden w-64 shrink-0 flex-col px-4 py-6 text-white md:flex">
@@ -44,18 +51,41 @@ export function AdminShell({ children }: { children: ReactNode }) {
             </Link>
           ))}
         </nav>
-        <Link
-          href="/home"
-          className="rounded-control min-h-touch text-brand-100 mt-auto flex items-center gap-3 px-4 py-3 font-semibold hover:bg-white/10 hover:text-white"
-        >
-          <Icon name="arrow-left" />
-          Learner view
-        </Link>
+        <div className="mt-auto grid gap-2">
+          <p className="text-brand-200 truncate px-4 text-sm">
+            {viewer.displayName}
+          </p>
+          <Link
+            href="/home"
+            className="rounded-control min-h-touch text-brand-100 flex items-center gap-3 px-4 py-3 font-semibold hover:bg-white/10 hover:text-white"
+          >
+            <Icon name="arrow-left" />
+            Learner view
+          </Link>
+          <form action={signOutAction}>
+            <button
+              type="submit"
+              className="rounded-control min-h-touch text-brand-100 w-full px-4 py-3 text-left font-semibold hover:bg-white/10 hover:text-white"
+            >
+              Sign out
+            </button>
+          </form>
+        </div>
       </aside>
 
       <div className="min-w-0 flex-1">
         <header className="border-border bg-surface px-page-x sticky top-0 z-20 border-b py-3 md:hidden">
-          <Wordmark />
+          <div className="flex items-center justify-between gap-3">
+            <Wordmark />
+            <form action={signOutAction}>
+              <button
+                type="submit"
+                className="rounded-control text-muted min-h-touch px-3 text-sm font-semibold"
+              >
+                Sign out
+              </button>
+            </form>
+          </div>
           <nav
             aria-label="Admin navigation"
             className="-mx-page-x px-page-x mt-3 flex gap-2 overflow-x-auto pb-1"

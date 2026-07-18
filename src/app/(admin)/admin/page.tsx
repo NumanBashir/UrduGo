@@ -1,6 +1,9 @@
 import { Card, Feedback, Icon } from "@/components/ui";
+import { requireAdminViewer } from "@/features/auth/data-access";
 
-export default function AdminPage() {
+export default async function AdminPage() {
+  await requireAdminViewer();
+
   return (
     <div className="grid gap-8">
       <header className="grid gap-3">
@@ -9,8 +12,8 @@ export default function AdminPage() {
         </p>
         <h1 className="text-title tracking-tight">Curriculum workspace</h1>
         <p className="text-body-lg text-muted max-w-3xl">
-          The responsive admin shell is ready. Authorized editing tools arrive
-          after database roles and policies.
+          This route is protected by the authenticated session and the
+          server-enforced database admin role.
         </p>
       </header>
 
@@ -50,7 +53,7 @@ export default function AdminPage() {
         >
           <p className="font-semibold">No curriculum records yet</p>
           <p className="text-muted mt-1 text-sm">
-            Database setup begins in Phase 3.
+            Curriculum editing begins in Phase 11.
           </p>
         </div>
       </Card>

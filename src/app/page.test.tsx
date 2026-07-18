@@ -14,13 +14,10 @@ describe("foundation home", () => {
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Open learner home" }),
-    ).toHaveAttribute("href", "/home");
+      screen.getByRole("link", { name: "Start learning" }),
+    ).toHaveAttribute("href", "/sign-in");
     expect(
       screen.getByRole("link", { name: "Explore components" }),
     ).toHaveAttribute("href", "/showcase");
-    expect(
-      screen.getByRole("link", { name: "Open administration" }),
-    ).toHaveAttribute("href", "/admin");
   });
 });

@@ -1,27 +1,132 @@
+import type { APIRequestContext } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
-test("foundation routes are reachable", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Learn Urdu with clarity and confidence.",
-  );
+type MailpitMessage = {
+  ID: string;
+  To: Array<{ Address: string }>;
+};
 
-  await page.getByRole("link", { name: "Open learner home" }).click();
-  await expect(page).toHaveURL(/\/home$/);
+async function waitForEmailOtp(request: APIRequestContext, recipient: string) {
+  let otp = "";
+
+  await expect
+    .poll(
+      async () => {
+        const inboxResponse = await request.get(
+          "http://127.0.0.1:54324/api/v1/messages",
+        );
+        expect(inboxResponse.ok()).toBe(true);
+
+        const inbox = (await inboxResponse.json()) as {
+          messages: MailpitMessage[];
+        };
+        const message = inbox.messages.find((candidate) =>
+          candidate.To.some((address) => address.Address === recipient),
+        );
+
+        if (!message) return "";
+
+        const messageResponse = await request.get(
+          `http://127.0.0.1:54324/api/v1/message/${message.ID}`,
+        );
+        expect(messageResponse.ok()).toBe(true);
+
+        const detail = (await messageResponse.json()) as {
+          HTML?: string;
+          Text?: string;
+        };
+        otp =
+          `${detail.HTML ?? ""} ${detail.Text ?? ""}`.match(
+            /\b(\d{6})\b/,
+          )?.[1] ?? "";
+        return otp;
+      },
+      { message: `OTP email for ${recipient}`, timeout: 15_000 },
+    )
+    .toMatch(/^\d{6}$/);
+
+  return otp;
+}
+
+test("email learner lifecycle is protected and isolated from admin", async ({
+  page,
+  request,
+}) => {
+  const email = `phase4-${Date.now()}@urdugo.test`;
+
+  await page.goto("/profile");
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fprofile$/);
   await expect(
-    page.getByRole("heading", { level: 1, name: "Your learning path" }),
+    page.getByRole("heading", { level: 1, name: "Sign in and learn" }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Continue with Google" }),
+  ).toBeDisabled();
+
+  await page.getByLabel("Email address").fill(email);
+  await page
+    .getByRole("button", { name: "Email me a sign-in link or code" })
+    .click();
+  await expect(page.getByText("Check your inbox")).toBeVisible();
+
+  const otp = await waitForEmailOtp(request, email);
+  await page.getByLabel("Six-digit code").fill(otp);
+  await page.getByRole("button", { name: "Verify and continue" }).click();
+
+  await expect(page).toHaveURL(/\/profile$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Profile" }),
+  ).toBeVisible();
+
+  await page.getByLabel("Display name").fill("Phase Four Learner");
+  await page.getByLabel("I am at least 13 years old").check();
+  await page.getByRole("button", { name: "Save profile" }).click();
+  await expect(page.getByText("Your profile has been saved.")).toBeVisible();
+
+  await page.goto("/home");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Welcome, Phase Four Learner",
+    }),
+  ).toBeVisible();
+
+  await page.goto("/admin");
+  await expect(page).toHaveURL(/\/home\?notice=admin-required$/);
+  await expect(page.getByText("Learner access only")).toBeVisible();
+
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/\/sign-in\?notice=signed-out$/);
+  await expect(
+    page.getByText("Your UrduGo session ended safely."),
+  ).toBeVisible();
+
+  await page.goto("/home");
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fhome$/);
 });
 
-test("showcase remains usable on a narrow phone", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/showcase");
+test("sign-in and learner navigation fit a narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/sign-in");
 
   await expect(
-    page.getByRole("heading", { level: 1, name: "Component showcase" }),
+    page.getByRole("heading", { level: 1, name: "Sign in and learn" }),
   ).toBeVisible();
+  await expect(page.getByLabel("Email address")).toBeVisible();
   await expect(
-    page.getByText("آپ کیسے ہیں؟ میں بالکل ٹھیک ہوں۔"),
+    page.getByRole("button", { name: "Continue with Google" }),
+  ).toBeDisabled();
+
+  const hasHorizontalOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth,
+  );
+  expect(hasHorizontalOverflow).toBe(false);
+});
+
+test("component showcase remains usable", async ({ page }) => {
+  await page.goto("/showcase");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Component showcase" }),
   ).toBeVisible();
 
   await page.getByRole("button", { name: "Open accessible dialog" }).click();
@@ -30,23 +135,4 @@ test("showcase remains usable on a narrow phone", async ({ page }) => {
   ).toBeVisible();
   await page.getByRole("button", { name: "Keep learning" }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
-
-  await page.getByLabel("Urdu text size").selectOption("large");
-  await expect(page.locator("html")).toHaveAttribute("data-urdu-size", "large");
-
-  const hasHorizontalOverflow = await page.evaluate(
-    () => document.documentElement.scrollWidth > window.innerWidth,
-  );
-  expect(hasHorizontalOverflow).toBe(false);
-});
-
-test("admin shell exposes its responsive navigation", async ({ page }) => {
-  await page.goto("/admin");
-
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Curriculum workspace" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("navigation", { name: "Admin navigation" }),
-  ).toBeVisible();
 });
