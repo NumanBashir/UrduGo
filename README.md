@@ -13,6 +13,7 @@ UrduGo is a mobile-first Urdu learning web application planned from the alphabet
 
 Authentication setup and testing are documented in `docs/AUTHENTICATION.md`.
 
+
 ## Commands
 
 - `npm run dev` — local Next.js server
