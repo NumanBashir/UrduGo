@@ -9,6 +9,436 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      answer_options: {
+        Row: {
+          created_at: string;
+          english_text: string | null;
+          exercise_id: string;
+          feedback: string | null;
+          id: string;
+          image_asset_id: string | null;
+          is_correct: boolean;
+          normal_audio_asset_id: string | null;
+          roman_urdu: string | null;
+          slow_audio_asset_id: string | null;
+          sort_order: number;
+          updated_at: string;
+          urdu_text: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          english_text?: string | null;
+          exercise_id: string;
+          feedback?: string | null;
+          id?: string;
+          image_asset_id?: string | null;
+          is_correct?: boolean;
+          normal_audio_asset_id?: string | null;
+          roman_urdu?: string | null;
+          slow_audio_asset_id?: string | null;
+          sort_order: number;
+          updated_at?: string;
+          urdu_text?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          english_text?: string | null;
+          exercise_id?: string;
+          feedback?: string | null;
+          id?: string;
+          image_asset_id?: string | null;
+          is_correct?: boolean;
+          normal_audio_asset_id?: string | null;
+          roman_urdu?: string | null;
+          slow_audio_asset_id?: string | null;
+          sort_order?: number;
+          updated_at?: string;
+          urdu_text?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "answer_options_exercise_id_fkey";
+            columns: ["exercise_id"];
+            isOneToOne: false;
+            referencedRelation: "exercises";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "answer_options_image_asset_id_fkey";
+            columns: ["image_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "answer_options_normal_audio_asset_id_fkey";
+            columns: ["normal_audio_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "answer_options_slow_audio_asset_id_fkey";
+            columns: ["slow_audio_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      assessment_coverage: {
+        Row: {
+          assessment_id: string;
+          created_at: string;
+          minimum_questions: number;
+          skill_area: Database["public"]["Enums"]["skill_area"];
+          weight: number;
+        };
+        Insert: {
+          assessment_id: string;
+          created_at?: string;
+          minimum_questions: number;
+          skill_area: Database["public"]["Enums"]["skill_area"];
+          weight: number;
+        };
+        Update: {
+          assessment_id?: string;
+          created_at?: string;
+          minimum_questions?: number;
+          skill_area?: Database["public"]["Enums"]["skill_area"];
+          weight?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "assessment_coverage_assessment_id_fkey";
+            columns: ["assessment_id"];
+            isOneToOne: false;
+            referencedRelation: "assessments";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      assessment_exercises: {
+        Row: {
+          assessment_id: string;
+          created_at: string;
+          exercise_id: string;
+          sort_order: number;
+        };
+        Insert: {
+          assessment_id: string;
+          created_at?: string;
+          exercise_id: string;
+          sort_order: number;
+        };
+        Update: {
+          assessment_id?: string;
+          created_at?: string;
+          exercise_id?: string;
+          sort_order?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "assessment_exercises_assessment_id_fkey";
+            columns: ["assessment_id"];
+            isOneToOne: false;
+            referencedRelation: "assessments";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "assessment_exercises_exercise_id_fkey";
+            columns: ["exercise_id"];
+            isOneToOne: false;
+            referencedRelation: "exercises";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      assessments: {
+        Row: {
+          assessment_kind: Database["public"]["Enums"]["assessment_kind"];
+          created_at: string;
+          failure_guidance: string | null;
+          id: string;
+          lesson_id: string;
+          max_lives: number;
+          passing_percentage: number;
+          published_at: string | null;
+          section_id: string;
+          slug: string;
+          status: Database["public"]["Enums"]["content_status"];
+          title: string;
+          unlocks_section_id: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          assessment_kind: Database["public"]["Enums"]["assessment_kind"];
+          created_at?: string;
+          failure_guidance?: string | null;
+          id?: string;
+          lesson_id: string;
+          max_lives?: number;
+          passing_percentage: number;
+          published_at?: string | null;
+          section_id: string;
+          slug: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          title: string;
+          unlocks_section_id?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          assessment_kind?: Database["public"]["Enums"]["assessment_kind"];
+          created_at?: string;
+          failure_guidance?: string | null;
+          id?: string;
+          lesson_id?: string;
+          max_lives?: number;
+          passing_percentage?: number;
+          published_at?: string | null;
+          section_id?: string;
+          slug?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          title?: string;
+          unlocks_section_id?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "assessments_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: true;
+            referencedRelation: "lessons";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "assessments_section_id_fkey";
+            columns: ["section_id"];
+            isOneToOne: false;
+            referencedRelation: "sections";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "assessments_unlocks_section_id_fkey";
+            columns: ["unlocks_section_id"];
+            isOneToOne: false;
+            referencedRelation: "sections";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      content_versions: {
+        Row: {
+          change_summary: string | null;
+          created_at: string;
+          created_by: string | null;
+          entity_id: string;
+          entity_type: Database["public"]["Enums"]["content_entity_type"];
+          id: string;
+          snapshot: Json;
+          version_number: number;
+        };
+        Insert: {
+          change_summary?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          entity_id: string;
+          entity_type: Database["public"]["Enums"]["content_entity_type"];
+          id?: string;
+          snapshot: Json;
+          version_number: number;
+        };
+        Update: {
+          change_summary?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          entity_id?: string;
+          entity_type?: Database["public"]["Enums"]["content_entity_type"];
+          id?: string;
+          snapshot?: Json;
+          version_number?: number;
+        };
+        Relationships: [];
+      };
+      exercises: {
+        Row: {
+          config: Json;
+          created_at: string;
+          difficulty: number;
+          exercise_type: Database["public"]["Enums"]["exercise_type"];
+          id: string;
+          instructions: string | null;
+          lesson_id: string;
+          normal_audio_asset_id: string | null;
+          prompt_english: string | null;
+          prompt_roman_urdu: string | null;
+          prompt_urdu: string | null;
+          published_at: string | null;
+          slow_audio_asset_id: string | null;
+          slug: string;
+          sort_order: number;
+          status: Database["public"]["Enums"]["content_status"];
+          updated_at: string;
+        };
+        Insert: {
+          config?: Json;
+          created_at?: string;
+          difficulty?: number;
+          exercise_type: Database["public"]["Enums"]["exercise_type"];
+          id?: string;
+          instructions?: string | null;
+          lesson_id: string;
+          normal_audio_asset_id?: string | null;
+          prompt_english?: string | null;
+          prompt_roman_urdu?: string | null;
+          prompt_urdu?: string | null;
+          published_at?: string | null;
+          slow_audio_asset_id?: string | null;
+          slug: string;
+          sort_order: number;
+          status?: Database["public"]["Enums"]["content_status"];
+          updated_at?: string;
+        };
+        Update: {
+          config?: Json;
+          created_at?: string;
+          difficulty?: number;
+          exercise_type?: Database["public"]["Enums"]["exercise_type"];
+          id?: string;
+          instructions?: string | null;
+          lesson_id?: string;
+          normal_audio_asset_id?: string | null;
+          prompt_english?: string | null;
+          prompt_roman_urdu?: string | null;
+          prompt_urdu?: string | null;
+          published_at?: string | null;
+          slow_audio_asset_id?: string | null;
+          slug?: string;
+          sort_order?: number;
+          status?: Database["public"]["Enums"]["content_status"];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "exercises_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lessons";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "exercises_normal_audio_asset_id_fkey";
+            columns: ["normal_audio_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "exercises_slow_audio_asset_id_fkey";
+            columns: ["slow_audio_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      grammar_concepts: {
+        Row: {
+          created_at: string;
+          difficulty: number;
+          id: string;
+          name: string;
+          published_at: string | null;
+          short_explanation: string;
+          slug: string;
+          status: Database["public"]["Enums"]["content_status"];
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          difficulty?: number;
+          id?: string;
+          name: string;
+          published_at?: string | null;
+          short_explanation: string;
+          slug: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          difficulty?: number;
+          id?: string;
+          name?: string;
+          published_at?: string | null;
+          short_explanation?: string;
+          slug?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      grammar_examples: {
+        Row: {
+          created_at: string;
+          english_text: string;
+          explanation: string | null;
+          grammar_concept_id: string;
+          id: string;
+          normal_audio_asset_id: string | null;
+          roman_urdu: string | null;
+          slow_audio_asset_id: string | null;
+          sort_order: number;
+          urdu_text: string;
+        };
+        Insert: {
+          created_at?: string;
+          english_text: string;
+          explanation?: string | null;
+          grammar_concept_id: string;
+          id?: string;
+          normal_audio_asset_id?: string | null;
+          roman_urdu?: string | null;
+          slow_audio_asset_id?: string | null;
+          sort_order: number;
+          urdu_text: string;
+        };
+        Update: {
+          created_at?: string;
+          english_text?: string;
+          explanation?: string | null;
+          grammar_concept_id?: string;
+          id?: string;
+          normal_audio_asset_id?: string | null;
+          roman_urdu?: string | null;
+          slow_audio_asset_id?: string | null;
+          sort_order?: number;
+          urdu_text?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "grammar_examples_grammar_concept_id_fkey";
+            columns: ["grammar_concept_id"];
+            isOneToOne: false;
+            referencedRelation: "grammar_concepts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "grammar_examples_normal_audio_asset_id_fkey";
+            columns: ["normal_audio_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "grammar_examples_slow_audio_asset_id_fkey";
+            columns: ["slow_audio_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       learner_preferences: {
         Row: {
           confidence_level: Database["public"]["Enums"]["confidence_level"];
@@ -90,12 +520,125 @@ export type Database = {
         };
         Relationships: [];
       };
+      lesson_grammar_concepts: {
+        Row: {
+          created_at: string;
+          grammar_concept_id: string;
+          is_new: boolean;
+          lesson_id: string;
+          sort_order: number;
+        };
+        Insert: {
+          created_at?: string;
+          grammar_concept_id: string;
+          is_new?: boolean;
+          lesson_id: string;
+          sort_order: number;
+        };
+        Update: {
+          created_at?: string;
+          grammar_concept_id?: string;
+          is_new?: boolean;
+          lesson_id?: string;
+          sort_order?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "lesson_grammar_concepts_grammar_concept_id_fkey";
+            columns: ["grammar_concept_id"];
+            isOneToOne: false;
+            referencedRelation: "grammar_concepts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "lesson_grammar_concepts_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lessons";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      lesson_skills: {
+        Row: {
+          created_at: string;
+          is_primary: boolean;
+          lesson_id: string;
+          skill_area: Database["public"]["Enums"]["skill_area"];
+          weight: number;
+        };
+        Insert: {
+          created_at?: string;
+          is_primary?: boolean;
+          lesson_id: string;
+          skill_area: Database["public"]["Enums"]["skill_area"];
+          weight: number;
+        };
+        Update: {
+          created_at?: string;
+          is_primary?: boolean;
+          lesson_id?: string;
+          skill_area?: Database["public"]["Enums"]["skill_area"];
+          weight?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "lesson_skills_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lessons";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      lesson_vocabulary: {
+        Row: {
+          created_at: string;
+          is_new: boolean;
+          lesson_id: string;
+          sort_order: number;
+          vocabulary_item_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          is_new?: boolean;
+          lesson_id: string;
+          sort_order: number;
+          vocabulary_item_id: string;
+        };
+        Update: {
+          created_at?: string;
+          is_new?: boolean;
+          lesson_id?: string;
+          sort_order?: number;
+          vocabulary_item_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "lesson_vocabulary_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lessons";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "lesson_vocabulary_vocabulary_item_id_fkey";
+            columns: ["vocabulary_item_id"];
+            isOneToOne: false;
+            referencedRelation: "vocabulary_items";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       lessons: {
         Row: {
           created_at: string;
           description: string | null;
+          difficulty: number;
           estimated_minutes: number;
           id: string;
+          lesson_kind: Database["public"]["Enums"]["lesson_kind"];
+          objective: string | null;
           published_at: string | null;
           slug: string;
           sort_order: number;
@@ -109,8 +652,11 @@ export type Database = {
         Insert: {
           created_at?: string;
           description?: string | null;
+          difficulty?: number;
           estimated_minutes?: number;
           id?: string;
+          lesson_kind?: Database["public"]["Enums"]["lesson_kind"];
+          objective?: string | null;
           published_at?: string | null;
           slug: string;
           sort_order?: number;
@@ -124,8 +670,11 @@ export type Database = {
         Update: {
           created_at?: string;
           description?: string | null;
+          difficulty?: number;
           estimated_minutes?: number;
           id?: string;
+          lesson_kind?: Database["public"]["Enums"]["lesson_kind"];
+          objective?: string | null;
           published_at?: string | null;
           slug?: string;
           sort_order?: number;
@@ -145,6 +694,211 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      letter_examples: {
+        Row: {
+          created_at: string;
+          letter_id: string;
+          sort_order: number;
+          vocabulary_item_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          letter_id: string;
+          sort_order: number;
+          vocabulary_item_id: string;
+        };
+        Update: {
+          created_at?: string;
+          letter_id?: string;
+          sort_order?: number;
+          vocabulary_item_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "letter_examples_letter_id_fkey";
+            columns: ["letter_id"];
+            isOneToOne: false;
+            referencedRelation: "letters";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "letter_examples_vocabulary_item_id_fkey";
+            columns: ["vocabulary_item_id"];
+            isOneToOne: false;
+            referencedRelation: "vocabulary_items";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      letter_sounds: {
+        Row: {
+          created_at: string;
+          id: string;
+          ipa: string | null;
+          label: string;
+          letter_id: string;
+          normal_audio_asset_id: string | null;
+          romanization: string;
+          slow_audio_asset_id: string | null;
+          sort_order: number;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          ipa?: string | null;
+          label: string;
+          letter_id: string;
+          normal_audio_asset_id?: string | null;
+          romanization: string;
+          slow_audio_asset_id?: string | null;
+          sort_order: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          ipa?: string | null;
+          label?: string;
+          letter_id?: string;
+          normal_audio_asset_id?: string | null;
+          romanization?: string;
+          slow_audio_asset_id?: string | null;
+          sort_order?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "letter_sounds_letter_id_fkey";
+            columns: ["letter_id"];
+            isOneToOne: false;
+            referencedRelation: "letters";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "letter_sounds_normal_audio_asset_id_fkey";
+            columns: ["normal_audio_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "letter_sounds_slow_audio_asset_id_fkey";
+            columns: ["slow_audio_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      letters: {
+        Row: {
+          character: string;
+          created_at: string;
+          difficulty: number;
+          final_form: string | null;
+          id: string;
+          initial_form: string | null;
+          isolated_form: string | null;
+          joining_behavior: Database["public"]["Enums"]["letter_joining_behavior"];
+          medial_form: string | null;
+          published_at: string | null;
+          roman_name: string;
+          slug: string;
+          status: Database["public"]["Enums"]["content_status"];
+          updated_at: string;
+          urdu_name: string;
+        };
+        Insert: {
+          character: string;
+          created_at?: string;
+          difficulty?: number;
+          final_form?: string | null;
+          id?: string;
+          initial_form?: string | null;
+          isolated_form?: string | null;
+          joining_behavior: Database["public"]["Enums"]["letter_joining_behavior"];
+          medial_form?: string | null;
+          published_at?: string | null;
+          roman_name: string;
+          slug: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          updated_at?: string;
+          urdu_name: string;
+        };
+        Update: {
+          character?: string;
+          created_at?: string;
+          difficulty?: number;
+          final_form?: string | null;
+          id?: string;
+          initial_form?: string | null;
+          isolated_form?: string | null;
+          joining_behavior?: Database["public"]["Enums"]["letter_joining_behavior"];
+          medial_form?: string | null;
+          published_at?: string | null;
+          roman_name?: string;
+          slug?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          updated_at?: string;
+          urdu_name?: string;
+        };
+        Relationships: [];
+      };
+      media_assets: {
+        Row: {
+          alt_text: string | null;
+          asset_type: Database["public"]["Enums"]["media_asset_type"];
+          byte_size: number;
+          created_at: string;
+          duration_ms: number | null;
+          height_px: number | null;
+          id: string;
+          mime_type: string;
+          published_at: string | null;
+          slug: string;
+          status: Database["public"]["Enums"]["content_status"];
+          storage_bucket: string;
+          storage_path: string;
+          transcript: string | null;
+          updated_at: string;
+          width_px: number | null;
+        };
+        Insert: {
+          alt_text?: string | null;
+          asset_type: Database["public"]["Enums"]["media_asset_type"];
+          byte_size: number;
+          created_at?: string;
+          duration_ms?: number | null;
+          height_px?: number | null;
+          id?: string;
+          mime_type: string;
+          published_at?: string | null;
+          slug: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          storage_bucket: string;
+          storage_path: string;
+          transcript?: string | null;
+          updated_at?: string;
+          width_px?: number | null;
+        };
+        Update: {
+          alt_text?: string | null;
+          asset_type?: Database["public"]["Enums"]["media_asset_type"];
+          byte_size?: number;
+          created_at?: string;
+          duration_ms?: number | null;
+          height_px?: number | null;
+          id?: string;
+          mime_type?: string;
+          published_at?: string | null;
+          slug?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          storage_bucket?: string;
+          storage_path?: string;
+          transcript?: string | null;
+          updated_at?: string;
+          width_px?: number | null;
+        };
+        Relationships: [];
       };
       sections: {
         Row: {
@@ -195,6 +949,216 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      stories: {
+        Row: {
+          created_at: string;
+          description: string | null;
+          difficulty: number;
+          id: string;
+          lesson_id: string | null;
+          published_at: string | null;
+          section_id: string | null;
+          slug: string;
+          status: Database["public"]["Enums"]["content_status"];
+          title: string;
+          track_id: string | null;
+          updated_at: string;
+          urdu_title: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          description?: string | null;
+          difficulty?: number;
+          id?: string;
+          lesson_id?: string | null;
+          published_at?: string | null;
+          section_id?: string | null;
+          slug: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          title: string;
+          track_id?: string | null;
+          updated_at?: string;
+          urdu_title?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          description?: string | null;
+          difficulty?: number;
+          id?: string;
+          lesson_id?: string | null;
+          published_at?: string | null;
+          section_id?: string | null;
+          slug?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          title?: string;
+          track_id?: string | null;
+          updated_at?: string;
+          urdu_title?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "stories_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: true;
+            referencedRelation: "lessons";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "stories_section_id_fkey";
+            columns: ["section_id"];
+            isOneToOne: false;
+            referencedRelation: "sections";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "stories_track_id_fkey";
+            columns: ["track_id"];
+            isOneToOne: false;
+            referencedRelation: "tracks";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      story_questions: {
+        Row: {
+          created_at: string;
+          exercise_id: string;
+          sort_order: number;
+          story_id: string;
+          story_segment_id: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          exercise_id: string;
+          sort_order: number;
+          story_id: string;
+          story_segment_id?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          exercise_id?: string;
+          sort_order?: number;
+          story_id?: string;
+          story_segment_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "story_questions_exercise_id_fkey";
+            columns: ["exercise_id"];
+            isOneToOne: true;
+            referencedRelation: "exercises";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "story_questions_story_id_fkey";
+            columns: ["story_id"];
+            isOneToOne: false;
+            referencedRelation: "stories";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "story_questions_story_segment_id_fkey";
+            columns: ["story_segment_id"];
+            isOneToOne: false;
+            referencedRelation: "story_segments";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      story_segments: {
+        Row: {
+          created_at: string;
+          english_text: string | null;
+          id: string;
+          normal_audio_asset_id: string | null;
+          roman_urdu: string | null;
+          slow_audio_asset_id: string | null;
+          sort_order: number;
+          story_id: string;
+          updated_at: string;
+          urdu_text: string;
+        };
+        Insert: {
+          created_at?: string;
+          english_text?: string | null;
+          id?: string;
+          normal_audio_asset_id?: string | null;
+          roman_urdu?: string | null;
+          slow_audio_asset_id?: string | null;
+          sort_order: number;
+          story_id: string;
+          updated_at?: string;
+          urdu_text: string;
+        };
+        Update: {
+          created_at?: string;
+          english_text?: string | null;
+          id?: string;
+          normal_audio_asset_id?: string | null;
+          roman_urdu?: string | null;
+          slow_audio_asset_id?: string | null;
+          sort_order?: number;
+          story_id?: string;
+          updated_at?: string;
+          urdu_text?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "story_segments_normal_audio_asset_id_fkey";
+            columns: ["normal_audio_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "story_segments_slow_audio_asset_id_fkey";
+            columns: ["slow_audio_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "story_segments_story_id_fkey";
+            columns: ["story_id"];
+            isOneToOne: false;
+            referencedRelation: "stories";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      tags: {
+        Row: {
+          created_at: string;
+          description: string | null;
+          id: string;
+          label: string;
+          published_at: string | null;
+          slug: string;
+          status: Database["public"]["Enums"]["content_status"];
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          label: string;
+          published_at?: string | null;
+          slug: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          label?: string;
+          published_at?: string | null;
+          slug?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          updated_at?: string;
+        };
+        Relationships: [];
       };
       tracks: {
         Row: {
@@ -306,22 +1270,197 @@ export type Database = {
         };
         Relationships: [];
       };
+      vocabulary_alternatives: {
+        Row: {
+          alternative_kind: Database["public"]["Enums"]["vocabulary_alternative_kind"];
+          created_at: string;
+          id: string;
+          value: string;
+          vocabulary_item_id: string;
+        };
+        Insert: {
+          alternative_kind: Database["public"]["Enums"]["vocabulary_alternative_kind"];
+          created_at?: string;
+          id?: string;
+          value: string;
+          vocabulary_item_id: string;
+        };
+        Update: {
+          alternative_kind?: Database["public"]["Enums"]["vocabulary_alternative_kind"];
+          created_at?: string;
+          id?: string;
+          value?: string;
+          vocabulary_item_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "vocabulary_alternatives_vocabulary_item_id_fkey";
+            columns: ["vocabulary_item_id"];
+            isOneToOne: false;
+            referencedRelation: "vocabulary_items";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      vocabulary_items: {
+        Row: {
+          created_at: string;
+          difficulty: number;
+          english_meaning: string;
+          id: string;
+          image_asset_id: string | null;
+          normal_audio_asset_id: string | null;
+          part_of_speech: string | null;
+          preferred_roman_urdu: string;
+          published_at: string | null;
+          slow_audio_asset_id: string | null;
+          slug: string;
+          status: Database["public"]["Enums"]["content_status"];
+          updated_at: string;
+          urdu_text: string;
+        };
+        Insert: {
+          created_at?: string;
+          difficulty?: number;
+          english_meaning: string;
+          id?: string;
+          image_asset_id?: string | null;
+          normal_audio_asset_id?: string | null;
+          part_of_speech?: string | null;
+          preferred_roman_urdu: string;
+          published_at?: string | null;
+          slow_audio_asset_id?: string | null;
+          slug: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          updated_at?: string;
+          urdu_text: string;
+        };
+        Update: {
+          created_at?: string;
+          difficulty?: number;
+          english_meaning?: string;
+          id?: string;
+          image_asset_id?: string | null;
+          normal_audio_asset_id?: string | null;
+          part_of_speech?: string | null;
+          preferred_roman_urdu?: string;
+          published_at?: string | null;
+          slow_audio_asset_id?: string | null;
+          slug?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          updated_at?: string;
+          urdu_text?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "vocabulary_items_image_asset_id_fkey";
+            columns: ["image_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "vocabulary_items_normal_audio_asset_id_fkey";
+            columns: ["normal_audio_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "vocabulary_items_slow_audio_asset_id_fkey";
+            columns: ["slow_audio_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      vocabulary_tags: {
+        Row: {
+          created_at: string;
+          tag_id: string;
+          vocabulary_item_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          tag_id: string;
+          vocabulary_item_id: string;
+        };
+        Update: {
+          created_at?: string;
+          tag_id?: string;
+          vocabulary_item_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "vocabulary_tags_tag_id_fkey";
+            columns: ["tag_id"];
+            isOneToOne: false;
+            referencedRelation: "tags";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "vocabulary_tags_vocabulary_item_id_fkey";
+            columns: ["vocabulary_item_id"];
+            isOneToOne: false;
+            referencedRelation: "vocabulary_items";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
-    Views: { [_ in never]: never };
-    Functions: { [_ in never]: never };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      [_ in never]: never;
+    };
     Enums: {
       app_role: "admin" | "editor";
+      assessment_kind: "checkpoint" | "boss";
       confidence_level: "new" | "beginner" | "intermediate" | "advanced";
+      content_entity_type:
+        | "track"
+        | "section"
+        | "unit"
+        | "lesson"
+        | "exercise"
+        | "vocabulary_item"
+        | "letter"
+        | "grammar_concept"
+        | "story"
+        | "assessment"
+        | "media_asset";
       content_status: "draft" | "published" | "archived";
+      exercise_type:
+        | "choose_image"
+        | "match_urdu_english"
+        | "match_urdu_roman"
+        | "arrange_sentence"
+        | "select_missing_word"
+        | "listen_choose"
+        | "hear_word_select_meaning"
+        | "identify_letter_sound"
+        | "type_short_answer"
+        | "passage_comprehension";
+      lesson_kind: "standard" | "story" | "checkpoint" | "boss";
+      letter_joining_behavior: "joining" | "non_joining" | "conditional";
+      media_asset_type: "image" | "audio_normal" | "audio_slow";
       motion_preference: "system" | "reduced" | "full";
+      skill_area:
+        "reading" | "listening" | "vocabulary" | "grammar" | "comprehension";
       starting_point: "alphabet" | "checkpoint";
       urdu_text_size: "small" | "medium" | "large";
+      vocabulary_alternative_kind: "urdu" | "roman_urdu" | "english";
     };
-    CompositeTypes: { [_ in never]: never };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
   };
 };
 
 type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
+
 type DefaultSchema = DatabaseWithoutInternals[Extract<
   keyof Database,
   "public"
@@ -342,17 +1481,17 @@ export type Tables<
 }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
-      Row: infer Row;
+      Row: infer R;
     }
-    ? Row
+    ? R
     : never
   : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
         DefaultSchema["Views"])
     ? (DefaultSchema["Tables"] &
         DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer Row;
+        Row: infer R;
       }
-      ? Row
+      ? R
       : never
     : never;
 
@@ -368,15 +1507,15 @@ export type TablesInsert<
   schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Insert: infer Insert;
+      Insert: infer I;
     }
-    ? Insert
+    ? I
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Insert: infer Insert;
+        Insert: infer I;
       }
-      ? Insert
+      ? I
       : never
     : never;
 
@@ -392,15 +1531,15 @@ export type TablesUpdate<
   schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Update: infer Update;
+      Update: infer U;
     }
-    ? Update
+    ? U
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Update: infer Update;
+        Update: infer U;
       }
-      ? Update
+      ? U
       : never
     : never;
 
@@ -420,15 +1559,69 @@ export type Enums<
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
     : never;
 
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never;
+
 export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "editor"],
+      assessment_kind: ["checkpoint", "boss"],
       confidence_level: ["new", "beginner", "intermediate", "advanced"],
+      content_entity_type: [
+        "track",
+        "section",
+        "unit",
+        "lesson",
+        "exercise",
+        "vocabulary_item",
+        "letter",
+        "grammar_concept",
+        "story",
+        "assessment",
+        "media_asset",
+      ],
       content_status: ["draft", "published", "archived"],
+      exercise_type: [
+        "choose_image",
+        "match_urdu_english",
+        "match_urdu_roman",
+        "arrange_sentence",
+        "select_missing_word",
+        "listen_choose",
+        "hear_word_select_meaning",
+        "identify_letter_sound",
+        "type_short_answer",
+        "passage_comprehension",
+      ],
+      lesson_kind: ["standard", "story", "checkpoint", "boss"],
+      letter_joining_behavior: ["joining", "non_joining", "conditional"],
+      media_asset_type: ["image", "audio_normal", "audio_slow"],
       motion_preference: ["system", "reduced", "full"],
+      skill_area: [
+        "reading",
+        "listening",
+        "vocabulary",
+        "grammar",
+        "comprehension",
+      ],
       starting_point: ["alphabet", "checkpoint"],
       urdu_text_size: ["small", "medium", "large"],
+      vocabulary_alternative_kind: ["urdu", "roman_urdu", "english"],
     },
   },
 } as const;

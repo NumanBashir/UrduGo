@@ -1,13 +1,13 @@
 # UrduGo Project Status
 
-**Last updated:** 18 July 2026
+**Last updated:** 30 July 2026
 **Status vocabulary:** Pending · Active · Accepted · Blocked
 
 ## Current position
 
-- **Current phase:** Phase 5 — Onboarding
-- **Current review:** Complete Phase 5 onboarding flow
-- **Next delivery:** User acceptance and hosted Phase 5 deployment
+- **Current phase:** Phase 6 — Curriculum data model
+- **Current review:** Complete Phase 6 curriculum model
+- **Next delivery:** User acceptance of the Phase 6 model
 - **Blocked:** No
 
 ## Phase status
@@ -19,8 +19,8 @@
 | 2 — Visual and accessibility foundations     |         16–26 | Accepted |
 | 3 — Supabase and database safety             |         27–38 | Accepted |
 | 4 — Authentication                           |         39–47 | Accepted |
-| 5 — Onboarding                               |         48–55 | Active   |
-| 6 — Curriculum data model                    |         56–66 | Pending  |
+| 5 — Onboarding                               |         48–55 | Accepted |
+| 6 — Curriculum data model                    |         56–66 | Active   |
 | 7 — First polished vertical slice            |         67–88 | Pending  |
 | 8 — Complete exercise engine                 |        89–106 | Pending  |
 | 9 — Learning-path progression                |       107–116 | Pending  |
@@ -50,9 +50,9 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |    17–26 | Accepted | Visual and accessibility foundation                    |
 |    27–38 | Accepted | Supabase/database implementation and security gate     |
 |    39–47 | Accepted | Authentication deployed and accepted                    |
-|       48 | Accepted | Confidence-level question approved                       |
-|    49–55 | Active   | Complete onboarding flow ready for user review           |
-|   56–212 | Pending  | Implement sequentially under their phase gates         |
+|    48–55 | Accepted | Complete onboarding flow approved                        |
+|    56–66 | Active   | Complete curriculum model ready for user review          |
+|   67–212 | Pending  | Implement sequentially under their phase gates           |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
@@ -150,3 +150,39 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - The complete sign-in → profile → interrupted onboarding → resume → override →
   Home → preference-edit → sign-out lifecycle passed at 390 × 844 with no
   horizontal overflow.
+- Existing hosted authentication users are backfilled without overwriting
+  learner data, and stale signed cookies now redirect to sign-in instead of
+  reaching a missing learner row.
+
+## Phase 6 verification
+
+- All ten agreed exercise types use ordered exercise and answer-option records
+  with executable type-specific JSON configuration validation.
+- Vocabulary supports reviewed Roman/Urdu/English alternatives, tags, media,
+  and ordered lesson associations.
+- Urdu letters support joining behavior, written forms, multiple sounds,
+  reviewed audio, and vocabulary examples; grammar concepts support ordered
+  examples and lesson associations.
+- Stories use ordered bilingual segments and reusable
+  passage-comprehension exercises. Checkpoints and bosses use typed assessment
+  definitions, skill coverage, passing rules, three-life-compatible limits,
+  exercise sets, and same-track unlock targets.
+- Media records enforce accessible metadata: images require dimensions and alt
+  text, while normal and slow audio require duration and a visible transcript.
+- Published lessons map reading, listening, vocabulary, grammar, and
+  comprehension weights to exactly 100 with one primary skill.
+- Immutable polymorphic content snapshots retain version history independently
+  from live curriculum records and future learner completion.
+- Deferred database gates reject missing correct answers, invalid ordering,
+  broken story/assessment relationships, incomplete published content, and
+  unpublished parent hierarchies while still allowing incremental draft work.
+- Browser roles can read published choices but cannot directly select answer
+  keys or private feedback; later lesson scoring remains server-authoritative.
+- Canonical version-1 lesson and section JSON contracts, valid fixtures, and
+  invalid fixtures are executable through Zod and documented in
+  `docs/CURRICULUM_JSON.md`.
+- Clean local migration rebuild, 34 pgTAP assertions, and strict local and
+  hosted schema linting passed.
+- Hosted migration history matches the local Phase 6 curriculum migration.
+- Formatting, ESLint, TypeScript, 24 unit tests, and the production build
+  passed.

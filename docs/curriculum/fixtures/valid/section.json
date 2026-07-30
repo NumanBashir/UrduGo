@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "section": {
+    "slug": "alphabet-context",
+    "trackSlug": "urdu-foundations",
+    "title": "Alphabet in Context",
+    "urduTitle": "حروف سیاق میں",
+    "description": "A compact fixture proving stories and assessments fit the same curriculum model.",
+    "order": 1,
+    "status": "draft",
+    "units": [
+      {
+        "slug": "read-and-check",
+        "title": "Read and Check",
+        "order": 0,
+        "lessons": [
+          {
+            "slug": "alif-story",
+            "title": "Alif at Home",
+            "objective": "Read a short passage and answer a comprehension question.",
+            "kind": "story",
+            "order": 0,
+            "difficulty": 1,
+            "estimatedMinutes": 5,
+            "xpReward": 12,
+            "status": "draft",
+            "skills": [
+              {
+                "area": "comprehension",
+                "weight": 60,
+                "primary": true
+              },
+              {
+                "area": "reading",
+                "weight": 40,
+                "primary": false
+              }
+            ],
+            "vocabularySlugs": ["aam"],
+            "newVocabularySlugs": [],
+            "grammarConceptSlugs": [],
+            "newGrammarConceptSlugs": [],
+            "letterSlugs": ["alif"],
+            "exercises": [
+              {
+                "slug": "what-was-seen",
+                "type": "passage_comprehension",
+                "order": 0,
+                "difficulty": 1,
+                "prompt": {
+                  "urdu": "علی نے آم دیکھا۔",
+                  "english": "What did Ali see?"
+                },
+                "config": {
+                  "passageUrdu": "علی نے آم دیکھا۔"
+                },
+                "answers": [
+                  {
+                    "order": 0,
+                    "urdu": "آم",
+                    "english": "A mango",
+                    "correct": true
+                  },
+                  {
+                    "order": 1,
+                    "urdu": "گھر",
+                    "english": "A house",
+                    "correct": false
+                  }
+                ]
+              }
+            ],
+            "story": {
+              "slug": "alif-at-home",
+              "title": "Alif at Home",
+              "segments": [
+                {
+                  "order": 0,
+                  "urdu": "علی نے آم دیکھا۔",
+                  "romanUrdu": "Ali ne aam dekha.",
+                  "english": "Ali saw a mango.",
+                  "normalAudioMediaSlug": "alif-story-segment-normal",
+                  "slowAudioMediaSlug": "alif-story-segment-slow"
+                }
+              ],
+              "comprehensionExerciseSlugs": ["what-was-seen"]
+            }
+          },
+          {
+            "slug": "alphabet-checkpoint",
+            "title": "Alphabet Checkpoint",
+            "objective": "Check early reading and listening recognition.",
+            "kind": "checkpoint",
+            "order": 1,
+            "difficulty": 2,
+            "estimatedMinutes": 6,
+            "xpReward": 20,
+            "status": "draft",
+            "skills": [
+              {
+                "area": "reading",
+                "weight": 50,
+                "primary": true
+              },
+              {
+                "area": "listening",
+                "weight": 50,
+                "primary": false
+              }
+            ],
+            "vocabularySlugs": ["aam"],
+            "newVocabularySlugs": [],
+            "grammarConceptSlugs": [],
+            "newGrammarConceptSlugs": [],
+            "letterSlugs": ["alif"],
+            "exercises": [
+              {
+                "slug": "checkpoint-listen",
+                "type": "listen_choose",
+                "order": 0,
+                "difficulty": 2,
+                "prompt": {
+                  "english": "Choose what you hear.",
+                  "normalAudioMediaSlug": "aam-normal",
+                  "slowAudioMediaSlug": "aam-slow"
+                },
+                "config": {
+                  "audioMode": "both"
+                },
+                "answers": [
+                  {
+                    "order": 0,
+                    "urdu": "آم",
+                    "english": "Mango",
+                    "correct": true
+                  },
+                  {
+                    "order": 1,
+                    "urdu": "گھر",
+                    "english": "House",
+                    "correct": false
+                  }
+                ]
+              }
+            ],
+            "assessment": {
+              "slug": "alphabet-checkpoint",
+              "kind": "checkpoint",
+              "title": "Alphabet Checkpoint",
+              "passingPercentage": 70,
+              "maxLives": 3,
+              "failureGuidance": "Review the early letter and sound lessons.",
+              "coverage": [
+                {
+                  "area": "reading",
+                  "minimumQuestions": 1,
+                  "weight": 50
+                },
+                {
+                  "area": "listening",
+                  "minimumQuestions": 1,
+                  "weight": 50
+                }
+              ],
+              "exerciseSlugs": ["checkpoint-listen"]
+            }
+          },
+          {
+            "slug": "alphabet-boss",
+            "title": "Alphabet Boss",
+            "objective": "Construct a short Urdu sentence with reduced support.",
+            "kind": "boss",
+            "order": 2,
+            "difficulty": 2,
+            "estimatedMinutes": 8,
+            "xpReward": 30,
+            "status": "draft",
+            "skills": [
+              {
+                "area": "grammar",
+                "weight": 50,
+                "primary": true
+              },
+              {
+                "area": "vocabulary",
+                "weight": 50,
+                "primary": false
+              }
+            ],
+            "vocabularySlugs": ["aam"],
+            "newVocabularySlugs": [],
+            "grammarConceptSlugs": ["basic-word-order"],
+            "newGrammarConceptSlugs": [],
+            "letterSlugs": ["alif"],
+            "exercises": [
+              {
+                "slug": "build-mango-sentence",
+                "type": "arrange_sentence",
+                "order": 0,
+                "difficulty": 2,
+                "prompt": {
+                  "english": "Arrange the words: Ali ate a mango."
+                },
+                "config": {
+                  "tokens": ["علی", "نے", "آم", "کھایا"]
+                },
+                "answers": [
+                  {
+                    "order": 0,
+                    "urdu": "علی نے آم کھایا",
+                    "english": "Ali ate a mango.",
+                    "correct": true
+                  }
+                ]
+              }
+            ],
+            "assessment": {
+              "slug": "alphabet-boss",
+              "kind": "boss",
+              "title": "Alphabet Boss",
+              "passingPercentage": 80,
+              "maxLives": 3,
+              "unlocksSectionSlug": "joining-letters",
+              "failureGuidance": "Revisit word order and early vocabulary.",
+              "coverage": [
+                {
+                  "area": "grammar",
+                  "minimumQuestions": 1,
+                  "weight": 50
+                },
+                {
+                  "area": "vocabulary",
+                  "minimumQuestions": 1,
+                  "weight": 50
+                }
+              ],
+              "exerciseSlugs": ["build-mango-sentence"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

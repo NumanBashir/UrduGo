@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "section": {
+    "slug": "invalid-duplicate-order",
+    "trackSlug": "urdu-foundations",
+    "title": "Invalid Duplicate Order",
+    "order": 0,
+    "status": "draft",
+    "units": [
+      {
+        "slug": "first-unit",
+        "title": "First Unit",
+        "order": 0,
+        "lessons": [
+          {
+            "slug": "first-lesson",
+            "title": "First Lesson",
+            "objective": "First duplicate-order fixture lesson.",
+            "kind": "standard",
+            "order": 0,
+            "difficulty": 1,
+            "estimatedMinutes": 3,
+            "xpReward": 10,
+            "status": "draft",
+            "skills": [
+              {
+                "area": "reading",
+                "weight": 100,
+                "primary": true
+              }
+            ],
+            "vocabularySlugs": [],
+            "newVocabularySlugs": [],
+            "grammarConceptSlugs": [],
+            "newGrammarConceptSlugs": [],
+            "letterSlugs": [],
+            "exercises": [
+              {
+                "slug": "type-alif",
+                "type": "type_short_answer",
+                "order": 0,
+                "difficulty": 1,
+                "prompt": {
+                  "english": "Type Alif."
+                },
+                "config": {
+                  "inputMode": "urdu"
+                },
+                "answers": [
+                  {
+                    "order": 0,
+                    "urdu": "ا",
+                    "correct": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "second-unit",
+        "title": "Second Unit",
+        "order": 0,
+        "lessons": [
+          {
+            "slug": "second-lesson",
+            "title": "Second Lesson",
+            "objective": "Second duplicate-order fixture lesson.",
+            "kind": "standard",
+            "order": 0,
+            "difficulty": 1,
+            "estimatedMinutes": 3,
+            "xpReward": 10,
+            "status": "draft",
+            "skills": [
+              {
+                "area": "reading",
+                "weight": 100,
+                "primary": true
+              }
+            ],
+            "vocabularySlugs": [],
+            "newVocabularySlugs": [],
+            "grammarConceptSlugs": [],
+            "newGrammarConceptSlugs": [],
+            "letterSlugs": [],
+            "exercises": [
+              {
+                "slug": "type-bay",
+                "type": "type_short_answer",
+                "order": 0,
+                "difficulty": 1,
+                "prompt": {
+                  "english": "Type Bay."
+                },
+                "config": {
+                  "inputMode": "urdu"
+                },
+                "answers": [
+                  {
+                    "order": 0,
+                    "urdu": "ب",
+                    "correct": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

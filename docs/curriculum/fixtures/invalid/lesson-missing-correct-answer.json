@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "slug": "invalid-no-correct-answer",
+    "title": "Invalid Answer Fixture",
+    "objective": "Prove an exercise cannot omit its correct answer.",
+    "kind": "standard",
+    "order": 0,
+    "difficulty": 1,
+    "estimatedMinutes": 3,
+    "xpReward": 10,
+    "status": "draft",
+    "skills": [
+      {
+        "area": "vocabulary",
+        "weight": 100,
+        "primary": true
+      }
+    ],
+    "vocabularySlugs": [],
+    "newVocabularySlugs": [],
+    "grammarConceptSlugs": [],
+    "newGrammarConceptSlugs": [],
+    "letterSlugs": [],
+    "exercises": [
+      {
+        "slug": "no-correct-option",
+        "type": "select_missing_word",
+        "order": 0,
+        "difficulty": 1,
+        "prompt": {
+          "english": "Complete the sentence."
+        },
+        "config": {
+          "sentenceTemplate": "یہ ___ ہے"
+        },
+        "answers": [
+          {
+            "order": 0,
+            "urdu": "آم",
+            "correct": false
+          },
+          {
+            "order": 1,
+            "urdu": "گھر",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  }
+}

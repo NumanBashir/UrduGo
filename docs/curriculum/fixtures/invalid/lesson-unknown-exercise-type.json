@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "slug": "invalid-exercise-type",
+    "title": "Invalid Exercise Fixture",
+    "objective": "Prove unknown exercise types are rejected.",
+    "kind": "standard",
+    "order": 0,
+    "difficulty": 1,
+    "estimatedMinutes": 3,
+    "xpReward": 10,
+    "status": "draft",
+    "skills": [
+      {
+        "area": "reading",
+        "weight": 100,
+        "primary": true
+      }
+    ],
+    "vocabularySlugs": [],
+    "newVocabularySlugs": [],
+    "grammarConceptSlugs": [],
+    "newGrammarConceptSlugs": [],
+    "letterSlugs": [],
+    "exercises": [
+      {
+        "slug": "unsupported-game",
+        "type": "guess_anything",
+        "order": 0,
+        "difficulty": 1,
+        "prompt": {
+          "english": "This type does not exist."
+        },
+        "config": {},
+        "answers": [
+          {
+            "order": 0,
+            "english": "Anything",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  }
+}

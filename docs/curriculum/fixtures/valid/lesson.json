@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "slug": "hear-alif",
+    "title": "Hear Alif",
+    "urduTitle": "الف کی آواز",
+    "description": "Recognise Alif and its basic sound.",
+    "objective": "Identify Alif when its sound is played.",
+    "kind": "standard",
+    "order": 0,
+    "difficulty": 1,
+    "estimatedMinutes": 4,
+    "xpReward": 10,
+    "status": "draft",
+    "skills": [
+      {
+        "area": "listening",
+        "weight": 60,
+        "primary": true
+      },
+      {
+        "area": "reading",
+        "weight": 40,
+        "primary": false
+      }
+    ],
+    "vocabularySlugs": [],
+    "newVocabularySlugs": [],
+    "grammarConceptSlugs": [],
+    "newGrammarConceptSlugs": [],
+    "letterSlugs": ["alif"],
+    "exercises": [
+      {
+        "slug": "find-alif",
+        "type": "identify_letter_sound",
+        "order": 0,
+        "difficulty": 1,
+        "prompt": {
+          "english": "Which letter makes this sound?",
+          "normalAudioMediaSlug": "alif-normal"
+        },
+        "instructions": "Listen, then choose the matching Urdu letter.",
+        "config": {
+          "direction": "sound_to_letter"
+        },
+        "answers": [
+          {
+            "order": 0,
+            "urdu": "ا",
+            "romanUrdu": "alif",
+            "correct": true,
+            "feedback": "This is Alif."
+          },
+          {
+            "order": 1,
+            "urdu": "ب",
+            "romanUrdu": "bay",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  }
+}
