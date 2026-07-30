@@ -48,8 +48,11 @@ export async function updateSession(request: NextRequest) {
     },
   );
 
-  const { data, error } = await supabase.auth.getClaims();
-  const isAuthenticated = !error && typeof data?.claims?.sub === "string";
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+  const isAuthenticated = !error && user !== null;
   const pathname = request.nextUrl.pathname;
 
   if (isProtectedRoute(pathname) && !isAuthenticated) {

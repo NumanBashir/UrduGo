@@ -19,12 +19,12 @@ export type AuthenticatedViewer = {
 export const getCurrentViewer = cache(
   async (): Promise<AuthenticatedViewer | null> => {
     const supabase = await createServerSupabaseClient();
-    const { data: claimsData, error: claimsError } =
-      await supabase.auth.getClaims();
-    const claims = claimsData?.claims;
-    const subject = claims?.sub;
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
 
-    if (claimsError || typeof subject !== "string") {
+    if (userError || !user) {
       return null;
     }
 
@@ -33,18 +33,16 @@ export const getCurrentViewer = cache(
       .select(
         "display_name, avatar_path, age_confirmed_13_plus, onboarding_completed_at",
       )
-      .eq("id", subject)
+      .eq("id", user.id)
       .maybeSingle();
 
     if (profileError) {
       throw profileError;
     }
 
-    const claimEmail = claims?.email;
-
     return {
-      id: subject,
-      email: typeof claimEmail === "string" ? claimEmail : null,
+      id: user.id,
+      email: user.email ?? null,
       displayName: profile?.display_name ?? "Learner",
       avatarPath: profile?.avatar_path ?? null,
       ageConfirmed13Plus: profile?.age_confirmed_13_plus ?? false,
