@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(13);
+select plan(15);
 
 insert into auth.users (id, email, raw_user_meta_data)
 values
@@ -34,6 +34,31 @@ select ok(
       and onboarding_step = 1
   ),
   'creating an auth user automatically creates learner preferences'
+);
+
+delete from public.learner_preferences
+where user_id = '00000000-0000-4000-8000-000000000102';
+
+delete from public.learner_profiles
+where id = '00000000-0000-4000-8000-000000000102';
+
+select lives_ok(
+  $$ select private.backfill_learner_identity() $$,
+  'the learner identity backfill safely repairs an existing auth user'
+);
+
+select ok(
+  exists (
+    select 1 from public.learner_profiles
+    where id = '00000000-0000-4000-8000-000000000102'
+      and display_name = 'Learner Two'
+  )
+  and exists (
+    select 1 from public.learner_preferences
+    where user_id = '00000000-0000-4000-8000-000000000102'
+      and onboarding_step = 1
+  ),
+  'the learner identity backfill restores the missing profile and preferences'
 );
 
 select is(
