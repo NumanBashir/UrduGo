@@ -5,9 +5,9 @@
 
 ## Current position
 
-- **Current phase:** Phase 6 — Curriculum data model
-- **Current review:** Complete Phase 6 curriculum model
-- **Next delivery:** User acceptance of the Phase 6 model
+- **Current phase:** Phase 7 — First polished vertical slice
+- **Current review:** Complete Phase 7 learning loop
+- **Next delivery:** User acceptance of the Phase 7 vertical slice
 - **Blocked:** No
 
 ## Phase status
@@ -20,8 +20,8 @@
 | 3 — Supabase and database safety             |         27–38 | Accepted |
 | 4 — Authentication                           |         39–47 | Accepted |
 | 5 — Onboarding                               |         48–55 | Accepted |
-| 6 — Curriculum data model                    |         56–66 | Active   |
-| 7 — First polished vertical slice            |         67–88 | Pending  |
+| 6 — Curriculum data model                    |         56–66 | Accepted |
+| 7 — First polished vertical slice            |         67–88 | Active   |
 | 8 — Complete exercise engine                 |        89–106 | Pending  |
 | 9 — Learning-path progression                |       107–116 | Pending  |
 | 10 — Mastery and practice                    |       117–126 | Pending  |
@@ -51,8 +51,9 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |    27–38 | Accepted | Supabase/database implementation and security gate     |
 |    39–47 | Accepted | Authentication deployed and accepted                    |
 |    48–55 | Accepted | Complete onboarding flow approved                        |
-|    56–66 | Active   | Complete curriculum model ready for user review          |
-|   67–212 | Pending  | Implement sequentially under their phase gates           |
+|    56–66 | Accepted | Complete curriculum model approved                        |
+|    67–88 | Active   | Complete vertical slice ready for user review              |
+|   89–212 | Pending  | Implement sequentially under their phase gates             |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
@@ -186,3 +187,37 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Hosted migration history matches the local Phase 6 curriculum migration.
 - Formatting, ESLint, TypeScript, 24 unit tests, and the production build
   passed.
+
+## Phase 7 verification
+
+- The published Urdu Foundations slice contains six ordered Alphabet lessons:
+  three foundation lessons, one story, one checkpoint, and one required boss.
+  A Joining Letters preview becomes active only after the boss is complete.
+- Home displays total XP, streak and daily-goal placeholders, current position,
+  section progress, and a vertical path with completed, active, in-progress,
+  and locked states.
+- Lesson introductions show the learning goal, XP reward, duration, primary
+  skill, three-life rule, and boss-specific Roman-support restriction.
+- Server-authoritative RPCs start attempts, grade protected answer keys, remove
+  lives, requeue missed questions, end zero-life attempts, enforce clean
+  restarts, calculate elapsed time and accuracy, award first-completion XP, and
+  unlock progression.
+- The runner supports letter/sound recognition, Urdu-to-English choices,
+  Urdu-to-Roman matching, normal and slow device speech replay, visible
+  transcripts, and beginner Roman Urdu reveal.
+- Every answer records correctness, response time, hint/support use, and life
+  loss. Lesson, story, checkpoint, boss, learner XP, and completion histories
+  are stored under learner-isolated RLS.
+- Completion pages show XP, accuracy, lives lost, elapsed time, replay, and the
+  next lesson. Failed checkpoints and bosses return non-punitive review
+  guidance; the boss must meet its passing score before Section 2 unlocks.
+- Playwright's 390 × 844 journey signs in, resumes an interrupted attempt,
+  verifies delayed mistake requeueing, and completes the story, checkpoint,
+  and boss before confirming 90 XP and the Section 2 unlock.
+- Browser tests now use an isolated production build on port 3100, so a
+  developer's existing port-3000 server cannot alter pipeline behavior.
+- Clean local migration rebuild, 52 pgTAP assertions, and strict local and
+  hosted schema linting passed. The hosted migration ledger contains both
+  Phase 7 migrations.
+- Formatting, ESLint, TypeScript, 24 unit tests, three Chromium tests, and the
+  production build passed.

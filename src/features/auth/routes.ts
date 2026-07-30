@@ -1,6 +1,12 @@
 export const defaultPostAuthPath = "/home";
 
-const protectedRouteRoots = ["/home", "/profile", "/onboarding", "/admin"];
+const protectedRouteRoots = [
+  "/home",
+  "/profile",
+  "/onboarding",
+  "/admin",
+  "/learn",
+];
 const safePostAuthRoots = protectedRouteRoots;
 
 function matchesRouteRoot(pathname: string, routeRoot: string) {

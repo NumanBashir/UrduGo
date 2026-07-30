@@ -17,6 +17,9 @@ values
     '{"full_name":"Learner Two"}'::jsonb
   );
 
+insert into public.tracks (slug, title, status, sort_order)
+values ('rls-draft-track', 'RLS Draft Track', 'draft', 98);
+
 select ok(
   exists (
     select 1 from public.learner_profiles

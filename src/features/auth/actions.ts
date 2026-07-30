@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { serverEnvironment } from "@/lib/env/server";
@@ -182,9 +181,6 @@ export async function updateProfileAction(
       message: "Your profile could not be saved. Please try again.",
     };
   }
-
-  revalidatePath("/profile");
-  revalidatePath("/home");
 
   return {
     status: "success",

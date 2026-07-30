@@ -9,12 +9,16 @@ export type IconName =
   | "home"
   | "info"
   | "layers"
+  | "lock"
   | "menu"
   | "practice"
   | "profile"
+  | "replay"
   | "settings"
+  | "speaker"
   | "sparkle"
   | "stories"
+  | "trophy"
   | "warning";
 
 type IconProps = SVGProps<SVGSVGElement> & {
@@ -60,6 +64,12 @@ export function Icon({ name, size = 20, ...props }: IconProps) {
         <path d="m3 17 9 5 9-5" />
       </>
     ),
+    lock: (
+      <>
+        <rect x="5" y="10" width="14" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </>
+    ),
     menu: (
       <>
         <path d="M4 7h16" />
@@ -79,10 +89,23 @@ export function Icon({ name, size = 20, ...props }: IconProps) {
         <path d="M4 21a8 8 0 0 1 16 0" />
       </>
     ),
+    replay: (
+      <>
+        <path d="M3 12a9 9 0 1 0 3-6.7" />
+        <path d="M3 4v6h6" />
+      </>
+    ),
     settings: (
       <>
         <circle cx="12" cy="12" r="3" />
         <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21H9.6v-.09A1.7 1.7 0 0 0 8.55 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.2 15a1.7 1.7 0 0 0-1.5-1H2.6v-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.35-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 8.55 4a1.7 1.7 0 0 0 1-1.5V2.4h4v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.88-.35l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19 8.55a1.7 1.7 0 0 0 1.5 1h.1v4h-.1a1.7 1.7 0 0 0-1.1 1.45Z" />
+      </>
+    ),
+    speaker: (
+      <>
+        <path d="M11 5 6 9H2v6h4l5 4z" />
+        <path d="M15 9a4 4 0 0 1 0 6" />
+        <path d="M18 6a8 8 0 0 1 0 12" />
       </>
     ),
     sparkle: (
@@ -97,6 +120,15 @@ export function Icon({ name, size = 20, ...props }: IconProps) {
         <path d="M5 18a2 2 0 0 1 2-2h12" />
         <path d="M9 8h6" />
         <path d="M9 12h4" />
+      </>
+    ),
+    trophy: (
+      <>
+        <path d="M8 21h8" />
+        <path d="M12 17v4" />
+        <path d="M7 4h10v4a5 5 0 0 1-10 0z" />
+        <path d="M7 6H4v2a4 4 0 0 0 4 4" />
+        <path d="M17 6h3v2a4 4 0 0 1-4 4" />
       </>
     ),
     warning: (

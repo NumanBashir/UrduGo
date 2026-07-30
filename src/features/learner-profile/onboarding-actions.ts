@@ -203,9 +203,6 @@ export async function updateOnboardingPreferencesAction(
 
   if (error) return saveError();
 
-  revalidatePath("/profile");
-  revalidatePath("/home");
-
   return {
     status: "success",
     message: "Your learning preferences have been saved.",

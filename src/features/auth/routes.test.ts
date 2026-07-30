@@ -9,6 +9,7 @@ import {
 describe("authentication routes", () => {
   it("recognizes learner and admin route trees", () => {
     expect(isProtectedRoute("/home")).toBe(true);
+    expect(isProtectedRoute("/learn/lesson-id/session")).toBe(true);
     expect(isProtectedRoute("/admin/curriculum")).toBe(true);
     expect(isProtectedRoute("/showcase")).toBe(false);
   });
@@ -17,6 +18,7 @@ describe("authentication routes", () => {
     expect(sanitizePostAuthPath("/profile?updated=true")).toBe(
       "/profile?updated=true",
     );
+    expect(sanitizePostAuthPath("/learn/lesson-id")).toBe("/learn/lesson-id");
     expect(sanitizePostAuthPath("https://evil.example")).toBe("/home");
     expect(sanitizePostAuthPath("//evil.example/admin")).toBe("/home");
     expect(sanitizePostAuthPath("/showcase")).toBe("/home");

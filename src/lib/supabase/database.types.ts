@@ -9,6 +9,77 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      answer_events: {
+        Row: {
+          answer_option_id: string;
+          attempt_id: string;
+          attempt_question_id: string;
+          created_at: string;
+          exercise_id: string;
+          hint_used: boolean;
+          id: string;
+          is_correct: boolean;
+          lives_lost: number;
+          response_time_ms: number | null;
+          roman_support_used: boolean;
+        };
+        Insert: {
+          answer_option_id: string;
+          attempt_id: string;
+          attempt_question_id: string;
+          created_at?: string;
+          exercise_id: string;
+          hint_used?: boolean;
+          id?: string;
+          is_correct: boolean;
+          lives_lost?: number;
+          response_time_ms?: number | null;
+          roman_support_used?: boolean;
+        };
+        Update: {
+          answer_option_id?: string;
+          attempt_id?: string;
+          attempt_question_id?: string;
+          created_at?: string;
+          exercise_id?: string;
+          hint_used?: boolean;
+          id?: string;
+          is_correct?: boolean;
+          lives_lost?: number;
+          response_time_ms?: number | null;
+          roman_support_used?: boolean;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "answer_events_answer_option_id_fkey";
+            columns: ["answer_option_id"];
+            isOneToOne: false;
+            referencedRelation: "answer_options";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "answer_events_attempt_id_fkey";
+            columns: ["attempt_id"];
+            isOneToOne: false;
+            referencedRelation: "lesson_attempts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "answer_events_attempt_question_id_fkey";
+            columns: ["attempt_question_id"];
+            isOneToOne: false;
+            referencedRelation: "attempt_questions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "answer_events_exercise_id_fkey";
+            columns: ["exercise_id"];
+            isOneToOne: false;
+            referencedRelation: "exercises";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       answer_options: {
         Row: {
           created_at: string;
@@ -82,6 +153,54 @@ export type Database = {
             columns: ["slow_audio_asset_id"];
             isOneToOne: false;
             referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      assessment_attempts: {
+        Row: {
+          accuracy: number;
+          assessment_id: string;
+          created_at: string;
+          id: string;
+          lesson_attempt_id: string;
+          passed: boolean;
+          user_id: string;
+          weak_areas: Database["public"]["Enums"]["skill_area"][];
+        };
+        Insert: {
+          accuracy: number;
+          assessment_id: string;
+          created_at?: string;
+          id?: string;
+          lesson_attempt_id: string;
+          passed: boolean;
+          user_id: string;
+          weak_areas?: Database["public"]["Enums"]["skill_area"][];
+        };
+        Update: {
+          accuracy?: number;
+          assessment_id?: string;
+          created_at?: string;
+          id?: string;
+          lesson_attempt_id?: string;
+          passed?: boolean;
+          user_id?: string;
+          weak_areas?: Database["public"]["Enums"]["skill_area"][];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "assessment_attempts_assessment_id_fkey";
+            columns: ["assessment_id"];
+            isOneToOne: false;
+            referencedRelation: "assessments";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "assessment_attempts_lesson_attempt_id_fkey";
+            columns: ["lesson_attempt_id"];
+            isOneToOne: true;
+            referencedRelation: "lesson_attempts";
             referencedColumns: ["id"];
           },
         ];
@@ -223,6 +342,54 @@ export type Database = {
             columns: ["unlocks_section_id"];
             isOneToOne: false;
             referencedRelation: "sections";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      attempt_questions: {
+        Row: {
+          answered_at: string | null;
+          attempt_id: string;
+          created_at: string;
+          exercise_id: string;
+          id: string;
+          occurrence: number;
+          queue_position: number;
+          status: Database["public"]["Enums"]["attempt_question_status"];
+        };
+        Insert: {
+          answered_at?: string | null;
+          attempt_id: string;
+          created_at?: string;
+          exercise_id: string;
+          id?: string;
+          occurrence?: number;
+          queue_position: number;
+          status?: Database["public"]["Enums"]["attempt_question_status"];
+        };
+        Update: {
+          answered_at?: string | null;
+          attempt_id?: string;
+          created_at?: string;
+          exercise_id?: string;
+          id?: string;
+          occurrence?: number;
+          queue_position?: number;
+          status?: Database["public"]["Enums"]["attempt_question_status"];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "attempt_questions_attempt_id_fkey";
+            columns: ["attempt_id"];
+            isOneToOne: false;
+            referencedRelation: "lesson_attempts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "attempt_questions_exercise_id_fkey";
+            columns: ["exercise_id"];
+            isOneToOne: false;
+            referencedRelation: "exercises";
             referencedColumns: ["id"];
           },
         ];
@@ -520,6 +687,98 @@ export type Database = {
         };
         Relationships: [];
       };
+      learner_stats: {
+        Row: {
+          created_at: string;
+          current_streak: number;
+          last_activity_date: string | null;
+          total_xp: number;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          current_streak?: number;
+          last_activity_date?: string | null;
+          total_xp?: number;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          current_streak?: number;
+          last_activity_date?: string | null;
+          total_xp?: number;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      lesson_attempts: {
+        Row: {
+          accuracy: number | null;
+          correct_answers: number;
+          created_at: string;
+          elapsed_seconds: number | null;
+          ended_at: string | null;
+          id: string;
+          initial_lives: number;
+          lesson_id: string;
+          lives_lost: number;
+          lives_remaining: number;
+          started_at: string;
+          status: Database["public"]["Enums"]["lesson_attempt_status"];
+          total_answers: number;
+          updated_at: string;
+          user_id: string;
+          xp_earned: number;
+        };
+        Insert: {
+          accuracy?: number | null;
+          correct_answers?: number;
+          created_at?: string;
+          elapsed_seconds?: number | null;
+          ended_at?: string | null;
+          id?: string;
+          initial_lives?: number;
+          lesson_id: string;
+          lives_lost?: number;
+          lives_remaining?: number;
+          started_at?: string;
+          status?: Database["public"]["Enums"]["lesson_attempt_status"];
+          total_answers?: number;
+          updated_at?: string;
+          user_id: string;
+          xp_earned?: number;
+        };
+        Update: {
+          accuracy?: number | null;
+          correct_answers?: number;
+          created_at?: string;
+          elapsed_seconds?: number | null;
+          ended_at?: string | null;
+          id?: string;
+          initial_lives?: number;
+          lesson_id?: string;
+          lives_lost?: number;
+          lives_remaining?: number;
+          started_at?: string;
+          status?: Database["public"]["Enums"]["lesson_attempt_status"];
+          total_answers?: number;
+          updated_at?: string;
+          user_id?: string;
+          xp_earned?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "lesson_attempts_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lessons";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       lesson_grammar_concepts: {
         Row: {
           created_at: string;
@@ -552,6 +811,47 @@ export type Database = {
           },
           {
             foreignKeyName: "lesson_grammar_concepts_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lessons";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      lesson_progress: {
+        Row: {
+          best_accuracy: number;
+          completion_count: number;
+          first_completed_at: string;
+          latest_completed_at: string;
+          lesson_id: string;
+          total_xp_earned: number;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          best_accuracy: number;
+          completion_count?: number;
+          first_completed_at?: string;
+          latest_completed_at?: string;
+          lesson_id: string;
+          total_xp_earned?: number;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          best_accuracy?: number;
+          completion_count?: number;
+          first_completed_at?: string;
+          latest_completed_at?: string;
+          lesson_id?: string;
+          total_xp_earned?: number;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "lesson_progress_lesson_id_fkey";
             columns: ["lesson_id"];
             isOneToOne: false;
             referencedRelation: "lessons";
@@ -1020,6 +1320,44 @@ export type Database = {
           },
         ];
       };
+      story_progress: {
+        Row: {
+          best_accuracy: number;
+          completion_count: number;
+          first_completed_at: string;
+          latest_completed_at: string;
+          story_id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          best_accuracy: number;
+          completion_count?: number;
+          first_completed_at?: string;
+          latest_completed_at?: string;
+          story_id: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          best_accuracy?: number;
+          completion_count?: number;
+          first_completed_at?: string;
+          latest_completed_at?: string;
+          story_id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "story_progress_story_id_fkey";
+            columns: ["story_id"];
+            isOneToOne: false;
+            referencedRelation: "stories";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       story_questions: {
         Row: {
           created_at: string;
@@ -1413,11 +1751,30 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      get_lesson_attempt_snapshot: {
+        Args: { target_attempt_id: string };
+        Returns: Json;
+      };
+      start_lesson_attempt: {
+        Args: { target_lesson_id: string };
+        Returns: string;
+      };
+      submit_lesson_answer: {
+        Args: {
+          response_time_ms?: number;
+          target_answer_option_id: string;
+          target_attempt_id: string;
+          target_exercise_id: string;
+          used_hint?: boolean;
+          used_roman_support?: boolean;
+        };
+        Returns: Json;
+      };
     };
     Enums: {
       app_role: "admin" | "editor";
       assessment_kind: "checkpoint" | "boss";
+      attempt_question_status: "pending" | "correct" | "incorrect";
       confidence_level: "new" | "beginner" | "intermediate" | "advanced";
       content_entity_type:
         | "track"
@@ -1443,6 +1800,8 @@ export type Database = {
         | "identify_letter_sound"
         | "type_short_answer"
         | "passage_comprehension";
+      lesson_attempt_status:
+        "in_progress" | "completed" | "failed" | "abandoned";
       lesson_kind: "standard" | "story" | "checkpoint" | "boss";
       letter_joining_behavior: "joining" | "non_joining" | "conditional";
       media_asset_type: "image" | "audio_normal" | "audio_slow";
@@ -1581,6 +1940,7 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "editor"],
       assessment_kind: ["checkpoint", "boss"],
+      attempt_question_status: ["pending", "correct", "incorrect"],
       confidence_level: ["new", "beginner", "intermediate", "advanced"],
       content_entity_type: [
         "track",
@@ -1607,6 +1967,12 @@ export const Constants = {
         "identify_letter_sound",
         "type_short_answer",
         "passage_comprehension",
+      ],
+      lesson_attempt_status: [
+        "in_progress",
+        "completed",
+        "failed",
+        "abandoned",
       ],
       lesson_kind: ["standard", "story", "checkpoint", "boss"],
       letter_joining_behavior: ["joining", "non_joining", "conditional"],

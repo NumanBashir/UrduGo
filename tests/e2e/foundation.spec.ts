@@ -1,4 +1,4 @@
-import type { APIRequestContext } from "@playwright/test";
+import type { APIRequestContext, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
 type MailpitMessage = {
@@ -48,11 +48,41 @@ async function waitForEmailOtp(request: APIRequestContext, recipient: string) {
   return otp;
 }
 
+async function completeLesson(
+  page: Page,
+  title: string,
+  questionCount: number,
+) {
+  await expect(
+    page.getByRole("heading", { level: 1, name: title }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Start lesson" }).click();
+
+  for (let index = 0; index < questionCount; index += 1) {
+    await page.getByRole("radio").first().check();
+
+    if (index < questionCount - 1) {
+      await page.getByRole("button", { name: "Check answer" }).click();
+      await expect(page.getByText("Correct", { exact: true })).toBeVisible();
+      await page.getByRole("link", { name: "Continue" }).click();
+    } else {
+      await Promise.all([
+        page.waitForURL(/\/complete\?attempt=/, { timeout: 15_000 }),
+        page.getByRole("button", { name: "Check answer" }).click(),
+      ]);
+    }
+  }
+
+  await expect(
+    page.getByText("Lesson complete", { exact: true }),
+  ).toBeVisible();
+}
+
 test("email learner lifecycle is protected and isolated from admin", async ({
   page,
   request,
 }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(120_000);
   await page.setViewportSize({ width: 390, height: 844 });
   const email = `phase4-${Date.now()}@urdugo.test`;
 
@@ -63,7 +93,7 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Continue with Google" }),
-  ).toBeDisabled();
+  ).toBeVisible();
 
   await page.getByLabel("Email address").fill(email);
   await page
@@ -142,7 +172,69 @@ test("email learner lifecycle is protected and isolated from admin", async ({
       name: "Welcome, Phase Four Learner",
     }),
   ).toBeVisible();
-  await expect(page.getByText(/10-minute daily plan/i)).toBeVisible();
+  await expect(page.getByText("10 min", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      level: 2,
+      name: "Learn from letters to stories",
+    }),
+  ).toBeVisible();
+
+  await page.getByRole("link", { name: "Start next lesson" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Meet Alif" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Start lesson" }).click();
+
+  await page.getByRole("radio").nth(1).check();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.getByText("Not quite", { exact: true })).toBeVisible();
+  await expect(page.getByText(/question will return later/i)).toBeVisible();
+  await expect(page.getByLabel("2 lives remaining")).toBeVisible();
+
+  await page.goto("/home");
+  await page.getByRole("link", { name: "Resume lesson" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Meet Alif" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Resume lesson" }).click();
+  await expect(page).toHaveURL(/\/session\?attempt=/);
+
+  await page.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.getByText("Correct", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Continue" }).click();
+  await page.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page).toHaveURL(/\/complete\?attempt=/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Meet Alif" }),
+  ).toBeVisible();
+  await expect(page.getByText("67%", { exact: true })).toBeVisible();
+
+  await page.getByRole("link", { name: "Next: First Words" }).click();
+  await completeLesson(page, "First Words", 2);
+
+  await page.getByRole("link", { name: "Next: Script Partners" }).click();
+  await completeLesson(page, "Script Partners", 2);
+
+  await page.getByRole("link", { name: "Next: A Mango at Home" }).click();
+  await completeLesson(page, "A Mango at Home", 1);
+
+  await page.getByRole("link", { name: "Next: Alphabet Checkpoint" }).click();
+  await completeLesson(page, "Alphabet Checkpoint", 2);
+
+  await page.getByRole("link", { name: "Next: Alphabet Boss" }).click();
+  await completeLesson(page, "Alphabet Boss", 3);
+  await expect(
+    page.getByText("Boss cleared — Joining Letters is now unlocked."),
+  ).toBeVisible();
+
+  await page.goto("/home");
+  await expect(page.getByText("90 XP", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Up next.*Joining Preview/i }),
+  ).toBeVisible();
 
   await page.goto("/onboarding");
   await expect(page).toHaveURL(/\/home$/);
@@ -158,7 +250,7 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   ).toBeVisible();
 
   await page.goto("/home");
-  await expect(page.getByText(/15-minute daily plan/i)).toBeVisible();
+  await expect(page.getByText("15 min", { exact: true })).toBeVisible();
 
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/home\?notice=admin-required$/);
@@ -184,7 +276,7 @@ test("sign-in and learner navigation fit a narrow phone", async ({ page }) => {
   await expect(page.getByLabel("Email address")).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Continue with Google" }),
-  ).toBeDisabled();
+  ).toBeVisible();
 
   const hasHorizontalOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,

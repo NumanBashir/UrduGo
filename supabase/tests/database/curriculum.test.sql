@@ -4,6 +4,41 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(19);
 
+insert into public.tracks (id, slug, title, sort_order)
+values (
+  '91000000-0000-4000-8000-000000000001',
+  'curriculum-test-track',
+  'Curriculum Test Track',
+  90
+);
+
+insert into public.sections (id, track_id, slug, title, sort_order)
+values (
+  '92000000-0000-4000-8000-000000000001',
+  '91000000-0000-4000-8000-000000000001',
+  'curriculum-test-section',
+  'Curriculum Test Section',
+  0
+);
+
+insert into public.units (id, section_id, slug, title, sort_order)
+values (
+  '93000000-0000-4000-8000-000000000001',
+  '92000000-0000-4000-8000-000000000001',
+  'curriculum-test-unit',
+  'Curriculum Test Unit',
+  0
+);
+
+insert into public.lessons (id, unit_id, slug, title, sort_order)
+values (
+  '94000000-0000-4000-8000-000000000001',
+  '93000000-0000-4000-8000-000000000001',
+  'curriculum-test-lesson',
+  'Curriculum Test Lesson',
+  0
+);
+
 select is(
   (
     select count(*)
@@ -133,8 +168,8 @@ insert into public.vocabulary_items (
   part_of_speech, image_asset_id, normal_audio_asset_id, slow_audio_asset_id
 )
 values (
-  '51000000-0000-4000-8000-000000000001',
-  'aam',
+  '95100000-0000-4000-8000-000000000001',
+  'test-aam',
   'آم',
   'aam',
   'mango',
@@ -148,7 +183,7 @@ insert into public.vocabulary_alternatives (
   vocabulary_item_id, alternative_kind, value
 )
 values (
-  '51000000-0000-4000-8000-000000000001',
+  '95100000-0000-4000-8000-000000000001',
   'roman_urdu',
   'am'
 );
@@ -162,7 +197,7 @@ values (
 
 insert into public.vocabulary_tags (vocabulary_item_id, tag_id)
 values (
-  '51000000-0000-4000-8000-000000000001',
+  '95100000-0000-4000-8000-000000000001',
   '52000000-0000-4000-8000-000000000001'
 );
 
@@ -170,8 +205,8 @@ insert into public.lesson_vocabulary (
   lesson_id, vocabulary_item_id, is_new, sort_order
 )
 values (
-  '40000000-0000-4000-8000-000000000001',
-  '51000000-0000-4000-8000-000000000001',
+  '94000000-0000-4000-8000-000000000001',
+  '95100000-0000-4000-8000-000000000001',
   true,
   0
 );
@@ -182,7 +217,7 @@ select ok(
     from public.lesson_vocabulary
     join public.vocabulary_alternatives using (vocabulary_item_id)
     join public.vocabulary_tags using (vocabulary_item_id)
-    where lesson_id = '40000000-0000-4000-8000-000000000001'
+    where lesson_id = '94000000-0000-4000-8000-000000000001'
       and value = 'am'
   ),
   'vocabulary alternatives, tags, and lesson associations are representable'
@@ -192,11 +227,11 @@ insert into public.letters (
   id, slug, character, urdu_name, roman_name, joining_behavior
 )
 values (
-  '53000000-0000-4000-8000-000000000001',
-  'alif',
-  'ا',
-  'الف',
-  'alif',
+  '95300000-0000-4000-8000-000000000001',
+  'test-ttay',
+  'ٹ',
+  'ٹے',
+  'ttay',
   'non_joining'
 );
 
@@ -205,7 +240,7 @@ insert into public.letter_sounds (
   slow_audio_asset_id, sort_order
 )
 values (
-  '53000000-0000-4000-8000-000000000001',
+  '95300000-0000-4000-8000-000000000001',
   'long aa',
   'aa',
   '50000000-0000-4000-8000-000000000002',
@@ -215,8 +250,8 @@ values (
 
 insert into public.letter_examples (letter_id, vocabulary_item_id, sort_order)
 values (
-  '53000000-0000-4000-8000-000000000001',
-  '51000000-0000-4000-8000-000000000001',
+  '95300000-0000-4000-8000-000000000001',
+  '95100000-0000-4000-8000-000000000001',
   0
 );
 
@@ -245,7 +280,7 @@ insert into public.lesson_grammar_concepts (
   lesson_id, grammar_concept_id, is_new, sort_order
 )
 values (
-  '40000000-0000-4000-8000-000000000001',
+  '94000000-0000-4000-8000-000000000001',
   '54000000-0000-4000-8000-000000000001',
   true,
   0
@@ -256,13 +291,13 @@ select ok(
     select 1
     from public.letter_examples
     join public.letter_sounds using (letter_id)
-    where vocabulary_item_id = '51000000-0000-4000-8000-000000000001'
+    where vocabulary_item_id = '95100000-0000-4000-8000-000000000001'
   )
   and exists (
     select 1
     from public.lesson_grammar_concepts
     join public.grammar_examples using (grammar_concept_id)
-    where lesson_id = '40000000-0000-4000-8000-000000000001'
+    where lesson_id = '94000000-0000-4000-8000-000000000001'
   ),
   'letters, sounds, examples, and grammar associations are representable'
 );
@@ -271,11 +306,11 @@ update public.lessons
 set
   lesson_kind = 'story',
   objective = 'Read and understand a short mango story.'
-where id = '40000000-0000-4000-8000-000000000001';
+where id = '94000000-0000-4000-8000-000000000001';
 
 insert into public.lesson_skills (lesson_id, skill_area, weight, is_primary)
 values (
-  '40000000-0000-4000-8000-000000000001',
+  '94000000-0000-4000-8000-000000000001',
   'comprehension',
   100,
   true
@@ -287,7 +322,7 @@ insert into public.exercises (
 )
 values (
   '55000000-0000-4000-8000-000000000001',
-  '40000000-0000-4000-8000-000000000001',
+  '94000000-0000-4000-8000-000000000001',
   'mango-story-question',
   'passage_comprehension',
   'علی نے آم دیکھا۔',
@@ -321,8 +356,8 @@ insert into public.stories (
 values (
   '56000000-0000-4000-8000-000000000001',
   'mango-story',
-  '20000000-0000-4000-8000-000000000001',
-  '40000000-0000-4000-8000-000000000001',
+  '92000000-0000-4000-8000-000000000001',
+  '94000000-0000-4000-8000-000000000001',
   'The Mango',
   1
 );
@@ -356,8 +391,8 @@ insert into public.lessons (
   id, unit_id, slug, title, objective, lesson_kind, sort_order
 )
 values (
-  '40000000-0000-4000-8000-000000000002',
-  '30000000-0000-4000-8000-000000000001',
+  '94000000-0000-4000-8000-000000000002',
+  '93000000-0000-4000-8000-000000000001',
   'alphabet-checkpoint',
   'Alphabet Checkpoint',
   'Check early reading.',
@@ -370,7 +405,7 @@ insert into public.exercises (
 )
 values (
   '55000000-0000-4000-8000-000000000002',
-  '40000000-0000-4000-8000-000000000002',
+  '94000000-0000-4000-8000-000000000002',
   'checkpoint-typed-answer',
   'type_short_answer',
   'Type Alif.',
@@ -394,9 +429,9 @@ insert into public.assessments (
 )
 values (
   '58000000-0000-4000-8000-000000000001',
-  'alphabet-checkpoint',
-  '20000000-0000-4000-8000-000000000001',
-  '40000000-0000-4000-8000-000000000002',
+  'test-alphabet-checkpoint',
+  '92000000-0000-4000-8000-000000000001',
+  '94000000-0000-4000-8000-000000000002',
   'checkpoint',
   'Alphabet Checkpoint',
   70,
@@ -449,7 +484,7 @@ select throws_ok(
         lesson_id, slug, exercise_type, prompt_english, sort_order, config
       )
       values (
-        '40000000-0000-4000-8000-000000000002',
+        '94000000-0000-4000-8000-000000000002',
         'missing-correct-answer',
         'type_short_answer',
         'Type the answer.',
@@ -474,8 +509,8 @@ select throws_ok(
         id, unit_id, slug, title, objective, lesson_kind, sort_order
       )
       values (
-        '40000000-0000-4000-8000-000000000003',
-        '30000000-0000-4000-8000-000000000001',
+        '94000000-0000-4000-8000-000000000003',
+        '93000000-0000-4000-8000-000000000001',
         'mismatched-assessment',
         'Mismatched Assessment',
         'Prove hierarchy validation.',
@@ -489,8 +524,8 @@ select throws_ok(
       )
       values (
         'mismatched-assessment',
-        '20000000-0000-4000-8000-000000000001',
-        '40000000-0000-4000-8000-000000000003',
+        '92000000-0000-4000-8000-000000000001',
+        '94000000-0000-4000-8000-000000000003',
         'boss',
         'Mismatched Assessment',
         80
@@ -530,7 +565,7 @@ select throws_ok(
     begin
       update public.lessons
       set status = 'published', published_at = timezone('utc', now())
-      where id = '40000000-0000-4000-8000-000000000001';
+      where id = '94000000-0000-4000-8000-000000000001';
 
       set constraints all immediate;
     end;
@@ -543,19 +578,19 @@ select throws_ok(
 
 update public.tracks
 set status = 'published', published_at = timezone('utc', now())
-where id = '10000000-0000-4000-8000-000000000001';
+where id = '91000000-0000-4000-8000-000000000001';
 
 update public.sections
 set status = 'published', published_at = timezone('utc', now())
-where id = '20000000-0000-4000-8000-000000000001';
+where id = '92000000-0000-4000-8000-000000000001';
 
 update public.units
 set status = 'published', published_at = timezone('utc', now())
-where id = '30000000-0000-4000-8000-000000000001';
+where id = '93000000-0000-4000-8000-000000000001';
 
 update public.lessons
 set status = 'published', published_at = timezone('utc', now())
-where id = '40000000-0000-4000-8000-000000000001';
+where id = '94000000-0000-4000-8000-000000000001';
 
 update public.exercises
 set status = 'published', published_at = timezone('utc', now())
@@ -574,7 +609,7 @@ select throws_ok(
     begin
       update public.lesson_skills
       set weight = 50
-      where lesson_id = '40000000-0000-4000-8000-000000000001';
+      where lesson_id = '94000000-0000-4000-8000-000000000001';
 
       set constraints all immediate;
     end;
@@ -623,7 +658,7 @@ select throws_ok(
       lesson_id, slug, exercise_type, prompt_english, sort_order, config
     )
     values (
-      '40000000-0000-4000-8000-000000000002',
+      '94000000-0000-4000-8000-000000000002',
       'learner-authored-exercise',
       'type_short_answer',
       'A learner must not create this.',

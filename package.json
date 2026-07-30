@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:e2e": "URDUGO_E2E=true NEXT_PUBLIC_APP_URL=http://127.0.0.1:3100 NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=false NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH next build",
     "start": "next start",
+    "start:e2e": "URDUGO_E2E=true next start --hostname 127.0.0.1 --port 3100",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",

@@ -1,11 +1,11 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { Markhor } from "@/components/mascot/markhor";
-import { UrduText } from "@/components/typography/urdu-text";
-import { Button, Card, Feedback, Icon, Progress } from "@/components/ui";
+import { Card, Feedback, Icon, Progress } from "@/components/ui";
 import { requireViewer } from "@/features/auth/data-access";
-import { getOnboardingData } from "@/features/learner-profile/onboarding-data";
-import { startingPointLabel } from "@/features/learner-profile/onboarding-options";
+import { getLearningDashboard } from "@/features/lessons/data-access";
+import { LearningPath } from "@/features/lessons/learning-path";
 
 export default async function LearnerHomePage({
   searchParams,
@@ -15,8 +15,10 @@ export default async function LearnerHomePage({
   const viewer = await requireViewer("/home");
   if (!viewer.onboardingCompletedAt) redirect("/onboarding");
 
-  const onboarding = await getOnboardingData(viewer.id);
-  const params = await searchParams;
+  const [dashboard, params] = await Promise.all([
+    getLearningDashboard(viewer.id),
+    searchParams,
+  ]);
 
   return (
     <div className="grid gap-8">
@@ -26,80 +28,118 @@ export default async function LearnerHomePage({
         </Feedback>
       ) : params.notice === "onboarding-complete" ? (
         <Feedback tone="success" title="Your learning plan is ready">
-          <p>
-            UrduGo saved every onboarding answer. You chose to{" "}
-            {startingPointLabel(
-              onboarding.startingPoint ??
-                onboarding.recommendedStartingPoint ??
-                "alphabet",
-            ).toLowerCase()}
-            .
-          </p>
+          <p>Start with the highlighted lesson below.</p>
+        </Feedback>
+      ) : params.notice === "lesson-complete" ? (
+        <Feedback tone="success" title="Progress saved">
+          <p>Your XP and next lesson are ready.</p>
         </Feedback>
       ) : null}
+
       <section className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
         <div className="grid gap-3">
           <p className="text-label text-primary tracking-[0.18em] uppercase">
-            Your course
+            {dashboard.trackTitle}
           </p>
           <h1 className="text-title tracking-tight">
             Welcome, {viewer.displayName}
           </h1>
           <p className="text-body-lg text-muted max-w-2xl">
-            Your {onboarding.dailyGoalMinutes}-minute daily plan is ready. The
-            full learning path will appear here as the curriculum is built.
+            {dashboard.currentLesson
+              ? `Continue with ${dashboard.currentLesson.title}. Small lessons, clear feedback, and a three-life challenge await.`
+              : "You completed every published UrduGo lesson. Brilliant work."}
           </p>
+          {dashboard.currentLesson ? (
+            <Link
+              href={`/learn/${dashboard.currentLesson.id}`}
+              className="rounded-control border-primary bg-primary hover:bg-primary-hover shadow-resting text-body inline-flex min-h-12 w-full items-center justify-center gap-2 border px-5 py-3 font-semibold text-white transition-colors sm:w-fit"
+            >
+              <Icon
+                name={
+                  dashboard.currentLesson.activeAttemptId ? "replay" : "book"
+                }
+              />
+              {dashboard.currentLesson.activeAttemptId
+                ? "Resume lesson"
+                : "Start next lesson"}
+            </Link>
+          ) : null}
         </div>
         <Markhor state="welcome" size="md" className="mx-auto" />
       </section>
 
-      <Card elevated className="grid gap-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <section
+        aria-label="Learning summary"
+        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        <Card>
+          <p className="text-caption text-muted">Total XP</p>
+          <p className="text-heading mt-1">{dashboard.totalXp} XP</p>
+        </Card>
+        <Card>
+          <p className="text-caption text-muted">Current streak</p>
+          <p className="text-heading mt-1">
+            {dashboard.currentStreak}{" "}
+            {dashboard.currentStreak === 1 ? "day" : "days"}
+          </p>
+        </Card>
+        <Card>
+          <p className="text-caption text-muted">Path progress</p>
+          <p className="text-heading mt-1">
+            {dashboard.completedLessons}/{dashboard.totalLessons}
+          </p>
+        </Card>
+        <Card>
+          <p className="text-caption text-muted">Daily goal</p>
+          <p className="text-heading mt-1">{dashboard.dailyGoalMinutes} min</p>
+        </Card>
+      </section>
+
+      <Card className="grid gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-label text-primary">Section 1 · Foundations</p>
-            <h2 className="text-heading mt-1">Urdu alphabet</h2>
-            <UrduText className="text-muted mt-1 block text-xl">
-              اردو حروفِ تہجی
-            </UrduText>
+            <p className="text-label text-primary">Today</p>
+            <h2 className="text-heading">Daily learning goal</h2>
           </div>
           <span className="rounded-pill bg-achievement/15 text-gold-700 px-3 py-1 text-sm font-bold">
-            {onboarding.dailyGoalMinutes} min daily
+            {dashboard.dailyGoalMinutes} minutes
           </span>
         </div>
         <Progress
           value={0}
-          max={onboarding.dailyGoalMinutes}
+          max={dashboard.dailyGoalMinutes}
           label="Today’s learning goal"
         />
-        <p className="text-body text-muted">
-          Starting choice:{" "}
-          <span className="text-foreground font-semibold">
-            {startingPointLabel(
-              onboarding.startingPoint ??
-                onboarding.recommendedStartingPoint ??
-                "alphabet",
-            )}
-          </span>
+        <p className="text-caption text-muted">
+          Time tracking joins this placeholder in a later analytics phase.
         </p>
-        <Button className="w-full sm:w-fit" disabled>
-          <Icon name="book" />
-          Lessons arrive in Phase 7
-        </Button>
       </Card>
+
+      <section aria-labelledby="learning-path-heading" className="grid gap-4">
+        <div>
+          <p className="text-label text-primary">Your path</p>
+          <h2 id="learning-path-heading" className="text-heading">
+            Learn from letters to stories
+          </h2>
+        </div>
+        <LearningPath sections={dashboard.sections} />
+      </section>
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card id="practice">
           <Icon name="practice" className="text-primary mb-4" size={28} />
           <h2 className="text-heading">Practice</h2>
           <p className="text-body text-muted mt-2">
-            Personalized review unlocks after your first lesson.
+            Replay any completed path lesson. Personalized mistake review
+            arrives in Phase 8.
           </p>
         </Card>
         <Card id="stories">
           <Icon name="stories" className="text-primary mb-4" size={28} />
           <h2 className="text-heading">Stories</h2>
           <p className="text-body text-muted mt-2">
-            Natural Urdu reading begins after the core foundations.
+            Your first story, “A Mango at Home,” is already on the Alphabet
+            path.
           </p>
         </Card>
       </div>
