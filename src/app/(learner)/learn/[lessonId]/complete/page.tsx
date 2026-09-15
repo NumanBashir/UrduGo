@@ -5,6 +5,7 @@ import { Markhor } from "@/components/mascot/markhor";
 import { Button, Card, Icon } from "@/components/ui";
 import { requireViewer } from "@/features/auth/data-access";
 import { startLessonAction } from "@/features/lessons/actions";
+import { ContentReport } from "@/features/lessons/content-report";
 import {
   getAttemptSnapshot,
   getLearningDashboard,
@@ -111,6 +112,20 @@ export default async function LessonCompletePage({
           </form>
         </div>
       </Card>
+      {snapshot.lastFeedback && (
+        <div className="grid gap-3 text-left">
+          <p>
+            {snapshot.lastFeedback.correct
+              ? "Final answer: correct."
+              : "Final answer: not quite."}{" "}
+            {snapshot.lastFeedback.feedback}
+          </p>
+          {!snapshot.lastFeedback.correct && (
+            <p>Correct answer: {snapshot.lastFeedback.correctAnswer}</p>
+          )}
+          <ContentReport questionId={snapshot.lastFeedback.questionId} />
+        </div>
+      )}
     </div>
   );
 }

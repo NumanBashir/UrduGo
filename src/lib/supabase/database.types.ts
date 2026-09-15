@@ -11,7 +11,7 @@ export type Database = {
     Tables: {
       answer_events: {
         Row: {
-          answer_option_id: string;
+          answer_option_id: string | null;
           attempt_id: string;
           attempt_question_id: string;
           created_at: string;
@@ -22,9 +22,10 @@ export type Database = {
           lives_lost: number;
           response_time_ms: number | null;
           roman_support_used: boolean;
+          submitted_answer: Json | null;
         };
         Insert: {
-          answer_option_id: string;
+          answer_option_id?: string | null;
           attempt_id: string;
           attempt_question_id: string;
           created_at?: string;
@@ -35,9 +36,10 @@ export type Database = {
           lives_lost?: number;
           response_time_ms?: number | null;
           roman_support_used?: boolean;
+          submitted_answer?: Json | null;
         };
         Update: {
-          answer_option_id?: string;
+          answer_option_id?: string | null;
           attempt_id?: string;
           attempt_question_id?: string;
           created_at?: string;
@@ -48,6 +50,7 @@ export type Database = {
           lives_lost?: number;
           response_time_ms?: number | null;
           roman_support_used?: boolean;
+          submitted_answer?: Json | null;
         };
         Relationships: [
           {
@@ -394,6 +397,41 @@ export type Database = {
           },
         ];
       };
+      content_reports: {
+        Row: {
+          attempt_question_id: string;
+          created_at: string;
+          details: string;
+          id: string;
+          reason: string;
+          user_id: string;
+        };
+        Insert: {
+          attempt_question_id: string;
+          created_at?: string;
+          details: string;
+          id?: string;
+          reason: string;
+          user_id: string;
+        };
+        Update: {
+          attempt_question_id?: string;
+          created_at?: string;
+          details?: string;
+          id?: string;
+          reason?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "content_reports_attempt_question_id_fkey";
+            columns: ["attempt_question_id"];
+            isOneToOne: false;
+            referencedRelation: "attempt_questions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       content_versions: {
         Row: {
           change_summary: string | null;
@@ -426,6 +464,64 @@ export type Database = {
           version_number?: number;
         };
         Relationships: [];
+      };
+      exercise_accepted_answers: {
+        Row: {
+          answer: string;
+          exercise_id: string;
+        };
+        Insert: {
+          answer: string;
+          exercise_id: string;
+        };
+        Update: {
+          answer?: string;
+          exercise_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "exercise_accepted_answers_exercise_id_fkey";
+            columns: ["exercise_id"];
+            isOneToOne: false;
+            referencedRelation: "exercises";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      exercise_pairs: {
+        Row: {
+          exercise_id: string;
+          id: string;
+          left_text: string;
+          right_key: string;
+          right_text: string;
+          sort_order: number;
+        };
+        Insert: {
+          exercise_id: string;
+          id?: string;
+          left_text: string;
+          right_key?: string;
+          right_text: string;
+          sort_order: number;
+        };
+        Update: {
+          exercise_id?: string;
+          id?: string;
+          left_text?: string;
+          right_key?: string;
+          right_text?: string;
+          sort_order?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "exercise_pairs_exercise_id_fkey";
+            columns: ["exercise_id"];
+            isOneToOne: false;
+            referencedRelation: "exercises";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       exercises: {
         Row: {
@@ -1755,16 +1851,20 @@ export type Database = {
         Args: { target_attempt_id: string };
         Returns: Json;
       };
+      phase7_attempt_snapshot: {
+        Args: { target_attempt_id: string };
+        Returns: Json;
+      };
       start_lesson_attempt: {
         Args: { target_lesson_id: string };
         Returns: string;
       };
-      submit_lesson_answer: {
+      submit_exercise_answer: {
         Args: {
           response_time_ms?: number;
-          target_answer_option_id: string;
+          submitted: Json;
           target_attempt_id: string;
-          target_exercise_id: string;
+          target_question_id: string;
           used_hint?: boolean;
           used_roman_support?: boolean;
         };

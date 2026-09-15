@@ -7,6 +7,7 @@ import { requireViewer } from "@/features/auth/data-access";
 import { AudioReplay } from "@/features/lessons/audio-replay";
 import { getAttemptSnapshot } from "@/features/lessons/data-access";
 import { QuestionForm } from "@/features/lessons/question-form";
+import { ContentReport } from "@/features/lessons/content-report";
 
 export default async function LessonSessionPage({
   params,
@@ -74,26 +75,34 @@ export default async function LessonSessionPage({
       </header>
 
       <Card elevated className="grid gap-6">
-        <div className="grid gap-3">
-          <p className="text-label text-primary">
-            {question.instructions ?? "Choose the best answer."}
-          </p>
-          <h1 className="grid gap-3">
-            {question.promptUrdu ? (
-              <UrduText className="block text-4xl font-bold sm:text-5xl">
-                {question.promptUrdu}
-              </UrduText>
-            ) : null}
-            {question.promptEnglish ? (
-              <span className="text-heading">{question.promptEnglish}</span>
-            ) : null}
-          </h1>
-        </div>
+        {!showFeedback && (
+          <div className="grid gap-3">
+            <p className="text-label text-primary">
+              {question.instructions ?? "Choose the best answer."}
+            </p>
+            <h1 className="grid gap-3">
+              {question.promptUrdu ? (
+                <UrduText className="block text-4xl font-bold sm:text-5xl">
+                  {question.promptUrdu}
+                </UrduText>
+              ) : null}
+              {question.promptEnglish ? (
+                <span className="text-heading">{question.promptEnglish}</span>
+              ) : null}
+            </h1>
+          </div>
+        )}
 
-        {question.promptUrdu && question.transcript ? (
+        {!showFeedback &&
+        (question.normalAudio ||
+          (question.promptUrdu && question.transcript)) ? (
           <AudioReplay
-            text={question.promptUrdu}
-            transcript={question.transcript}
+            text={question.promptUrdu ?? ""}
+            transcript={
+              question.transcript ?? question.normalAudio?.transcript ?? ""
+            }
+            normalAudio={question.normalAudio}
+            slowAudio={question.slowAudio}
           />
         ) : null}
 
@@ -122,6 +131,7 @@ export default async function LessonSessionPage({
           </div>
         ) : (
           <QuestionForm
+            key={question.questionId}
             attemptId={snapshot.attemptId}
             lessonId={lessonId}
             question={question}
@@ -129,6 +139,14 @@ export default async function LessonSessionPage({
           />
         )}
       </Card>
+      <ContentReport
+        key={
+          showFeedback ? snapshot.lastFeedback!.questionId : question.questionId
+        }
+        questionId={
+          showFeedback ? snapshot.lastFeedback!.questionId : question.questionId
+        }
+      />
     </div>
   );
 }

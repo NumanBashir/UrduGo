@@ -74,6 +74,15 @@ const exerciseBaseSchema = z
     prompt: promptSchema,
     instructions: shortTextSchema.optional(),
     answers: z.array(answerOptionSchema).min(1),
+    hint: shortTextSchema.optional(),
+    acceptedAnswers: z.array(shortTextSchema).max(30).optional(),
+    pairs: z
+      .array(
+        z.object({ left: shortTextSchema, right: shortTextSchema }).strict(),
+      )
+      .min(2)
+      .max(20)
+      .optional(),
   })
   .strict();
 
@@ -109,6 +118,17 @@ const arrangeSentenceExerciseSchema = exerciseBaseSchema.extend({
   config: z
     .object({
       tokens: z.array(shortTextSchema).min(2),
+      tokenAudio: z
+        .record(
+          z.string().regex(/^\d+$/),
+          z
+            .url()
+            .refine(
+              (value) => value.startsWith("https://"),
+              "Word audio must use HTTPS.",
+            ),
+        )
+        .optional(),
     })
     .strict(),
 });
@@ -157,6 +177,7 @@ const typeShortAnswerExerciseSchema = exerciseBaseSchema.extend({
   config: z
     .object({
       inputMode: z.enum(["urdu", "roman_urdu", "either"]),
+      keyboard: z.array(z.string().min(1).max(4)).min(1).max(80).optional(),
     })
     .strict(),
 });
@@ -166,6 +187,7 @@ const passageComprehensionExerciseSchema = exerciseBaseSchema.extend({
   config: z
     .object({
       passageUrdu: longTextSchema,
+      passageEnglish: longTextSchema.optional(),
     })
     .strict(),
 });
@@ -195,6 +217,32 @@ export const exerciseImportSchema = z
     passageComprehensionExerciseSchema,
   ])
   .superRefine((exercise, context) => {
+    if (exercise.pairs && !exercise.type.startsWith("match_"))
+      context.addIssue({
+        code: "custom",
+        path: ["pairs"],
+        message: "Pairs belong only to matching exercises.",
+      });
+    if (
+      exercise.acceptedAnswers &&
+      !["type_short_answer", "arrange_sentence"].includes(exercise.type)
+    )
+      context.addIssue({
+        code: "custom",
+        path: ["acceptedAnswers"],
+        message:
+          "Accepted alternatives belong only to typed or sentence answers.",
+      });
+    if (
+      exercise.pairs &&
+      "pairCount" in exercise.config &&
+      exercise.pairs.length !== exercise.config.pairCount
+    )
+      context.addIssue({
+        code: "custom",
+        path: ["pairs"],
+        message: "Pair count must match config.pairCount.",
+      });
     if (!exercise.answers.some((answer) => answer.correct)) {
       context.addIssue({
         code: "custom",

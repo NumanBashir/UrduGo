@@ -61,16 +61,7 @@ export type AttemptOption = {
   englishText: string | null;
 };
 
-export type AttemptQuestion = {
-  id: string;
-  type: string;
-  promptUrdu: string | null;
-  promptRomanUrdu: string | null;
-  promptEnglish: string | null;
-  instructions: string | null;
-  transcript: string | null;
-  options: AttemptOption[];
-};
+export type AttemptQuestion = import("./exercise-contract").Exercise;
 
 export type AttemptSnapshot = {
   attemptId: string;
@@ -98,6 +89,7 @@ export type AttemptSnapshot = {
   };
   currentQuestion: AttemptQuestion | null;
   lastFeedback: {
+    questionId: string;
     correct: boolean;
     selectedAnswer: string | null;
     correctAnswer: string | null;

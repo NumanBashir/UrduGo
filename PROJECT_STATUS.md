@@ -1,13 +1,13 @@
 # UrduGo Project Status
 
-**Last updated:** 30 July 2026
+**Last updated:** 15 September 2026
 **Status vocabulary:** Pending · Active · Accepted · Blocked
 
 ## Current position
 
-- **Current phase:** Phase 7 — First polished vertical slice
-- **Current review:** Complete Phase 7 learning loop
-- **Next delivery:** User acceptance of the Phase 7 vertical slice
+- **Current phase:** Phase 8 — Complete exercise engine
+- **Current review:** All ten exercise formats, server grading, support, audio controls, and reporting
+- **Next delivery:** User review of Phase 8, then Phase 9 learning-path progression
 - **Blocked:** No
 
 ## Phase status
@@ -21,8 +21,8 @@
 | 4 — Authentication                           |         39–47 | Accepted |
 | 5 — Onboarding                               |         48–55 | Accepted |
 | 6 — Curriculum data model                    |         56–66 | Accepted |
-| 7 — First polished vertical slice            |         67–88 | Active   |
-| 8 — Complete exercise engine                 |        89–106 | Pending  |
+| 7 — First polished vertical slice            |         67–88 | Accepted |
+| 8 — Complete exercise engine                 |        89–106 | Active   |
 | 9 — Learning-path progression                |       107–116 | Pending  |
 | 10 — Mastery and practice                    |       117–126 | Pending  |
 | 11 — Curriculum administration               |       127–143 | Pending  |
@@ -52,8 +52,9 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |    39–47 | Accepted | Authentication deployed and accepted                    |
 |    48–55 | Accepted | Complete onboarding flow approved                        |
 |    56–66 | Accepted | Complete curriculum model approved                        |
-|    67–88 | Active   | Complete vertical slice ready for user review              |
-|   89–212 | Pending  | Implement sequentially under their phase gates             |
+|    67–88 | Accepted | Vertical slice accepted by user                            |
+|  89–106 | Active   | Exercise engine implemented; local review guide in `docs/EXERCISE_ENGINE.md` |
+| 107–212 | Pending  | Implement sequentially under their phase gates             |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
@@ -221,3 +222,16 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
   Phase 7 migrations.
 - Formatting, ESLint, TypeScript, 24 unit tests, three Chromium tests, and the
   production build passed.
+
+## Phase 8 implementation — ready for review
+
+- All ten exercise formats share a typed renderer and server-authoritative grading, lives, retry queue, and feedback flow.
+- Added image choices, pair matching, RTL sentence tiles, missing words, listening formats, typed answers, passage questions, and full/restricted Urdu keyboards.
+- Added answer normalization, protected accepted alternatives, hint/support tracking, reduced Roman support after three unassisted successes, and highest-difficulty final challenges.
+- Added separate normal/slow recording controls, expandable transcripts, explicit device-speech fallback, and question reports before/after answering.
+- Added `/showcase/exercises` for UI review and `npm run dev:local` for isolated Docker-backed testing. See `docs/EXERCISE_ENGINE.md`.
+- Final verification on 15 September: formatting, lint, TypeScript, 40 unit tests, 134 database assertions, schema lint, all 13 Chromium tests, and the production build passed.
+- Fixed the onboarding browser test to wait for its save to finish before navigating away, eliminating the observed resumption race.
+- Four Phase 8 migrations are applied locally only. No hosted database changes, uploads, deployment, staging, or commits were performed.
+- Reviewed audio and broad exercise content still require curriculum production. Manual VoiceOver review remains part of user/release accessibility review; automated checks verify labelled controls, keyboard use, reduced-motion mode, and phone-width layout.
+- Phase 8 remains Active until user acceptance; Phase 9 has not started.

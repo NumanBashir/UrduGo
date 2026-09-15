@@ -1,5 +1,6 @@
 import "server-only";
 
+import { exerciseSchema } from "./exercise-contract";
 import { cache } from "react";
 import { z } from "zod";
 
@@ -44,27 +45,10 @@ const attemptSnapshotSchema = z.object({
     queueTotal: z.number().int().nonnegative(),
     originalQuestionCount: z.number().int().positive(),
   }),
-  currentQuestion: z
-    .object({
-      id: z.uuid(),
-      type: z.string(),
-      promptUrdu: z.string().nullable(),
-      promptRomanUrdu: z.string().nullable(),
-      promptEnglish: z.string().nullable(),
-      instructions: z.string().nullable(),
-      transcript: z.string().nullable(),
-      options: z.array(
-        z.object({
-          id: z.uuid(),
-          urduText: z.string().nullable(),
-          romanUrdu: z.string().nullable(),
-          englishText: z.string().nullable(),
-        }),
-      ),
-    })
-    .nullable(),
+  currentQuestion: exerciseSchema.nullable(),
   lastFeedback: z
     .object({
+      questionId: z.uuid(),
       correct: z.boolean(),
       selectedAnswer: z.string().nullable(),
       correctAnswer: z.string().nullable(),
@@ -317,5 +301,24 @@ export async function getAttemptSnapshot(attemptId: string) {
   });
 
   if (error) throw error;
-  return attemptSnapshotSchema.parse(data) satisfies AttemptSnapshot;
+  const snapshot = attemptSnapshotSchema.parse(data) satisfies AttemptSnapshot;
+  const question = snapshot.currentQuestion;
+  if (question) {
+    // Private reviewed media needs a short-lived server-issued URL.
+    const media = [
+      question.normalAudio,
+      question.slowAudio,
+      ...question.options.map((option) => option.image),
+    ];
+    await Promise.all(
+      media.map(async (asset) => {
+        if (!asset || asset.bucket !== "private-media") return;
+        const { data, error } = await supabase.storage
+          .from(asset.bucket)
+          .createSignedUrl(asset.path, 3600);
+        if (!error && data) asset.url = data.signedUrl;
+      }),
+    );
+  }
+  return snapshot;
 }

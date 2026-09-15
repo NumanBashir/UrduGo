@@ -11,8 +11,13 @@ const lessonIdSchema = z.uuid();
 const answerSubmissionSchema = z.object({
   attemptId: z.uuid(),
   lessonId: z.uuid(),
-  exerciseId: z.uuid(),
-  answerOptionId: z.uuid(),
+  questionId: z.uuid(),
+  answer: z.union([
+    z.object({ optionId: z.uuid() }),
+    z.object({ text: z.string().trim().min(1).max(1000) }),
+    z.object({ pairs: z.record(z.string(), z.string()) }),
+  ]),
+  usedHint: z.enum(["true", "false"]).transform((value) => value === "true"),
   responseTimeMs: z.coerce.number().int().min(0).max(3_600_000).default(0),
   usedRomanSupport: z
     .enum(["true", "false"])
@@ -23,6 +28,33 @@ const answerSubmissionSchema = z.object({
 function getString(formData: FormData, key: string) {
   const value = formData.get(key);
   return typeof value === "string" ? value : "";
+}
+
+export async function reportContentAction(
+  _previous: string,
+  formData: FormData,
+) {
+  const viewer = await requireViewer("/home");
+  const parsed = z
+    .object({
+      questionId: z.uuid(),
+      reason: z.enum(["answer", "translation", "audio", "other"]),
+      details: z.string().trim().min(1).max(1000),
+    })
+    .safeParse(Object.fromEntries(formData));
+  if (!parsed.success)
+    return "Please choose a problem type and describe the issue (up to 1,000 characters).";
+  const supabase = await createServerSupabaseClient();
+  const { error } = await supabase.from("content_reports").insert({
+    user_id: viewer.id,
+    attempt_question_id: parsed.data.questionId,
+    reason: parsed.data.reason,
+    details: parsed.data.details,
+  });
+  if (error?.code === "23505")
+    return "Thank you — this question has already been reported.";
+  if (error) return "We could not save your report. Please try again.";
+  return "Thank you — your report was saved for review.";
 }
 
 export async function startLessonAction(formData: FormData) {
@@ -42,15 +74,28 @@ export async function startLessonAction(formData: FormData) {
   redirect(`/learn/${lessonId}/session?attempt=${attemptId}`);
 }
 
-export async function submitLessonAnswerAction(formData: FormData) {
-  const parsed = answerSubmissionSchema.parse({
+export async function submitLessonAnswerAction(
+  _previous: string,
+  formData: FormData,
+) {
+  let answer: unknown;
+  try {
+    answer = JSON.parse(getString(formData, "answer"));
+  } catch {
+    return "Please choose or enter an answer.";
+  }
+  const validation = answerSubmissionSchema.safeParse({
     attemptId: getString(formData, "attemptId"),
     lessonId: getString(formData, "lessonId"),
-    exerciseId: getString(formData, "exerciseId"),
-    answerOptionId: getString(formData, "answerOptionId"),
+    questionId: getString(formData, "questionId"),
+    answer,
+    usedHint: getString(formData, "usedHint"),
     responseTimeMs: getString(formData, "responseTimeMs"),
     usedRomanSupport: getString(formData, "usedRomanSupport"),
   });
+
+  if (!validation.success) return "Please complete your answer and try again.";
+  const parsed = validation.data;
 
   const viewer = await requireViewer(
     `/learn/${parsed.lessonId}/session?attempt=${parsed.attemptId}`,
@@ -58,16 +103,19 @@ export async function submitLessonAnswerAction(formData: FormData) {
   if (!viewer.onboardingCompletedAt) redirect("/onboarding");
 
   const supabase = await createServerSupabaseClient();
-  const { data, error } = await supabase.rpc("submit_lesson_answer", {
+  const { data, error } = await supabase.rpc("submit_exercise_answer", {
     target_attempt_id: parsed.attemptId,
-    target_exercise_id: parsed.exerciseId,
-    target_answer_option_id: parsed.answerOptionId,
+    target_question_id: parsed.questionId,
+    submitted: parsed.answer,
     response_time_ms: parsed.responseTimeMs,
-    used_hint: false,
+    used_hint: parsed.usedHint,
     used_roman_support: parsed.usedRomanSupport,
   });
 
-  if (error) throw error;
+  if (error)
+    return error.code === "22023" || error.code === "42501"
+      ? "This question is no longer available or the answer was invalid. Refresh the lesson to continue."
+      : "We could not check your answer. Please try again; refresh if the connection was interrupted.";
 
   const result = z
     .object({ status: z.enum(["in_progress", "completed", "failed"]) })

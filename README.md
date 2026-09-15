@@ -13,6 +13,8 @@ UrduGo is a mobile-first Urdu learning web application planned from the alphabet
 
 Authentication setup and testing are documented in `docs/AUTHENTICATION.md`.
 
+Phase 8 exercise-engine review and local testing are documented in [docs/EXERCISE_ENGINE.md](docs/EXERCISE_ENGINE.md). Use `npm run dev:local` to explicitly select Docker Supabase without changing hosted settings in `.env.local`.
+
 
 ## Commands
 

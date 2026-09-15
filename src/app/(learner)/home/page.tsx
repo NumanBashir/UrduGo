@@ -131,7 +131,7 @@ export default async function LearnerHomePage({
           <h2 className="text-heading">Practice</h2>
           <p className="text-body text-muted mt-2">
             Replay any completed path lesson. Personalized mistake review
-            arrives in Phase 8.
+            arrives in Phase 10.
           </p>
         </Card>
         <Card id="stories">

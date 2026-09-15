@@ -133,6 +133,13 @@ test("email learner lifecycle is protected and isolated from admin", async ({
     .click();
   await page.getByRole("button", { name: "Continue" }).click();
 
+  // Wait for the saved step before testing navigation away and resumption.
+  await expect(
+    page.getByRole("group", {
+      name: "How much Urdu would you like to study each day?",
+    }),
+  ).toBeVisible();
+
   await page.goto("/profile");
   await expect(
     page.getByRole("heading", { level: 1, name: "Profile" }),

@@ -4,6 +4,11 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(18);
 
+create function pg_temp.submit_test_answer(attempt_id uuid, exercise_id uuid, option_id uuid, response_ms integer default 0, hint boolean default false, roman boolean default false) returns jsonb language sql as $$
+select public.submit_exercise_answer(attempt_id,(select id from public.attempt_questions where attempt_questions.attempt_id=submit_test_answer.attempt_id and status='pending' order by queue_position limit 1),jsonb_build_object('optionId',option_id),response_ms,hint,roman);
+$$;
+
+
 insert into auth.users (id, email, raw_user_meta_data)
 values
   (
@@ -79,7 +84,7 @@ select is(
 
 select is(
   (
-    public.submit_lesson_answer(
+    pg_temp.submit_test_answer(
       (select first_attempt_id from progress_test_state),
       '60000000-0000-4000-8000-000000000001',
       (
@@ -135,7 +140,7 @@ set failed_attempt_id = public.start_lesson_attempt(
   '40000000-0000-4000-8000-000000000001'
 );
 
-select public.submit_lesson_answer(
+select pg_temp.submit_test_answer(
   (select failed_attempt_id from progress_test_state),
   '60000000-0000-4000-8000-000000000001',
   (
@@ -146,7 +151,7 @@ select public.submit_lesson_answer(
   )
 );
 
-select public.submit_lesson_answer(
+select pg_temp.submit_test_answer(
   (select failed_attempt_id from progress_test_state),
   '60000000-0000-4000-8000-000000000002',
   (
@@ -159,7 +164,7 @@ select public.submit_lesson_answer(
 
 select is(
   (
-    public.submit_lesson_answer(
+    pg_temp.submit_test_answer(
       (select failed_attempt_id from progress_test_state),
       '60000000-0000-4000-8000-000000000001',
       (
@@ -248,7 +253,7 @@ begin
       order by answer.sort_order
       limit 1;
 
-      perform public.submit_lesson_answer(
+      perform pg_temp.submit_test_answer(
         attempt_id,
         current_exercise_id,
         answer_id,
