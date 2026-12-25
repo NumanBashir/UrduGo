@@ -63,69 +63,86 @@ function humanizeSkill(value: string | undefined) {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
+export const getAccess = cache(async () => {
+  const db = await createServerSupabaseClient();
+  const { data, error } = await db.rpc("learning_access");
+  if (error) throw error;
+  return data;
+});
+
 export const getLearningDashboard = cache(
-  async (userId: string): Promise<LearningDashboard> => {
+  async (
+    userId: string,
+    selection?: { track?: string; lesson?: string },
+  ): Promise<LearningDashboard> => {
+    const access = await getAccess();
+    const tracks = new Map<string, LearningDashboard["tracks"][number]>();
+    for (const row of access) {
+      const track = tracks.get(row.track_slug) ?? {
+        slug: row.track_slug,
+        title: row.track_title,
+        started: !!row.last_started,
+        locked: true,
+      };
+      if (row.path_state !== "locked") track.locked = false;
+      tracks.set(row.track_slug, track);
+    }
+    const selected = selection?.lesson
+      ? access.find((row) => row.lesson_id === selection.lesson)?.track_slug
+      : selection?.track;
+    const latest = access
+      .filter((row) => row.last_started)
+      .sort(
+        (a, b) => Date.parse(b.last_started!) - Date.parse(a.last_started!),
+      )[0];
+    const trackSlug =
+      selected && tracks.has(selected)
+        ? selected
+        : (latest?.track_slug ?? "urdu-foundations");
+    const byLesson = new Map(
+      access
+        .filter((row) => row.track_slug === trackSlug)
+        .map((row) => [row.lesson_id, row]),
+    );
+
     const supabase = await createServerSupabaseClient();
-    const [
-      trackResult,
-      sectionsResult,
-      unitsResult,
-      lessonsResult,
-      progressResult,
-      attemptsResult,
-      statsResult,
-      preferencesResult,
-    ] = await Promise.all([
-      supabase
-        .from("tracks")
-        .select("id, title")
-        .eq("slug", "urdu-foundations")
-        .eq("status", "published")
-        .single(),
-      supabase
-        .from("sections")
-        .select("id, track_id, title, urdu_title, description, sort_order")
-        .eq("status", "published")
-        .order("sort_order"),
-      supabase
-        .from("units")
-        .select("id, section_id, title, urdu_title, sort_order")
-        .eq("status", "published")
-        .order("sort_order"),
-      supabase
-        .from("lessons")
-        .select(
-          "id, unit_id, title, urdu_title, description, objective, lesson_kind, estimated_minutes, xp_reward, sort_order",
-        )
-        .eq("status", "published")
-        .order("sort_order"),
-      supabase
-        .from("lesson_progress")
-        .select("lesson_id")
-        .eq("user_id", userId),
-      supabase
-        .from("lesson_attempts")
-        .select("id, lesson_id")
-        .eq("user_id", userId)
-        .eq("status", "in_progress"),
-      supabase
-        .from("learner_stats")
-        .select("total_xp, current_streak")
-        .eq("user_id", userId)
-        .maybeSingle(),
-      supabase
-        .from("learner_preferences")
-        .select("daily_goal_minutes")
-        .eq("user_id", userId)
-        .single(),
-    ]);
+    const [trackResult, attemptsResult, statsResult, preferencesResult] =
+      await Promise.all([
+        supabase
+          .from("tracks")
+          .select(
+            `
+          title, sections(id, title, urdu_title, description, sort_order,
+            units(id, title, urdu_title, sort_order,
+              lessons(id, title, urdu_title, description, objective, lesson_kind,
+                estimated_minutes, xp_reward, sort_order)))
+        `,
+          )
+          .eq("slug", trackSlug)
+          .eq("status", "published")
+          .eq("sections.status", "published")
+          .eq("sections.units.status", "published")
+          .eq("sections.units.lessons.status", "published")
+          .single(),
+        supabase
+          .from("lesson_attempts")
+          .select("id, lesson_id")
+          .eq("user_id", userId)
+          .eq("status", "in_progress"),
+        supabase
+          .from("learner_stats")
+          .select("total_xp, current_streak")
+          .eq("user_id", userId)
+          .maybeSingle(),
+        supabase
+          .from("learner_preferences")
+          .select("daily_goal_minutes")
+          .eq("user_id", userId)
+          .single(),
+      ]);
 
     for (const result of [
       trackResult,
-      sectionsResult,
-      unitsResult,
-      lessonsResult,
-      progressResult,
       attemptsResult,
       statsResult,
       preferencesResult,
@@ -138,9 +155,6 @@ export const getLearningDashboard = cache(
       throw new Error("The published learning path is unavailable.");
     }
 
-    const completedIds = new Set(
-      (progressResult.data ?? []).map((item) => item.lesson_id),
-    );
     const attempts = new Map(
       (attemptsResult.data ?? []).map((attempt) => [
         attempt.lesson_id,
@@ -148,70 +162,45 @@ export const getLearningDashboard = cache(
       ]),
     );
 
-    const unitsBySection = new Map<
-      string,
-      Array<{
-        id: string;
-        title: string;
-        urdu_title: string | null;
-        sort_order: number;
-      }>
-    >();
-    for (const unit of unitsResult.data ?? []) {
-      const sectionUnits = unitsBySection.get(unit.section_id) ?? [];
-      sectionUnits.push(unit);
-      unitsBySection.set(unit.section_id, sectionUnits);
-    }
-
-    const lessonsByUnit = new Map<string, typeof lessonsResult.data>();
-    for (const lesson of lessonsResult.data ?? []) {
-      const unitLessons = lessonsByUnit.get(lesson.unit_id) ?? [];
-      unitLessons.push(lesson);
-      lessonsByUnit.set(lesson.unit_id, unitLessons);
-    }
-
-    let foundActive = false;
+    const byOrder = (a: { sort_order: number }, b: { sort_order: number }) =>
+      a.sort_order - b.sort_order;
     let currentLesson: PathLesson | null = null;
     let totalLessons = 0;
 
-    const sections = (sectionsResult.data ?? [])
-      .filter((section) => section.track_id === track.id)
+    const sections = track.sections
+      .sort(byOrder)
       .map((section) => {
-        const units = (unitsBySection.get(section.id) ?? [])
-          .sort((left, right) => left.sort_order - right.sort_order)
+        const units = section.units
+          .filter((unit) => unit.lessons.length > 0)
+          .sort(byOrder)
           .map((unit) => ({
             id: unit.id,
             title: unit.title,
             urduTitle: unit.urdu_title,
-            lessons: (lessonsByUnit.get(unit.id) ?? [])
-              .sort((left, right) => left.sort_order - right.sort_order)
-              .map((lesson): PathLesson => {
-                totalLessons += 1;
-                const completed = completedIds.has(lesson.id);
-                const state = completed
-                  ? "completed"
-                  : !foundActive
-                    ? "active"
-                    : "locked";
+            lessons: unit.lessons.sort(byOrder).map((lesson): PathLesson => {
+              totalLessons += 1;
+              const rule = byLesson.get(lesson.id);
+              const state = z
+                .enum(["active", "challenge", "locked", "completed", "skipped"])
+                .parse(rule?.path_state ?? "locked");
+              const pathLesson = {
+                id: lesson.id,
+                title: lesson.title,
+                urduTitle: lesson.urdu_title,
+                description: lesson.description,
+                objective: lesson.objective,
+                kind: lesson.lesson_kind,
+                estimatedMinutes: lesson.estimated_minutes,
+                xpReward: lesson.xp_reward,
+                state,
+                lives: rule?.lives ?? 3,
+                passMark: rule?.pass_mark ?? null,
+                activeAttemptId: attempts.get(lesson.id) ?? null,
+              } satisfies PathLesson;
 
-                if (state === "active") foundActive = true;
-
-                const pathLesson = {
-                  id: lesson.id,
-                  title: lesson.title,
-                  urduTitle: lesson.urdu_title,
-                  description: lesson.description,
-                  objective: lesson.objective,
-                  kind: lesson.lesson_kind,
-                  estimatedMinutes: lesson.estimated_minutes,
-                  xpReward: lesson.xp_reward,
-                  state,
-                  activeAttemptId: attempts.get(lesson.id) ?? null,
-                } satisfies PathLesson;
-
-                if (state === "active") currentLesson = pathLesson;
-                return pathLesson;
-              }),
+              if (state === "active") currentLesson = pathLesson;
+              return pathLesson;
+            }),
           }));
         const sectionLessons = units.flatMap((unit) => unit.lessons);
 
@@ -226,16 +215,22 @@ export const getLearningDashboard = cache(
           ).length,
           totalLessons: sectionLessons.length,
         };
-      });
+      })
+      .filter((section) => section.totalLessons > 0);
 
     return {
       trackTitle: track.title,
+      trackSlug,
+      tracks: [...tracks.values()],
       sections,
       currentLesson,
       totalXp: statsResult.data?.total_xp ?? 0,
       currentStreak: statsResult.data?.current_streak ?? 0,
       dailyGoalMinutes: preferencesResult.data.daily_goal_minutes,
-      completedLessons: completedIds.size,
+      completedLessons: sections.reduce(
+        (sum, section) => sum + section.completedLessons,
+        0,
+      ),
       totalLessons,
     };
   },
@@ -245,7 +240,7 @@ export async function getLessonIntro(
   lessonId: string,
   userId: string,
 ): Promise<LessonIntro | null> {
-  const dashboard = await getLearningDashboard(userId);
+  const dashboard = await getLearningDashboard(userId, { lesson: lessonId });
   const lesson = dashboard.sections
     .flatMap((section) => section.units)
     .flatMap((unit) => unit.lessons)
@@ -254,7 +249,7 @@ export async function getLessonIntro(
   if (!lesson || lesson.state === "locked") return null;
 
   const supabase = await createServerSupabaseClient();
-  const [skillsResult, storyResult] = await Promise.all([
+  const [skillsResult, storyResult, history] = await Promise.all([
     supabase
       .from("lesson_skills")
       .select("skill_area, is_primary")
@@ -264,29 +259,59 @@ export async function getLessonIntro(
       ? supabase
           .from("stories")
           .select(
-            "story_segments(id, urdu_text, roman_urdu, english_text, sort_order)",
+            `story_segments(id, urdu_text, roman_urdu, english_text, sort_order,
+          normal:media_assets!story_segments_normal_audio_asset_id_fkey(storage_bucket,storage_path,status),
+          slow:media_assets!story_segments_slow_audio_asset_id_fkey(storage_bucket,storage_path,status))`,
           )
           .eq("lesson_id", lessonId)
           .eq("status", "published")
           .maybeSingle()
       : Promise.resolve({ data: null, error: null }),
+    lesson.kind === "story" && lesson.state === "completed"
+      ? supabase
+          .from("lesson_attempts")
+          .select("id,ended_at,correct_answers,total_answers,accuracy")
+          .eq("user_id", userId)
+          .eq("lesson_id", lessonId)
+          .in("status", ["completed", "failed"])
+          .order("ended_at", { ascending: false })
+      : Promise.resolve({ data: [], error: null }),
   ]);
-
+  if (history.error) throw history.error;
+  async function recording(
+    asset: {
+      storage_bucket: string;
+      storage_path: string;
+      status: string;
+    } | null,
+  ) {
+    if (asset?.status !== "published") return null;
+    const { storage_bucket: bucket, storage_path: path } = asset;
+    if (bucket !== "private-media") return { bucket, path };
+    const { data } = await supabase.storage
+      .from(bucket)
+      .createSignedUrl(path, 3600);
+    return data ? { bucket, path, url: data.signedUrl } : null;
+  }
   if (skillsResult.error) throw skillsResult.error;
   if (storyResult.error) throw storyResult.error;
 
-  const storySegments =
+  const storySegments = await Promise.all(
     storyResult.data?.story_segments
       ?.sort((left, right) => left.sort_order - right.sort_order)
-      .map((segment) => ({
+      .map(async (segment) => ({
+        normalAudio: await recording(segment.normal),
+        slowAudio: await recording(segment.slow),
         id: segment.id,
         urduText: segment.urdu_text,
         romanUrdu: segment.roman_urdu,
         englishText: segment.english_text,
-      })) ?? [];
+      })) ?? [],
+  );
 
   return {
     ...lesson,
+    history: history.data ?? [],
     primarySkill: humanizeSkill(
       skillsResult.data?.find((skill) => skill.is_primary)?.skill_area,
     ),
@@ -321,4 +346,87 @@ export async function getAttemptSnapshot(attemptId: string) {
     );
   }
   return snapshot;
+}
+
+export async function getReview(
+  userId: string,
+  lessonId: string,
+  attemptId: string,
+) {
+  const db = await createServerSupabaseClient();
+  const [dashboard, result] = await Promise.all([
+    getLearningDashboard(userId, { lesson: lessonId }),
+    db
+      .from("assessment_attempts")
+      .select("weak_areas")
+      .eq("user_id", userId)
+      .eq("lesson_attempt_id", attemptId)
+      .maybeSingle(),
+  ]);
+  if (result.error) throw result.error;
+  const weak = result.data?.weak_areas ?? [];
+  const section = dashboard.sections.find((s) =>
+    s.units.some((u) => u.lessons.some((l) => l.id === lessonId)),
+  );
+  const candidates = section?.units.flatMap((u) => u.lessons) ?? [];
+  const earlier = candidates
+    .slice(
+      0,
+      candidates.findIndex((l) => l.id === lessonId),
+    )
+    .filter((l) => l.kind === "standard" || l.kind === "story");
+  if (!earlier.length || !weak.length) return { weak, lessons: [] };
+  const skills = await db
+    .from("lesson_skills")
+    .select("skill_area,lesson_id,weight")
+    .in(
+      "lesson_id",
+      earlier.map((l) => l.id),
+    )
+    .in("skill_area", weak);
+  if (skills.error) throw skills.error;
+  const score = (id: string) =>
+    skills.data.reduce(
+      (sum, row) => (row.lesson_id === id ? sum + row.weight : sum),
+      0,
+    );
+  return {
+    weak,
+    lessons: earlier
+      .filter((l) => score(l.id) > 0)
+      .sort((a, b) => score(b.id) - score(a.id))
+      .slice(0, 3),
+  };
+}
+
+export async function getStories(userId: string) {
+  const db = await createServerSupabaseClient();
+  const [access, progress] = await Promise.all([
+    getAccess(),
+    db
+      .from("story_progress")
+      .select(
+        "best_accuracy,completion_count,stories!inner(id,lesson_id,title,urdu_title,difficulty)",
+      )
+      .eq("user_id", userId)
+      .eq("stories.status", "published")
+      .order("latest_completed_at", { ascending: false }),
+  ]);
+  if (progress.error) throw progress.error;
+  return progress.data.flatMap(({ stories: story, ...stats }) => {
+    const track = access.find(
+      (row) =>
+        row.lesson_id === story.lesson_id && row.path_state === "completed",
+    );
+    return track
+      ? [
+          {
+            ...story,
+            ...stats,
+            slug: track.track_slug,
+            track: track.track_title,
+          },
+        ]
+      : [];
+  });
 }

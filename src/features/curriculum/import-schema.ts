@@ -86,10 +86,19 @@ const exerciseBaseSchema = z
   })
   .strict();
 
+const itemMetadata = {
+  masteryKey: z
+    .string()
+    .regex(/^[a-z0-9][a-z0-9:_-]{0,119}$/)
+    .optional(),
+  skillArea: skillAreaSchema.optional(),
+};
+
 const chooseImageExerciseSchema = exerciseBaseSchema.extend({
   type: z.literal("choose_image"),
   config: z
     .object({
+      ...itemMetadata,
       promptMode: z.enum(["text", "audio"]),
     })
     .strict(),
@@ -99,6 +108,7 @@ const matchUrduEnglishExerciseSchema = exerciseBaseSchema.extend({
   type: z.literal("match_urdu_english"),
   config: z
     .object({
+      ...itemMetadata,
       pairCount: z.number().int().min(2),
     })
     .strict(),
@@ -108,6 +118,7 @@ const matchUrduRomanExerciseSchema = exerciseBaseSchema.extend({
   type: z.literal("match_urdu_roman"),
   config: z
     .object({
+      ...itemMetadata,
       pairCount: z.number().int().min(2),
     })
     .strict(),
@@ -117,6 +128,7 @@ const arrangeSentenceExerciseSchema = exerciseBaseSchema.extend({
   type: z.literal("arrange_sentence"),
   config: z
     .object({
+      ...itemMetadata,
       tokens: z.array(shortTextSchema).min(2),
       tokenAudio: z
         .record(
@@ -137,6 +149,7 @@ const selectMissingWordExerciseSchema = exerciseBaseSchema.extend({
   type: z.literal("select_missing_word"),
   config: z
     .object({
+      ...itemMetadata,
       sentenceTemplate: longTextSchema.refine(
         (value) => value.includes("___"),
         "The missing-word template must contain ___.",
@@ -149,6 +162,7 @@ const listenChooseExerciseSchema = exerciseBaseSchema.extend({
   type: z.literal("listen_choose"),
   config: z
     .object({
+      ...itemMetadata,
       audioMode: z.enum(["normal", "slow", "both"]),
     })
     .strict(),
@@ -158,6 +172,7 @@ const hearWordMeaningExerciseSchema = exerciseBaseSchema.extend({
   type: z.literal("hear_word_select_meaning"),
   config: z
     .object({
+      ...itemMetadata,
       answerMode: z.enum(["text", "image", "both"]),
     })
     .strict(),
@@ -167,6 +182,7 @@ const identifyLetterSoundExerciseSchema = exerciseBaseSchema.extend({
   type: z.literal("identify_letter_sound"),
   config: z
     .object({
+      ...itemMetadata,
       direction: z.enum(["letter_to_sound", "sound_to_letter"]),
     })
     .strict(),
@@ -176,6 +192,7 @@ const typeShortAnswerExerciseSchema = exerciseBaseSchema.extend({
   type: z.literal("type_short_answer"),
   config: z
     .object({
+      ...itemMetadata,
       inputMode: z.enum(["urdu", "roman_urdu", "either"]),
       keyboard: z.array(z.string().min(1).max(4)).min(1).max(80).optional(),
     })
@@ -186,6 +203,7 @@ const passageComprehensionExerciseSchema = exerciseBaseSchema.extend({
   type: z.literal("passage_comprehension"),
   config: z
     .object({
+      ...itemMetadata,
       passageUrdu: longTextSchema,
       passageEnglish: longTextSchema.optional(),
     })

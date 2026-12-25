@@ -1847,6 +1847,18 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      learning_access: {
+        Args: never;
+        Returns: {
+          lesson_id: string;
+          track_slug: string;
+          track_title: string;
+          last_started: string | null;
+          path_state: string;
+          pass_mark: number | null;
+          lives: number;
+        }[];
+      };
       get_lesson_attempt_snapshot: {
         Args: { target_attempt_id: string };
         Returns: Json;

@@ -22,7 +22,12 @@ describe("curriculum import schemas", () => {
         type: "type_short_answer",
         prompt: { english: "Write book" },
         hint: "Try kitaab",
-        config: { inputMode: "urdu", keyboard: ["ک", "ت", "ا", "ب"] },
+        config: {
+          masteryKey: "word:book",
+          skillArea: "vocabulary",
+          inputMode: "urdu",
+          keyboard: ["ک", "ت", "ا", "ب"],
+        },
         acceptedAnswers: ["کتب"],
         answers: [{ order: 0, urdu: "کتاب", correct: true }],
       }).success,

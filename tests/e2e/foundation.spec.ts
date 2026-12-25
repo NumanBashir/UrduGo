@@ -243,6 +243,16 @@ test("email learner lifecycle is protected and isolated from admin", async ({
     page.getByRole("link", { name: /Up next.*Joining Preview/i }),
   ).toBeVisible();
 
+  await page.goto("/stories");
+  await expect(
+    page.getByRole("heading", { name: "A Mango at Home" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: /Read again/ }).click();
+  await expect(
+    page.getByRole("heading", { name: "Comprehension history" }),
+  ).toBeVisible();
+  await page.goto("/home");
+  await expect(page.getByText("90 XP", { exact: true })).toBeVisible();
   await page.goto("/onboarding");
   await expect(page).toHaveURL(/\/home$/);
 

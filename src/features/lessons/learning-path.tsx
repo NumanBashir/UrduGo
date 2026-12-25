@@ -17,6 +17,8 @@ const stateLabels: Record<PathLesson["state"], string> = {
   completed: "Completed",
   active: "Up next",
   locked: "Locked",
+  challenge: "Try ahead",
+  skipped: "Skipped · available to study",
 };
 
 function LessonNode({ lesson }: { lesson: PathLesson }) {
@@ -26,6 +28,8 @@ function LessonNode({ lesson }: { lesson: PathLesson }) {
         aria-hidden="true"
         className={cn(
           "flex size-14 shrink-0 items-center justify-center rounded-full border-2",
+          (lesson.state === "skipped" || lesson.state === "challenge") &&
+            "border-primary bg-primary-soft text-primary",
           lesson.state === "completed" &&
             "border-primary bg-primary text-white",
           lesson.state === "active" &&
@@ -95,12 +99,32 @@ function LessonNode({ lesson }: { lesson: PathLesson }) {
 }
 
 export function LearningPath({ sections }: { sections: PathSection[] }) {
+  const current = sections
+    .flatMap((section, index) =>
+      section.units.map((unit, position) => ({
+        unit,
+        sectionNumber: index + 1,
+        unitNumber: position + 1,
+      })),
+    )
+    .find(({ unit }) =>
+      unit.lessons.some((lesson) => lesson.state === "active"),
+    );
   return (
     <div className="grid gap-8">
+      {current && (
+        <a
+          href={`#unit-${current.unit.id}`}
+          className="text-primary text-label flex min-h-11 items-center gap-2 underline underline-offset-4"
+        >
+          Jump to section {current.sectionNumber}, unit {current.unitNumber} ·{" "}
+          {current.unit.title}
+        </a>
+      )}
       {sections.map((section, sectionIndex) => (
         <Card
           key={section.id}
-          elevated={sectionIndex === 0}
+          elevated={current?.sectionNumber === sectionIndex + 1}
           className="grid gap-5"
         >
           <div className="grid gap-2">
@@ -132,10 +156,24 @@ export function LearningPath({ sections }: { sections: PathSection[] }) {
             />
           </div>
 
-          {section.units.map((unit) => (
+          {section.units.map((unit, index) => (
             <section key={unit.id} aria-labelledby={`unit-${unit.id}`}>
-              <h3 id={`unit-${unit.id}`} className="text-label text-muted mb-3">
+              <h3
+                id={`unit-${unit.id}`}
+                tabIndex={-1}
+                className="text-label mb-3 scroll-mt-24"
+              >
+                <span className="text-caption text-muted block">
+                  Unit {index + 1} ·{" "}
+                  {unit.lessons.filter((l) => l.state === "completed").length}/
+                  {unit.lessons.length} complete
+                </span>
                 {unit.title}
+                {unit.urduTitle && (
+                  <UrduText className="text-muted block text-lg">
+                    {unit.urduTitle}
+                  </UrduText>
+                )}
               </h3>
               <div className="relative grid gap-3 before:absolute before:top-10 before:bottom-10 before:left-10 before:-z-0 before:w-0.5 before:bg-[var(--border-subtle)] sm:before:left-11">
                 {unit.lessons.map((lesson) => (

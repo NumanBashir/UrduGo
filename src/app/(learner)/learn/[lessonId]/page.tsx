@@ -57,7 +57,7 @@ export default async function LessonIntroPage({
             className="rounded-card border-border bg-surface-subtle grid gap-4 border p-5"
           >
             <h2 id="story-preview-heading" className="text-heading">
-              Story preview
+              {lesson.state === "completed" ? "Read again" : "Story preview"}
             </h2>
             {lesson.storySegments.map((segment) => (
               <div key={segment.id} className="grid gap-1">
@@ -70,16 +70,31 @@ export default async function LessonIntroPage({
                 {segment.englishText ? (
                   <p className="text-body">{segment.englishText}</p>
                 ) : null}
+                <AudioReplay
+                  text={segment.urduText}
+                  transcript={segment.urduText}
+                  normalAudio={segment.normalAudio}
+                  slowAudio={segment.slowAudio}
+                />
               </div>
             ))}
-            <AudioReplay
-              text={lesson.storySegments
-                .map((segment) => segment.urduText)
-                .join(" ")}
-              transcript={lesson.storySegments
-                .map((segment) => segment.urduText)
-                .join(" ")}
-            />
+            {lesson.state === "completed" && (
+              <>
+                <h3 className="text-heading">Comprehension history</h3>
+                <ul>
+                  {lesson.history.map((attempt) => (
+                    <li className="py-2" key={attempt.id}>
+                      {attempt.ended_at?.slice(0, 10)} ·{" "}
+                      {attempt.correct_answers}/{attempt.total_answers} correct
+                      · {attempt.accuracy}%
+                    </li>
+                  ))}
+                </ul>
+                <Link className="text-primary underline" href="/stories">
+                  All completed stories
+                </Link>
+              </>
+            )}
           </section>
         ) : null}
 
@@ -102,10 +117,13 @@ export default async function LessonIntroPage({
           </div>
         </dl>
 
-        {lesson.kind === "boss" ? (
+        {lesson.passMark !== null ? (
           <p className="rounded-control border-warning/30 bg-warning-soft text-warning border p-4 font-semibold">
-            The boss uses three lives and hides Roman Urdu hints. Complete it to
-            unlock the next section.
+            Pass with {lesson.passMark}% accuracy and at least one of your{" "}
+            {lesson.lives} lives left.
+            {lesson.kind === "boss"
+              ? " Roman Urdu hints are hidden for this boss."
+              : " Passing lets you skip earlier lessons in this section. They stay available and only count when you complete them."}
           </p>
         ) : (
           <p className="text-body text-muted">

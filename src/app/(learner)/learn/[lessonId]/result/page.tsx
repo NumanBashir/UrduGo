@@ -6,7 +6,7 @@ import { Button, Card, Feedback, Icon } from "@/components/ui";
 import { requireViewer } from "@/features/auth/data-access";
 import { startLessonAction } from "@/features/lessons/actions";
 import { ContentReport } from "@/features/lessons/content-report";
-import { getAttemptSnapshot } from "@/features/lessons/data-access";
+import { getAttemptSnapshot, getReview } from "@/features/lessons/data-access";
 
 export default async function LessonResultPage({
   params,
@@ -16,7 +16,7 @@ export default async function LessonResultPage({
   searchParams: Promise<{ attempt?: string }>;
 }) {
   const [{ lessonId }, query] = await Promise.all([params, searchParams]);
-  await requireViewer(`/learn/${lessonId}/result`);
+  const viewer = await requireViewer(`/learn/${lessonId}/result`);
   if (!query.attempt) redirect(`/learn/${lessonId}`);
 
   const snapshot = await getAttemptSnapshot(query.attempt);
@@ -24,6 +24,9 @@ export default async function LessonResultPage({
     redirect(`/learn/${lessonId}`);
   }
 
+  const review = ["boss", "checkpoint"].includes(snapshot.lesson.kind)
+    ? await getReview(viewer.id, lessonId, query.attempt)
+    : null;
   return (
     <div className="mx-auto grid max-w-2xl gap-6">
       <Card elevated className="grid gap-6 text-center">
@@ -41,12 +44,36 @@ export default async function LessonResultPage({
           </h1>
           <p className="text-body-lg text-muted mt-2">
             {snapshot.livesRemaining === 0
-              ? "This attempt ended cleanly. Restarting gives you three fresh lives and begins at the first question."
-              : "You reached the end, but this checkpoint needs a higher score. Your result is saved and there is no penalty for trying again."}
+              ? "Restart to try again with a fresh set of lives."
+              : "You reached the end, but this assessment needs a higher score. Your result is saved and there is no penalty for trying again."}
           </p>
         </div>
 
-        {snapshot.failureGuidance ? (
+        {review?.weak.length ? (
+          <Feedback
+            tone="info"
+            title="Recommended review"
+            className="text-left"
+          >
+            <p>Focus on {review.weak.join(", ")}.</p>
+            {review.lessons.map((item) =>
+              item.state === "locked" ? (
+                <p key={item.id}>
+                  {item.title} · Continue along the path to reach this lesson.
+                </p>
+              ) : (
+                <Link
+                  className="block py-3 underline"
+                  key={item.id}
+                  href={`/learn/${item.id}`}
+                >
+                  {item.title}
+                </Link>
+              ),
+            )}
+            {!review.lessons.length && <p>{snapshot.failureGuidance}</p>}
+          </Feedback>
+        ) : snapshot.failureGuidance ? (
           <Feedback
             tone="info"
             title="Recommended review"
@@ -62,8 +89,8 @@ export default async function LessonResultPage({
             <Button type="submit" size="lg" className="w-full">
               <Icon name="replay" />
               {snapshot.livesRemaining === 0
-                ? "Restart with 3 lives"
-                : "Retry checkpoint"}
+                ? `Restart with ${snapshot.initialLives} lives`
+                : `Retry ${snapshot.lesson.kind}`}
             </Button>
           </form>
           <Link

@@ -5,9 +5,9 @@
 
 ## Current position
 
-- **Current phase:** Phase 8 — Complete exercise engine
-- **Current review:** Implementation complete. Final verification and acceptance pending.
-- **Next delivery:** User review of Phase 8, then Phase 9 learning-path progression
+- **Current phase:** Phase 9 — Learning-path progression
+- **Current review:** Steps 107–116 — implementation ready for integrated verification
+- **Next delivery:** Apply the local migration, run the database and browser suites, and review Phase 9
 - **Blocked:** Repeat database and browser checks are blocked in the restricted environment.
 
 ## Phase status
@@ -23,7 +23,7 @@
 | 6 — Curriculum data model                    |         56–66 | Accepted |
 | 7 — First polished vertical slice            |         67–88 | Accepted |
 | 8 — Complete exercise engine                 |        89–106 | Active   |
-| 9 — Learning-path progression                |       107–116 | Pending  |
+| 9 — Learning-path progression                |       107–116 | Active   |
 | 10 — Mastery and practice                    |       117–126 | Pending  |
 | 11 — Curriculum administration               |       127–143 | Pending  |
 | 12 — Gamification                            |       144–151 | Pending  |
@@ -54,7 +54,8 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |    56–66 | Accepted | Complete curriculum model approved                        |
 |    67–88 | Accepted | Vertical slice accepted by user                            |
 |  89–106 | Active   | Exercise engine implemented; local review guide in `docs/EXERCISE_ENGINE.md` |
-| 107–212 | Pending  | Implement sequentially under their phase gates             |
+| 107–116 | Active   | Full path implementation, verification pending |
+| 117–212 | Pending  | Implement sequentially under their phase gates             |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
@@ -234,11 +235,21 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Fixed the onboarding browser test to wait for its save to finish before navigating away, eliminating the observed resumption race.
 - Four Phase 8 migrations are applied locally only. The September review recorded no hosted changes or deployment. The implementation was subsequently committed as `534f14f`.
 - Reviewed audio and broad exercise content still require curriculum production. Manual VoiceOver review remains part of user/release accessibility review; automated checks verify labelled controls, keyboard use, reduced-motion mode, and phone-width layout.
-- Phase 8 remains Active until user acceptance; Phase 9 has not started.
+- Phase 8 remains Active until user acceptance;
 
 ## Phase 8 closeout — 25 December 2026
 
 - Steps 89–106 are implemented. The existing device preview now prefers Pakistani Urdu and directs learners to the transcript on missing voice or playback error. No external speech provider was added. Reviewed recordings remain Phase 15 content.
 - Formatting, ESLint, TypeScript and 42 unit tests passed, including two new speech preview tests.
 - This run could not reach local PostgreSQL. Google Fonts downloads failed during the production and Playwright builds, so browser tests did not start. September results above are historical.
-- Before acceptance, repeat the blocked checks in the local environment and review the listening flow with VoiceOver. Hosted migration state remains unverified. Phase 9 has not started.
+- Before acceptance, repeat the blocked checks in the local environment and review the listening flow with VoiceOver. Hosted migration state remains unverified.
+
+## Phase 9 — Learning-path progression (25 December 2026)
+
+- Steps 107–116 were grouped by request. Phase 8 verification remains outstanding.
+- The path now uses published track hierarchies and one server access function for both navigation and starts. Checkpoints allow earlier lessons to be skipped, with no synthetic progress, XP or mastery. Bosses remain mandatory.
+- Assessment queues follow authored order. Bosses validate skill coverage and use configured accuracy and lives. Failed attempts store the skills actually missed and suggest earlier material.
+- Tracks enroll on first start, preserve independent attempts and share unassisted answer evidence via authored item keys. The starter curriculum still contains one track.
+- Stories now link to a filtered library. Rereading uses published segment audio or the existing device preview and shows previous scores without starting an attempt.
+- 48 unit tests passed with TypeScript and lint. The local database was unreachable. The migration and 14 new database assertions are unverified, as is the extended Playwright flow. No hosted database changes.
+- Before running the updated app, follow [local setup and review](docs/LEARNING_PATHS.md).

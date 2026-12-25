@@ -1,5 +1,6 @@
 export type LessonKind = "standard" | "story" | "checkpoint" | "boss";
-export type LessonPathState = "completed" | "active" | "locked";
+export type LessonPathState =
+  "completed" | "active" | "locked" | "challenge" | "skipped";
 export type AttemptStatus =
   "in_progress" | "completed" | "failed" | "abandoned";
 
@@ -13,6 +14,8 @@ export type PathLesson = {
   estimatedMinutes: number;
   xpReward: number;
   state: LessonPathState;
+  lives: number;
+  passMark: number | null;
   activeAttemptId: string | null;
 };
 
@@ -35,6 +38,8 @@ export type PathSection = {
 
 export type LearningDashboard = {
   trackTitle: string;
+  trackSlug: string;
+  tracks: { slug: string; title: string; started: boolean; locked: boolean }[];
   sections: PathSection[];
   currentLesson: PathLesson | null;
   totalXp: number;
@@ -46,7 +51,16 @@ export type LearningDashboard = {
 
 export type LessonIntro = PathLesson & {
   primarySkill: string;
+  history: {
+    id: string;
+    ended_at: string | null;
+    correct_answers: number;
+    total_answers: number;
+    accuracy: number | null;
+  }[];
   storySegments: Array<{
+    normalAudio?: import("./exercise-contract").Exercise["normalAudio"];
+    slowAudio?: import("./exercise-contract").Exercise["slowAudio"];
     id: string;
     urduText: string;
     romanUrdu: string | null;

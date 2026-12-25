@@ -30,7 +30,7 @@ export default async function LessonCompletePage({
 
   const [snapshot, dashboard] = await Promise.all([
     getAttemptSnapshot(query.attempt),
-    getLearningDashboard(viewer.id),
+    getLearningDashboard(viewer.id, { lesson: lessonId }),
   ]);
   if (snapshot.lesson.id !== lessonId || snapshot.status !== "completed") {
     redirect(`/learn/${lessonId}`);
@@ -39,6 +39,11 @@ export default async function LessonCompletePage({
   const nextLesson =
     dashboard.currentLesson?.id === lessonId ? null : dashboard.currentLesson;
 
+  const nextSection = dashboard.sections.find((section) =>
+    section.units.some((unit) =>
+      unit.lessons.some((item) => item.id === nextLesson?.id),
+    ),
+  );
   return (
     <div className="mx-auto grid max-w-3xl gap-6 text-center">
       <Card elevated className="grid gap-6">
@@ -76,7 +81,9 @@ export default async function LessonCompletePage({
 
         {snapshot.lesson.kind === "boss" ? (
           <p className="rounded-control border-achievement bg-gold-50 text-gold-700 border p-4 font-bold">
-            Boss cleared — Joining Letters is now unlocked.
+            {nextSection
+              ? `Boss cleared — ${nextSection.title} is now unlocked.`
+              : "Boss cleared. You've reached the end of this track."}
           </p>
         ) : null}
 
@@ -91,7 +98,7 @@ export default async function LessonCompletePage({
             </Link>
           ) : (
             <Link
-              href="/home?notice=lesson-complete"
+              href={`/home?notice=lesson-complete&track=${dashboard.trackSlug}`}
               className="rounded-control border-primary bg-primary hover:bg-primary-hover text-body inline-flex min-h-14 items-center justify-center gap-2 border px-6 py-3.5 font-semibold text-white"
             >
               Return to path
