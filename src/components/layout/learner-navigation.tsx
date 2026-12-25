@@ -10,7 +10,7 @@ const learnerNavigation: Array<{
   icon: IconName;
 }> = [
   { label: "Learn", href: "/home", icon: "home" },
-  { label: "Practice", href: "/home#practice", icon: "practice" },
+  { label: "Practice", href: "/practice", icon: "practice" },
   { label: "Stories", href: "/stories", icon: "stories" },
   { label: "Profile", href: "/profile", icon: "profile" },
 ];

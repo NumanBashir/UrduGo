@@ -1,3 +1,4 @@
+import { PracticeResult } from "@/features/lessons/practice-result";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -24,6 +25,8 @@ export default async function LessonResultPage({
     redirect(`/learn/${lessonId}`);
   }
 
+  if (snapshot.practiceMode)
+    return <PracticeResult snapshot={snapshot} mode={snapshot.practiceMode} />;
   const review = ["boss", "checkpoint"].includes(snapshot.lesson.kind)
     ? await getReview(viewer.id, lessonId, query.attempt)
     : null;

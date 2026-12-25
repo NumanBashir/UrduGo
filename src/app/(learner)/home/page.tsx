@@ -1,3 +1,5 @@
+import { studyTime } from "@/features/lessons/practice";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -16,6 +18,9 @@ export default async function LearnerHomePage({
   if (!viewer.onboardingCompletedAt) redirect("/onboarding");
 
   const params = await searchParams;
+  const db = await createServerSupabaseClient();
+  const { data: seconds, error } = await db.rpc("study_seconds_today");
+  if (error) throw error;
   const dashboard = await getLearningDashboard(viewer.id, {
     track: params.track,
   });
@@ -147,12 +152,13 @@ export default async function LearnerHomePage({
           </span>
         </div>
         <Progress
-          value={0}
-          max={dashboard.dailyGoalMinutes}
+          value={seconds}
+          max={dashboard.dailyGoalMinutes * 60}
           label="Today’s learning goal"
         />
         <p className="text-caption text-muted">
-          Time tracking joins this placeholder in a later analytics phase.
+          {studyTime(seconds)} of active learning today · Lessons and practice ·
+          UTC
         </p>
       </Card>
 
@@ -171,8 +177,12 @@ export default async function LearnerHomePage({
           <Icon name="practice" className="text-primary mb-4" size={28} />
           <h2 className="text-heading">Practice</h2>
           <p className="text-body text-muted mt-2">
-            Replay any completed path lesson. Personalized mistake review
-            arrives in Phase 10.
+            <Link
+              className="text-primary font-semibold underline"
+              href="/practice"
+            >
+              Review mistakes, weak words and letters
+            </Link>
           </p>
         </Card>
         <Card id="stories">

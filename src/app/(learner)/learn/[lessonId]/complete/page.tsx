@@ -1,3 +1,4 @@
+import { PracticeResult } from "@/features/lessons/practice-result";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -36,6 +37,8 @@ export default async function LessonCompletePage({
     redirect(`/learn/${lessonId}`);
   }
 
+  if (snapshot.practiceMode)
+    return <PracticeResult snapshot={snapshot} mode={snapshot.practiceMode} />;
   const nextLesson =
     dashboard.currentLesson?.id === lessonId ? null : dashboard.currentLesson;
 

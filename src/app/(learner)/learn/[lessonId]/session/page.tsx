@@ -1,3 +1,4 @@
+import { practiceNames } from "@/features/lessons/practice";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -31,6 +32,7 @@ export default async function LessonSessionPage({
     redirect(`/learn/${lessonId}/result?attempt=${snapshot.attemptId}`);
   }
 
+  const practice = snapshot.practiceMode;
   const question = snapshot.currentQuestion;
   if (!question) redirect(`/learn/${lessonId}`);
   const showFeedback = query.feedback === "1" && snapshot.lastFeedback;
@@ -40,8 +42,12 @@ export default async function LessonSessionPage({
       <header className="grid gap-3">
         <div className="flex items-center gap-3">
           <Link
-            href="/home"
-            aria-label="Leave lesson and return home"
+            href={practice ? "/practice" : "/home"}
+            aria-label={
+              practice
+                ? "Pause and return to practice"
+                : "Leave lesson and return home"
+            }
             className="rounded-control text-muted hover:text-foreground flex size-11 items-center justify-center"
           >
             <Icon name="close" />
@@ -53,7 +59,7 @@ export default async function LessonSessionPage({
                 snapshot.progress.queueTotal,
               )}
               max={snapshot.progress.queueTotal}
-              label={`${snapshot.lesson.title} progress`}
+              label={`${practice ? practiceNames[practice] : snapshot.lesson.title} progress`}
               showValue={false}
             />
           </div>
@@ -65,7 +71,7 @@ export default async function LessonSessionPage({
           </p>
         </div>
         <p className="text-caption text-muted text-center">
-          Question{" "}
+          {practice && `${practiceNames[practice]} · `}Question{" "}
           {Math.min(
             snapshot.progress.answeredCount + 1,
             snapshot.progress.queueTotal,

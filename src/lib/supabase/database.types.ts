@@ -818,6 +818,7 @@ export type Database = {
           elapsed_seconds: number | null;
           ended_at: string | null;
           id: string;
+          practice_mode: string | null;
           initial_lives: number;
           lesson_id: string;
           lives_lost: number;
@@ -836,6 +837,7 @@ export type Database = {
           elapsed_seconds?: number | null;
           ended_at?: string | null;
           id?: string;
+          practice_mode?: string | null;
           initial_lives?: number;
           lesson_id: string;
           lives_lost?: number;
@@ -854,6 +856,7 @@ export type Database = {
           elapsed_seconds?: number | null;
           ended_at?: string | null;
           id?: string;
+          practice_mode?: string | null;
           initial_lives?: number;
           lesson_id?: string;
           lives_lost?: number;
@@ -1847,6 +1850,9 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      practice_summary: { Args: never; Returns: Json };
+      study_seconds_today: { Args: never; Returns: number };
+      start_practice: { Args: { mode: string }; Returns: string };
       learning_access: {
         Args: never;
         Returns: {

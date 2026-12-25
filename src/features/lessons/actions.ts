@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { practiceMode } from "./practice";
 import { z } from "zod";
 
 import { requireViewer } from "@/features/auth/data-access";
@@ -122,6 +123,7 @@ export async function submitLessonAnswerAction(
     .parse(data);
 
   revalidatePath("/home");
+  revalidatePath("/practice");
   revalidatePath(`/learn/${parsed.lessonId}`);
 
   if (result.status === "completed") {
@@ -135,4 +137,22 @@ export async function submitLessonAnswerAction(
   redirect(
     `/learn/${parsed.lessonId}/session?attempt=${parsed.attemptId}&feedback=1`,
   );
+}
+
+export async function startPracticeAction(form: FormData) {
+  const viewer = await requireViewer("/practice");
+  if (!viewer.onboardingCompletedAt) redirect("/onboarding");
+  const mode = practiceMode.parse(form.get("mode"));
+  const db = await createServerSupabaseClient();
+  const { data, error } = await db.rpc("start_practice", { mode });
+  if (error?.code === "22023") redirect("/practice?empty=1");
+  if (error) throw error;
+  const { data: attempt, error: lookupError } = await db
+    .from("lesson_attempts")
+    .select("lesson_id")
+    .eq("user_id", viewer.id)
+    .eq("id", data)
+    .single();
+  if (lookupError) throw lookupError;
+  redirect(`/learn/${attempt.lesson_id}/session?attempt=${data}`);
 }

@@ -78,6 +78,7 @@ export type AttemptOption = {
 export type AttemptQuestion = import("./exercise-contract").Exercise;
 
 export type AttemptSnapshot = {
+  practiceMode: keyof typeof import("./practice").practiceNames | null;
   attemptId: string;
   status: AttemptStatus;
   livesRemaining: number;

@@ -220,10 +220,10 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   await expect(page.getByText("67%", { exact: true })).toBeVisible();
 
   await page.getByRole("link", { name: "Next: First Words" }).click();
-  await completeLesson(page, "First Words", 2);
+  await completeLesson(page, "First Words", 3);
 
   await page.getByRole("link", { name: "Next: Script Partners" }).click();
-  await completeLesson(page, "Script Partners", 2);
+  await completeLesson(page, "Script Partners", 3);
 
   await page.getByRole("link", { name: "Next: A Mango at Home" }).click();
   await completeLesson(page, "A Mango at Home", 1);
@@ -253,6 +253,22 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   ).toBeVisible();
   await page.goto("/home");
   await expect(page.getByText("90 XP", { exact: true })).toBeVisible();
+  await page.goto("/practice");
+  await page.getByRole("button", { name: "Start Review mistakes" }).click();
+  await page
+    .getByRole("link", { name: "Pause and return to practice" })
+    .click();
+  await page.getByRole("link", { name: /Resume · Review mistakes/ }).click();
+  await page.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Practice complete" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Return to path" }).click();
+  await expect(page.getByText("91 XP", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Up next.*Joining Preview/i }),
+  ).toBeVisible();
   await page.goto("/onboarding");
   await expect(page).toHaveURL(/\/home$/);
 

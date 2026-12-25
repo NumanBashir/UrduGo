@@ -1,5 +1,6 @@
 import "server-only";
 
+import { practiceMode } from "./practice";
 import { exerciseSchema } from "./exercise-contract";
 import { cache } from "react";
 import { z } from "zod";
@@ -22,6 +23,7 @@ const attemptStatusSchema = z.enum([
 ]);
 
 const attemptSnapshotSchema = z.object({
+  practiceMode: practiceMode.nullable(),
   attemptId: z.uuid(),
   status: attemptStatusSchema,
   livesRemaining: z.number().int().nonnegative(),
@@ -128,7 +130,8 @@ export const getLearningDashboard = cache(
           .from("lesson_attempts")
           .select("id, lesson_id")
           .eq("user_id", userId)
-          .eq("status", "in_progress"),
+          .eq("status", "in_progress")
+          .is("practice_mode", null),
         supabase
           .from("learner_stats")
           .select("total_xp, current_streak")

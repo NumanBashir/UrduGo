@@ -5,10 +5,10 @@
 
 ## Current position
 
-- **Current phase:** Phase 9 — Learning-path progression
-- **Current review:** Steps 107–116 — implementation ready for integrated verification
-- **Next delivery:** Apply the local migration, run the database and browser suites, and review Phase 9
-- **Blocked:** Repeat database and browser checks are blocked in the restricted environment.
+- **Current phase:** Phase 10 — Mastery and practice
+- **Current review:** Steps 117–126 implemented. Local database checks passed. Browser verification pending.
+- **Next delivery:** Verify the Playwright browser flows before Phase 11.
+- **Blocked:** Browser verification remains pending in the restricted environment.
 
 ## Phase status
 
@@ -24,7 +24,7 @@
 | 7 — First polished vertical slice            |         67–88 | Accepted |
 | 8 — Complete exercise engine                 |        89–106 | Active   |
 | 9 — Learning-path progression                |       107–116 | Active   |
-| 10 — Mastery and practice                    |       117–126 | Pending  |
+| 10 — Mastery and practice                    |       117–126 | Active   |
 | 11 — Curriculum administration               |       127–143 | Pending  |
 | 12 — Gamification                            |       144–151 | Pending  |
 | 13 — Analytics                               |       152–160 | Pending  |
@@ -55,7 +55,8 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |    67–88 | Accepted | Vertical slice accepted by user                            |
 |  89–106 | Active   | Exercise engine implemented; local review guide in `docs/EXERCISE_ENGINE.md` |
 | 107–116 | Active   | Full path implementation, verification pending |
-| 117–212 | Pending  | Implement sequentially under their phase gates             |
+| 117–126 | Active   | Mastery and practice implemented, integration checks pending |
+| 127–212 | Pending  | Implement sequentially under their phase gates             |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
@@ -251,5 +252,13 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Assessment queues follow authored order. Bosses validate skill coverage and use configured accuracy and lives. Failed attempts store the skills actually missed and suggest earlier material.
 - Tracks enroll on first start, preserve independent attempts and share unassisted answer evidence via authored item keys. The starter curriculum still contains one track.
 - Stories now link to a filtered library. Rereading uses published segment audio or the existing device preview and shows previous scores without starting an attempt.
-- 48 unit tests passed with TypeScript and lint. The local database was unreachable. The migration and 14 new database assertions are unverified, as is the extended Playwright flow. No hosted database changes.
+- 48 unit tests passed with TypeScript and lint. The local database was unreachable. The subsequent local run passed all 14 database assertions. The extended Playwright flow remains unverified. No hosted database changes.
 - Before running the updated app, follow [local setup and review](docs/LEARNING_PATHS.md).
+
+## Phase 10 — Mastery and practice (25 December 2026)
+
+- Steps 117–126 were grouped at the user's request. See [scoring, selection, rewards and local review](docs/MASTERY_AND_PRACTICE.md).
+- Added three practice modes, independent resume, skill scores, interleaved path reviews, reduced practice XP and active study time on Home. No new runtime services or packages.
+- Formatting, ESLint, TypeScript and 53 Vitest tests passed. Webpack production build passed using cached project fonts through a temporary font response fixture. The regular Turbopack build could not fetch Google Fonts.
+- Local Phase 10 migration succeeded. The user confirmed 173/173 database assertions passed after correcting the study-time test.
+- Added 20261225113000_lesson_attempt_lint.sql to type the empty UUID array and remove the redundant loop variable in public.start_lesson_attempt. The user applied the migration locally and confirmed clean lint for both public and private schemas and 173/173 passing assertions across six database test files. No hosted database changes.
