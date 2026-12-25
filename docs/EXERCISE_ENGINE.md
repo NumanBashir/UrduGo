@@ -35,7 +35,7 @@ Three prior unassisted correct answers to an exercise hide Roman support for tha
 - Missing word: `config.sentenceTemplate` includes `___`.
 - Passage: `config.passageUrdu`, optional `config.passageEnglish`.
 - Images: option `image_asset_id` references published media with meaningful alt text. The sandbox's two bundled SVGs are UI fixtures, not production curriculum.
-- Audio: `normal_audio_asset_id` and `slow_audio_asset_id` reference separately recorded, reviewed, published media. Both play at `playbackRate = 1`. Missing slow audio disables that control. Missing normal audio is explicitly labelled as a device-speech preview; it is not a reviewed recording. Transcripts are expandable.
+- Audio: `normal_audio_asset_id` and `slow_audio_asset_id` reference separately recorded, reviewed, published media. Both play at `playbackRate = 1`. Missing slow audio disables that control. Missing normal audio is explicitly labelled as a device-speech preview; it is not a reviewed recording. The device preview prefers Pakistani Urdu, then another Urdu voice. If speech fails or no Urdu voice is available, use Show transcript. Transcripts are expandable.
 
 Private Storage assets receive short-lived URLs on the server. Broken recordings show a retry/error message. Word audio should use stable reviewed public-media URLs. No external audio or images have been uploaded in this phase.
 
@@ -43,4 +43,4 @@ The canonical JSON validator accepts the new optional authoring fields. Import p
 
 ## Deployment
 
-No code has been committed or deployed. Hosted migrations must be coordinated with deployment of this code, because old clients call a retired RPC. Take the normal database backup, deploy the matching application/migrations in a maintenance window, then smoke-test email/Google sign-in, a completed lesson, and report submission. Do not reset the hosted database.
+The original Phase 8 implementation was committed as `534f14f`. Verify hosted state before release. Hosted migrations must be coordinated with deployment of this code, because old clients call a retired RPC. Take the normal database backup, deploy the matching application/migrations in a maintenance window, then smoke-test email/Google sign-in, a completed lesson, and report submission. Do not reset the hosted database.

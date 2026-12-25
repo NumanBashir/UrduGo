@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AudioReplay } from "./audio-replay";
 afterEach(() => {
@@ -38,5 +44,31 @@ describe("Reviewed audio", () => {
     );
     expect(screen.getByRole("button", { name: "Play slowly" })).toBeDisabled();
     expect(screen.getByText("Show transcript")).toBeInTheDocument();
+  });
+});
+
+describe("Device speech preview", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  function start(languages: string[]) {
+    const speak = vi.fn();
+    vi.stubGlobal("speechSynthesis", {
+      getVoices: () => languages.map((lang) => ({ lang })),
+      speak,
+      cancel: vi.fn(),
+    });
+    vi.stubGlobal("SpeechSynthesisUtterance", class {});
+    render(<AudioReplay text="کتاب" transcript="کتاب" />);
+    fireEvent.click(screen.getByRole("button", { name: /device speech/i }));
+    return speak;
+  }
+  it("offers the transcript when only unrelated voices are installed", () => {
+    expect(start(["en-US"])).not.toHaveBeenCalled();
+    expect(screen.getByRole("status")).toHaveTextContent("Show transcript");
+  });
+  it("prefers Pakistani Urdu and reports playback errors", () => {
+    const speech = start(["ur-IN", "ur-PK"]).mock.calls[0][0];
+    expect(speech.voice.lang).toBe("ur-PK");
+    act(() => speech.onerror());
+    expect(screen.getByRole("status")).toHaveTextContent("unavailable");
   });
 });

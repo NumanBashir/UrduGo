@@ -1,14 +1,14 @@
 # UrduGo Project Status
 
-**Last updated:** 15 September 2026
+**Last updated:** 25 December 2026
 **Status vocabulary:** Pending · Active · Accepted · Blocked
 
 ## Current position
 
 - **Current phase:** Phase 8 — Complete exercise engine
-- **Current review:** All ten exercise formats, server grading, support, audio controls, and reporting
+- **Current review:** Implementation complete. Final verification and acceptance pending.
 - **Next delivery:** User review of Phase 8, then Phase 9 learning-path progression
-- **Blocked:** No
+- **Blocked:** Repeat database and browser checks are blocked in the restricted environment.
 
 ## Phase status
 
@@ -232,6 +232,13 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Added `/showcase/exercises` for UI review and `npm run dev:local` for isolated Docker-backed testing. See `docs/EXERCISE_ENGINE.md`.
 - Final verification on 15 September: formatting, lint, TypeScript, 40 unit tests, 134 database assertions, schema lint, all 13 Chromium tests, and the production build passed.
 - Fixed the onboarding browser test to wait for its save to finish before navigating away, eliminating the observed resumption race.
-- Four Phase 8 migrations are applied locally only. No hosted database changes, uploads, deployment, staging, or commits were performed.
+- Four Phase 8 migrations are applied locally only. The September review recorded no hosted changes or deployment. The implementation was subsequently committed as `534f14f`.
 - Reviewed audio and broad exercise content still require curriculum production. Manual VoiceOver review remains part of user/release accessibility review; automated checks verify labelled controls, keyboard use, reduced-motion mode, and phone-width layout.
 - Phase 8 remains Active until user acceptance; Phase 9 has not started.
+
+## Phase 8 closeout — 25 December 2026
+
+- Steps 89–106 are implemented. The existing device preview now prefers Pakistani Urdu and directs learners to the transcript on missing voice or playback error. No external speech provider was added. Reviewed recordings remain Phase 15 content.
+- Formatting, ESLint, TypeScript and 42 unit tests passed, including two new speech preview tests.
+- This run could not reach local PostgreSQL. Google Fonts downloads failed during the production and Playwright builds, so browser tests did not start. September results above are historical.
+- Before acceptance, repeat the blocked checks in the local environment and review the listening flow with VoiceOver. Hosted migration state remains unverified. Phase 9 has not started.

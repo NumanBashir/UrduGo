@@ -18,12 +18,53 @@ export function AudioReplay({
   const normal = useRef<HTMLAudioElement>(null);
   const slow = useRef<HTMLAudioElement>(null);
   const [message, setMessage] = useState("");
+  const preview = useRef<SpeechSynthesisUtterance | null>(null);
   useEffect(
     () => () => {
-      window.speechSynthesis?.cancel();
+      if (preview.current) {
+        preview.current = null;
+        window.speechSynthesis?.cancel();
+      }
     },
     [],
   );
+  function previewSpeech() {
+    const speech = window.speechSynthesis;
+    const unavailable =
+      "Urdu speech is unavailable. Open Show transcript to continue.";
+    if (!speech || !window.SpeechSynthesisUtterance || !text.trim()) {
+      setMessage(unavailable);
+      return;
+    }
+    try {
+      preview.current = null;
+      speech.cancel();
+      const voices = speech.getVoices();
+      const voice =
+        voices.find((v) => /^ur[-_]pk$/i.test(v.lang)) ??
+        voices.find((v) => /^ur([-_]|$)/i.test(v.lang));
+      if (voices.length && !voice) {
+        setMessage(unavailable);
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (voice) utterance.voice = voice;
+      utterance.lang = voice?.lang ?? "ur-PK";
+      preview.current = utterance;
+      const finish = (status: string) => {
+        if (preview.current !== utterance) return;
+        preview.current = null;
+        setMessage(status);
+      };
+      utterance.onerror = () => finish(unavailable);
+      utterance.onend = () => finish("");
+      setMessage("If you hear nothing, open Show transcript to continue.");
+      speech.speak(utterance);
+    } catch {
+      preview.current = null;
+      setMessage(unavailable);
+    }
+  }
   async function play(kind: "normal" | "slow") {
     normal.current?.pause();
     slow.current?.pause();
@@ -89,20 +130,7 @@ export function AudioReplay({
             Reviewed recording not available. Device speech is a preview and
             pronunciation may vary.
           </p>
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() => {
-              if (!("speechSynthesis" in window)) {
-                setMessage("Device speech is unavailable.");
-                return;
-              }
-              window.speechSynthesis.cancel();
-              const utterance = new SpeechSynthesisUtterance(text);
-              utterance.lang = "ur-PK";
-              window.speechSynthesis.speak(utterance);
-            }}
-          >
+          <Button type="button" variant="secondary" onClick={previewSpeech}>
             Play device speech preview
           </Button>
         </>
