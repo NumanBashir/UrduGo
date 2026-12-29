@@ -1,12 +1,12 @@
 # UrduGo Project Status
 
-**Last updated:** 29 December 2026
+**Last updated:** 30 December 2026
 **Status vocabulary:** Pending · Active · Accepted · Blocked
 
 ## Current position
 
 - **Current phase:** Phase 11 — Curriculum administration
-- **Current review:** Steps 127–143 implemented. Apply the local migration and verify the admin journey.
+- **Current review:** Steps 127–143 implemented. Apply the catalog lint fix and verify the admin journey.
 - **Next delivery:** Phase 12 — Gamification after the administration gate.
 - **Blocked:** This environment cannot reach Docker PostgreSQL or start the development server.
 
@@ -273,4 +273,5 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Steps 127–143 implemented together. See [local setup and review](docs/CURRICULUM_ADMIN.md). The admin workspace uses the current Next.js application, Supabase database and Storage.
 - A shared draft, release comparison, automatic pre-import snapshots, revision restore and report resolutions are separate from learner progress. Media replacements use unique file paths.
 - Formatting, ESLint, TypeScript, 62 Vitest tests and the Webpack production build with locally cached Google font responses passed.
-- The new migration and 14 new database assertions still need local execution. Docker PostgreSQL was unreachable and the sandbox denied the development server permission to listen. Browser review of the signed-in admin journey is pending. No hosted changes.
+- On 30 December the local database was up to date before schema lint reported two invalid table identifiers. Follow-up migration `20261230090000_catalog_table_iteration.sql` uses indexed table names in both catalog functions. The next lint run cleared those errors but found a JSONB operator precedence error during publication.
+- Six database suites passed and the admin suite stopped after six passing assertions (179 total). Migration `20261230093000_catalog_jsonb_comparison.sql` groups both JSONB lookups before containment. Local lint, the full 188 assertions and the signed-in browser review remain pending. No hosted changes.

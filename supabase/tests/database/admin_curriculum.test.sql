@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(14);
+select plan(15);
 insert into auth.users(id,email,raw_user_meta_data)
 values ('00000000-0000-4000-8000-000000000911','author@urdugo.test','{}');
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000911',true);
@@ -16,6 +16,11 @@ from private.curriculum_revisions where operation='release' order by revision de
 create function pg_temp.rev() returns bigint language sql as $$
  select (public.admin_curriculum('read')->>'revision')::bigint
 $$;
+select is(
+  array(select jsonb_object_keys(private.read_catalog()) order by 1),
+  array(select unnest(private.catalog_tables()) order by 1),
+  'Every allowlisted table is a separate catalog collection'
+);
 select is((select state->'catalog' from baseline),private.read_catalog(),'Original curriculum captured');
 select public.admin_curriculum('draft',pg_temp.rev(),jsonb_build_object('catalog',
   jsonb_set((select state->'catalog' from baseline),'{tracks,0,title}','"Edited track"')));
