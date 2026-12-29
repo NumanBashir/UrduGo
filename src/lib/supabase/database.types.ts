@@ -958,6 +958,27 @@ export type Database = {
           },
         ];
       };
+      lesson_letters: {
+        Row: { lesson_id: string; letter_id: string };
+        Insert: { lesson_id: string; letter_id: string };
+        Update: { lesson_id?: string; letter_id?: string };
+        Relationships: [
+          {
+            foreignKeyName: "lesson_letters_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lessons";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "lesson_letters_letter_id_fkey";
+            columns: ["letter_id"];
+            isOneToOne: false;
+            referencedRelation: "letters";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       lesson_skills: {
         Row: {
           created_at: string;
@@ -1850,6 +1871,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      admin_curriculum: {
+        Args: { command: string; expected?: number; payload?: Json };
+        Returns: Json;
+      };
       practice_summary: { Args: never; Returns: Json };
       study_seconds_today: { Args: never; Returns: number };
       start_practice: { Args: { mode: string }; Returns: string };

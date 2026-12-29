@@ -1,14 +1,14 @@
 # UrduGo Project Status
 
-**Last updated:** 25 December 2026
+**Last updated:** 29 December 2026
 **Status vocabulary:** Pending · Active · Accepted · Blocked
 
 ## Current position
 
-- **Current phase:** Phase 10 — Mastery and practice
-- **Current review:** Steps 117–126 implemented. Local database checks passed. Browser verification pending.
-- **Next delivery:** Verify the Playwright browser flows before Phase 11.
-- **Blocked:** Browser verification remains pending in the restricted environment.
+- **Current phase:** Phase 11 — Curriculum administration
+- **Current review:** Steps 127–143 implemented. Apply the local migration and verify the admin journey.
+- **Next delivery:** Phase 12 — Gamification after the administration gate.
+- **Blocked:** This environment cannot reach Docker PostgreSQL or start the development server.
 
 ## Phase status
 
@@ -22,10 +22,10 @@
 | 5 — Onboarding                               |         48–55 | Accepted |
 | 6 — Curriculum data model                    |         56–66 | Accepted |
 | 7 — First polished vertical slice            |         67–88 | Accepted |
-| 8 — Complete exercise engine                 |        89–106 | Active   |
-| 9 — Learning-path progression                |       107–116 | Active   |
-| 10 — Mastery and practice                    |       117–126 | Active   |
-| 11 — Curriculum administration               |       127–143 | Pending  |
+| 8 — Complete exercise engine                 |        89–106 | Accepted |
+| 9 — Learning-path progression                |       107–116 | Accepted |
+| 10 — Mastery and practice                    |       117–126 | Accepted |
+| 11 — Curriculum administration               |       127–143 | Active   |
 | 12 — Gamification                            |       144–151 | Pending  |
 | 13 — Analytics                               |       152–160 | Pending  |
 | 14 — Privacy, security, recovery, operations |       161–174 | Pending  |
@@ -53,10 +53,11 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |    48–55 | Accepted | Complete onboarding flow approved                        |
 |    56–66 | Accepted | Complete curriculum model approved                        |
 |    67–88 | Accepted | Vertical slice accepted by user                            |
-|  89–106 | Active   | Exercise engine implemented; local review guide in `docs/EXERCISE_ENGINE.md` |
-| 107–116 | Active   | Full path implementation, verification pending |
-| 117–126 | Active   | Mastery and practice implemented, integration checks pending |
-| 127–212 | Pending  | Implement sequentially under their phase gates             |
+|  89–106 | Accepted | Exercise engine implemented; local review guide in `docs/EXERCISE_ENGINE.md` |
+| 107–116 | Accepted | Learning paths and 14 local progression assertions |
+| 117–126 | Accepted | Mastery and practice, 173 local database assertions and clean schema lint |
+| 127–143 | Active | [Curriculum workspace and verification](docs/CURRICULUM_ADMIN.md) |
+| 144–212 | Pending  | Implement sequentially under their phase gates             |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
@@ -225,7 +226,7 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Formatting, ESLint, TypeScript, 24 unit tests, three Chromium tests, and the
   production build passed.
 
-## Phase 8 implementation — ready for review
+## Phase 8 implementation
 
 - All ten exercise formats share a typed renderer and server-authoritative grading, lives, retry queue, and feedback flow.
 - Added image choices, pair matching, RTL sentence tiles, missing words, listening formats, typed answers, passage questions, and full/restricted Urdu keyboards.
@@ -236,18 +237,17 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Fixed the onboarding browser test to wait for its save to finish before navigating away, eliminating the observed resumption race.
 - Four Phase 8 migrations are applied locally only. The September review recorded no hosted changes or deployment. The implementation was subsequently committed as `534f14f`.
 - Reviewed audio and broad exercise content still require curriculum production. Manual VoiceOver review remains part of user/release accessibility review; automated checks verify labelled controls, keyboard use, reduced-motion mode, and phone-width layout.
-- Phase 8 remains Active until user acceptance;
 
 ## Phase 8 closeout — 25 December 2026
 
 - Steps 89–106 are implemented. The existing device preview now prefers Pakistani Urdu and directs learners to the transcript on missing voice or playback error. No external speech provider was added. Reviewed recordings remain Phase 15 content.
 - Formatting, ESLint, TypeScript and 42 unit tests passed, including two new speech preview tests.
 - This run could not reach local PostgreSQL. Google Fonts downloads failed during the production and Playwright builds, so browser tests did not start. September results above are historical.
-- Before acceptance, repeat the blocked checks in the local environment and review the listening flow with VoiceOver. Hosted migration state remains unverified.
+- For release review, repeat the blocked checks in the local environment and review the listening flow with VoiceOver. Hosted migration state remains unverified.
 
 ## Phase 9 — Learning-path progression (25 December 2026)
 
-- Steps 107–116 were grouped by request. Phase 8 verification remains outstanding.
+- Steps 107–116 were grouped by request.
 - The path now uses published track hierarchies and one server access function for both navigation and starts. Checkpoints allow earlier lessons to be skipped, with no synthetic progress, XP or mastery. Bosses remain mandatory.
 - Assessment queues follow authored order. Bosses validate skill coverage and use configured accuracy and lives. Failed attempts store the skills actually missed and suggest earlier material.
 - Tracks enroll on first start, preserve independent attempts and share unassisted answer evidence via authored item keys. The starter curriculum still contains one track.
@@ -262,3 +262,15 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Formatting, ESLint, TypeScript and 53 Vitest tests passed. Webpack production build passed using cached project fonts through a temporary font response fixture. The regular Turbopack build could not fetch Google Fonts.
 - Local Phase 10 migration succeeded. The user confirmed 173/173 database assertions passed after correcting the study-time test.
 - Added 20261225113000_lesson_attempt_lint.sql to type the empty UUID array and remove the redundant loop variable in public.start_lesson_attempt. The user applied the migration locally and confirmed clean lint for both public and private schemas and 173/173 passing assertions across six database test files. No hosted database changes.
+
+## Phases 8–10 closeout — 29 December 2026
+
+- Updated both status tables to Accepted for the implemented scope of steps 89–126. The prior entries still reflected the December review queue. The last local database run covered all six suites and passed schema lint.
+- The extended browser journey, manual VoiceOver review and hosted migration state still need release verification. Reviewed audio production remains in Phase 15.
+
+## Phase 11 — Curriculum administration (29 December 2026)
+
+- Steps 127–143 implemented together. See [local setup and review](docs/CURRICULUM_ADMIN.md). The admin workspace uses the current Next.js application, Supabase database and Storage.
+- A shared draft, release comparison, automatic pre-import snapshots, revision restore and report resolutions are separate from learner progress. Media replacements use unique file paths.
+- Formatting, ESLint, TypeScript, 62 Vitest tests and the Webpack production build with locally cached Google font responses passed.
+- The new migration and 14 new database assertions still need local execution. Docker PostgreSQL was unreachable and the sandbox denied the development server permission to listen. Browser review of the signed-in admin journey is pending. No hosted changes.

@@ -67,4 +67,4 @@ section examples. The `invalid` directory intentionally demonstrates:
 - duplicate sibling order values.
 
 Automated tests parse every fixture so the examples and executable format stay
-aligned as the importer is built in Phase 11.
+aligned. See [curriculum administration](CURRICULUM_ADMIN.md) for reference dependencies, imports and release review.

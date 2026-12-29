@@ -9,7 +9,7 @@ The ordinary `npm run dev` uses `.env.local`, which currently points at hosted S
 3. Stop any existing development server and run `npm run dev:local`. This explicitly selects Docker Supabase without editing `.env.local`. Google is disabled for this isolated local backend; use email sign-in.
 4. Open `http://localhost:3000/showcase/exercises`. Choose each of the ten formats. Test matching, sentence ordering/removing words, physical typing, the full/restricted Urdu keyboard, and keyboard-only navigation. This sandbox captures an answer but does not grade it or award XP.
 5. For real grading, sign in with email. Open the local inbox at `http://127.0.0.1:54324`, finish onboarding, and start a path lesson. Try a wrong answer, continue, and confirm it returns later with one fewer life. Refresh midway to resume. Finish a standard lesson and check its final challenge.
-6. Reveal Roman Urdu, hide it again, and answer: usage remains recorded. Use “Report a problem with this question” before or after answering, send a report, and confirm the success message. Reports are saved, not emailed; the admin inbox is Phase 11.
+6. Reveal Roman Urdu, hide it again, and answer: usage remains recorded. Use “Report a problem with this question” before or after answering, send a report, and confirm the success message. Reports are saved, not emailed; the admin inbox is at `/admin#reports`.
 7. Run `npm run test`, `npm run db:test`, `npm run db:lint`, and `npm run test:e2e`. The database tests temporarily exercise every format and roll back their fixtures. Browser tests check every renderer at 375px, with reduced motion, labelled controls, and keyboard interaction. Automated semantics tests do not replace a manual VoiceOver review.
 
 The existing starter curriculum does not yet contain reviewed image/audio assets or every new format. The sandbox previews the new controls; PostgreSQL integration tests verify all ten formats through real grading. Broad reviewed curriculum/media population is Phase 15.
@@ -39,7 +39,7 @@ Three prior unassisted correct answers to an exercise hide Roman support for tha
 
 Private Storage assets receive short-lived URLs on the server. Broken recordings show a retry/error message. Word audio should use stable reviewed public-media URLs. No external audio or images have been uploaded in this phase.
 
-The canonical JSON validator accepts the new optional authoring fields. Import persistence/editor work remains in Phase 11; privileged migrations or database tooling currently populate protected pair/alternative tables.
+The canonical JSON validator accepts the new optional authoring fields. The [admin workspace](CURRICULUM_ADMIN.md) imports and edits protected pairs and alternatives through the publication transaction.
 
 ## Deployment
 

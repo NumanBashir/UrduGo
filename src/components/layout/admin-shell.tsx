@@ -1,3 +1,5 @@
+"use client";
+import { usePanel } from "@/features/admin/navigation";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -11,12 +13,12 @@ const adminNavigation: Array<{
   label: string;
   href: string;
   icon: IconName;
-  active?: boolean;
 }> = [
-  { label: "Overview", href: "/admin", icon: "home", active: true },
   { label: "Curriculum", href: "/admin#curriculum", icon: "layers" },
-  { label: "Lessons", href: "/admin#lessons", icon: "book" },
-  { label: "Settings", href: "/admin#settings", icon: "settings" },
+  { label: "Library", href: "/admin#library", icon: "book" },
+  { label: "Import JSON", href: "/admin#import", icon: "layers" },
+  { label: "Versions", href: "/admin#versions", icon: "replay" },
+  { label: "Reports", href: "/admin#reports", icon: "warning" },
 ];
 
 export function AdminShell({
@@ -26,6 +28,7 @@ export function AdminShell({
   children: ReactNode;
   viewer: { displayName: string };
 }) {
+  const current = "/admin#" + usePanel();
   return (
     <PageContainer className="flex bg-neutral-100">
       <aside className="bg-brand-950 hidden w-64 shrink-0 flex-col px-4 py-6 text-white md:flex">
@@ -35,20 +38,20 @@ export function AdminShell({
         </p>
         <nav aria-label="Admin navigation" className="grid gap-2">
           {adminNavigation.map((item) => (
-            <Link
+            <a
               key={item.href}
               href={item.href}
-              aria-current={item.active ? "page" : undefined}
+              aria-current={current === item.href ? "page" : undefined}
               className={cn(
                 "rounded-control min-h-touch flex items-center gap-3 px-4 py-3 font-semibold transition duration-[var(--motion-duration-fast)]",
-                item.active
+                current === item.href
                   ? "text-brand-950 bg-white"
                   : "text-brand-100 hover:bg-white/10 hover:text-white",
               )}
             >
               <Icon name={item.icon} />
               {item.label}
-            </Link>
+            </a>
           ))}
         </nav>
         <div className="mt-auto grid gap-2">
@@ -91,19 +94,19 @@ export function AdminShell({
             className="-mx-page-x px-page-x mt-3 flex gap-2 overflow-x-auto pb-1"
           >
             {adminNavigation.map((item) => (
-              <Link
+              <a
                 key={item.href}
                 href={item.href}
-                aria-current={item.active ? "page" : undefined}
+                aria-current={current === item.href ? "page" : undefined}
                 className={cn(
                   "rounded-pill min-h-touch shrink-0 px-4 py-2 font-semibold",
-                  item.active
+                  current === item.href
                     ? "bg-primary text-white"
                     : "bg-surface-subtle text-muted",
                 )}
               >
                 {item.label}
-              </Link>
+              </a>
             ))}
           </nav>
         </header>
