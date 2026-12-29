@@ -165,6 +165,7 @@ export async function completeOnboardingAction(
 
   revalidatePath("/onboarding");
   revalidatePath("/home");
+  revalidatePath("/progress");
   revalidatePath("/profile");
   redirect("/home?notice=onboarding-complete");
 }

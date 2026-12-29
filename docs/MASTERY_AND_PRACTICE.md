@@ -43,4 +43,4 @@ Practice and path attempts have separate unique indexes. The first selected less
 
 The first successful set per mode per UTC day earns one XP per original question, capped at five and at half the anchor lesson's XP rounded down. No reward for retries, failure or abandonment. The server locks the attempt, validates the current question and calculates the reward.
 
-Daily study time sums submitted answer durations, capped per answer by 60 seconds and by the server time elapsed since the previous answer or attempt start, bounded by UTC midnight. Fractions are summed before rounding down. An unanswered open page contributes nothing. Both path and practice answers count, including errors.
+Daily study time sums submitted answer durations, capped per answer by 60 seconds and by the server time elapsed since the latest of the learner’s previous answer across attempts, attempt start and local midnight (see [gamification](GAMIFICATION.md)). Fractions are summed before rounding down. An unanswered open page contributes nothing. Both path and practice answers count, including errors.

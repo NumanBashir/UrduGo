@@ -3,6 +3,7 @@ export const defaultPostAuthPath = "/home";
 const protectedRouteRoots = [
   "/home",
   "/profile",
+  "/progress",
   "/onboarding",
   "/admin",
   "/learn",

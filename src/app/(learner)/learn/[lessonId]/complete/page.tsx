@@ -1,3 +1,5 @@
+import { getRewards } from "@/features/gamification/data";
+import { Celebration } from "@/features/gamification/collection";
 import { PracticeResult } from "@/features/lessons/practice-result";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -29,16 +31,23 @@ export default async function LessonCompletePage({
   const viewer = await requireViewer(`/learn/${lessonId}/complete`);
   if (!query.attempt) redirect(`/learn/${lessonId}`);
 
-  const [snapshot, dashboard] = await Promise.all([
+  const [snapshot, dashboard, rewards] = await Promise.all([
     getAttemptSnapshot(query.attempt),
     getLearningDashboard(viewer.id, { lesson: lessonId }),
+    getRewards(),
   ]);
+
   if (snapshot.lesson.id !== lessonId || snapshot.status !== "completed") {
     redirect(`/learn/${lessonId}`);
   }
 
   if (snapshot.practiceMode)
-    return <PracticeResult snapshot={snapshot} mode={snapshot.practiceMode} />;
+    return (
+      <div className="mx-auto grid max-w-xl gap-4">
+        <Celebration rewards={rewards} attempt={snapshot.attemptId} />
+        <PracticeResult snapshot={snapshot} mode={snapshot.practiceMode} />
+      </div>
+    );
   const nextLesson =
     dashboard.currentLesson?.id === lessonId ? null : dashboard.currentLesson;
 
@@ -61,6 +70,7 @@ export default async function LessonCompletePage({
           </p>
         </div>
 
+        <Celebration rewards={rewards} attempt={snapshot.attemptId} />
         <dl className="grid gap-3 sm:grid-cols-4">
           <div className="rounded-control bg-primary-soft p-4">
             <dt className="text-caption text-muted">XP earned</dt>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Card, Icon } from "@/components/ui";
 import { requireViewer } from "@/features/auth/data-access";
 import { ProfileForm } from "@/features/auth/profile-form";
@@ -66,6 +67,16 @@ export default async function ProfilePage() {
             </p>
           </div>
           <OnboardingPreferencesForm onboarding={onboarding} />
+          <p className="text-muted">
+            Goal changes apply from your next study day if you’ve already
+            started today.
+          </p>
+          <Link
+            href="/progress#settings"
+            className="text-primary font-bold underline"
+          >
+            Manage time zone and leaderboard privacy
+          </Link>
         </Card>
       ) : null}
     </div>

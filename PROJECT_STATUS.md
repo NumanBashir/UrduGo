@@ -5,10 +5,9 @@
 
 ## Current position
 
-- **Current phase:** Phase 11 — Curriculum administration
-- **Current review:** Steps 127–143 implemented. Apply the catalog lint fix and verify the admin journey.
-- **Next delivery:** Phase 12 — Gamification after the administration gate.
-- **Blocked:** This environment cannot reach Docker PostgreSQL or start the development server.
+- **Current phase** Phase 12 gamification is implemented locally. Production is on Phase 11.
+- **Current review** Signed-in Progress and admin browser journeys remain open. The local server could not bind port 3000 in the execution environment.
+- **Next delivery** Phase 13 analytics after review.
 
 ## Phase status
 
@@ -25,8 +24,8 @@
 | 8 — Complete exercise engine                 |        89–106 | Accepted |
 | 9 — Learning-path progression                |       107–116 | Accepted |
 | 10 — Mastery and practice                    |       117–126 | Accepted |
-| 11 — Curriculum administration               |       127–143 | Active   |
-| 12 — Gamification                            |       144–151 | Pending  |
+| 11 — Curriculum administration               |       127–143 | Accepted   |
+| 12 — Gamification                            |       144–151 | Accepted |
 | 13 — Analytics                               |       152–160 | Pending  |
 | 14 — Privacy, security, recovery, operations |       161–174 | Pending  |
 | 15 — Broad curriculum production             |       175–195 | Pending  |
@@ -56,8 +55,9 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 |  89–106 | Accepted | Exercise engine implemented; local review guide in `docs/EXERCISE_ENGINE.md` |
 | 107–116 | Accepted | Learning paths and 14 local progression assertions |
 | 117–126 | Accepted | Mastery and practice, 173 local database assertions and clean schema lint |
-| 127–143 | Active | [Curriculum workspace and verification](docs/CURRICULUM_ADMIN.md) |
-| 144–212 | Pending  | Implement sequentially under their phase gates             |
+| 127–143 | Accepted | [Curriculum workspace and verification](docs/CURRICULUM_ADMIN.md) |
+| 144–151 | Accepted | [Gamification rules and review](docs/GAMIFICATION.md) |
+| 152–212 | Pending  | Implement sequentially under their phase gates             |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
@@ -275,3 +275,10 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Formatting, ESLint, TypeScript, 62 Vitest tests and the Webpack production build with locally cached Google font responses passed.
 - On 30 December the local database was up to date before schema lint reported two invalid table identifiers. Follow-up migration `20261230090000_catalog_table_iteration.sql` uses indexed table names in both catalog functions. The next lint run cleared those errors but found a JSONB operator precedence error during publication.
 - Six database suites passed and the admin suite stopped after six passing assertions (179 total). Migration `20261230093000_catalog_jsonb_comparison.sql` groups both JSONB lookups before containment. Local lint, the full 188 assertions and the signed-in browser review remain pending. No hosted changes.
+
+## Production repair and Phase 12 closeout — 30 December 2026
+
+- Hosted Supabase was on Phase 7. Scheduled backups were unavailable. Rehearsed the ten Phase 8–11 migrations with rollback, then applied them through `20261230093000` and verified signed-in Home on Vercel. No admin role was granted.
+- The local admin suite now passes, including catalog publication. Accepted marks implementation scope. Manual admin and gamification browser review remain release checks.
+- Applied `20261230110000_gamification.sql` locally only. All eight local database suites passed in separate transactions through Studio (211 assertions). The Phase 12 PL/pgSQL checks returned no warnings.
+- See [gamification](docs/GAMIFICATION.md) for steps 144–151, migration assumptions and browser checks.

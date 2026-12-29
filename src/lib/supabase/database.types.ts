@@ -707,6 +707,7 @@ export type Database = {
           confidence_level: Database["public"]["Enums"]["confidence_level"];
           created_at: string;
           daily_goal_minutes: number;
+          study_timezone: string | null;
           leaderboard_opt_in: boolean;
           learning_goal: string | null;
           motion_preference: Database["public"]["Enums"]["motion_preference"];
@@ -723,6 +724,7 @@ export type Database = {
           confidence_level?: Database["public"]["Enums"]["confidence_level"];
           created_at?: string;
           daily_goal_minutes?: number;
+          study_timezone?: string | null;
           leaderboard_opt_in?: boolean;
           learning_goal?: string | null;
           motion_preference?: Database["public"]["Enums"]["motion_preference"];
@@ -739,6 +741,7 @@ export type Database = {
           confidence_level?: Database["public"]["Enums"]["confidence_level"];
           created_at?: string;
           daily_goal_minutes?: number;
+          study_timezone?: string | null;
           leaderboard_opt_in?: boolean;
           learning_goal?: string | null;
           motion_preference?: Database["public"]["Enums"]["motion_preference"];
@@ -1874,6 +1877,15 @@ export type Database = {
       admin_curriculum: {
         Args: { command: string; expected?: number; payload?: Json };
         Returns: Json;
+      };
+      reward_summary: { Args: never; Returns: Json };
+      weekly_leaderboard: {
+        Args: never;
+        Returns: { display_name: string; xp: number; place: number }[];
+      };
+      set_study_timezone: {
+        Args: { zone_name: string; only_if_unset?: boolean };
+        Returns: undefined;
       };
       practice_summary: { Args: never; Returns: Json };
       study_seconds_today: { Args: never; Returns: number };

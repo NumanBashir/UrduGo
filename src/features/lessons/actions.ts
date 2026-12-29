@@ -124,6 +124,7 @@ export async function submitLessonAnswerAction(
 
   revalidatePath("/home");
   revalidatePath("/practice");
+  revalidatePath("/progress");
   revalidatePath(`/learn/${parsed.lessonId}`);
 
   if (result.status === "completed") {

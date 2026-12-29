@@ -1,3 +1,5 @@
+import { getRewards } from "@/features/gamification/data";
+import { DetectZone } from "@/features/gamification/preferences";
 import { studyTime } from "@/features/lessons/practice";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import Link from "next/link";
@@ -18,12 +20,16 @@ export default async function LearnerHomePage({
   if (!viewer.onboardingCompletedAt) redirect("/onboarding");
 
   const params = await searchParams;
-  const db = await createServerSupabaseClient();
-  const { data: seconds, error } = await db.rpc("study_seconds_today");
-  if (error) throw error;
-  const dashboard = await getLearningDashboard(viewer.id, {
-    track: params.track,
-  });
+  const [rewards, dashboard] = await Promise.all([
+    getRewards(),
+    getLearningDashboard(viewer.id, { track: params.track }),
+  ]);
+  const seconds =
+    rewards?.seconds ??
+    (await (await createServerSupabaseClient()).rpc("study_seconds_today"))
+      .data;
+  const minutes = rewards?.minutes ?? dashboard.dailyGoalMinutes;
+  const streak = rewards?.current ?? dashboard.currentStreak;
   const currentTrack = dashboard.tracks.find(
     (track) => track.slug === dashboard.trackSlug,
   );
@@ -125,8 +131,7 @@ export default async function LearnerHomePage({
         <Card>
           <p className="text-caption text-muted">Current streak</p>
           <p className="text-heading mt-1">
-            {dashboard.currentStreak}{" "}
-            {dashboard.currentStreak === 1 ? "day" : "days"}
+            {streak} {streak === 1 ? "day" : "days"}
           </p>
         </Card>
         <Card>
@@ -137,7 +142,7 @@ export default async function LearnerHomePage({
         </Card>
         <Card>
           <p className="text-caption text-muted">Daily goal</p>
-          <p className="text-heading mt-1">{dashboard.dailyGoalMinutes} min</p>
+          <p className="text-heading mt-1">{minutes} min</p>
         </Card>
       </section>
 
@@ -148,18 +153,38 @@ export default async function LearnerHomePage({
             <h2 className="text-heading">Daily learning goal</h2>
           </div>
           <span className="rounded-pill bg-achievement/15 text-gold-700 px-3 py-1 text-sm font-bold">
-            {dashboard.dailyGoalMinutes} minutes
+            {minutes} minutes
           </span>
         </div>
-        <Progress
-          value={seconds}
-          max={dashboard.dailyGoalMinutes * 60}
-          label="Today’s learning goal"
-        />
-        <p className="text-caption text-muted">
-          {studyTime(seconds)} of active learning today · Lessons and practice ·
-          UTC
-        </p>
+        {rewards && !rewards.zone && <DetectZone />}
+        {seconds !== null ? (
+          <>
+            <Progress
+              value={seconds}
+              max={minutes * 60}
+              label="Today’s learning goal"
+            />
+            <p className="text-caption text-muted">
+              {studyTime(seconds)} of active learning today · Lessons and
+              practice · {rewards?.zone ?? "UTC"}
+            </p>
+            {seconds >= minutes * 60 && (
+              <strong className="text-primary">Daily goal reached!</strong>
+            )}
+          </>
+        ) : (
+          <p>Study time is temporarily unavailable.</p>
+        )}
+        {rewards && (
+          <Link
+            href="/progress"
+            className="text-primary inline-flex min-h-11 items-center gap-2 font-semibold"
+          >
+            <Icon name="trophy" />
+            View progress and achievements
+            <Icon name="chevron-right" />
+          </Link>
+        )}
       </Card>
 
       <section aria-labelledby="learning-path-heading" className="grid gap-4">

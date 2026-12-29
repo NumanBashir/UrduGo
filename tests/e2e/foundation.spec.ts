@@ -269,6 +269,24 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   await expect(
     page.getByRole("link", { name: /Up next.*Joining Preview/i }),
   ).toBeVisible();
+  await page.goto("/progress");
+  await expect(
+    page.getByRole("heading", { name: "Your progress" }),
+  ).toBeVisible();
+  await expect(page.getByText(/91 total XP/)).toBeVisible();
+  await page.getByLabel("Study time zone").selectOption("Europe/Copenhagen");
+  await page.getByRole("button", { name: "Save time zone" }).click();
+  await expect(page.getByText("Time zone saved.")).toBeVisible();
+  await page.getByRole("button", { name: "Join leaderboard" }).click();
+  await page.getByRole("button", { name: "Leave leaderboard" }).click();
+  await expect(page.getByText("You are no longer listed.")).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Join leaderboard" }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Study time zone")).toHaveValue(
+    "Europe/Copenhagen",
+  );
   await page.goto("/onboarding");
   await expect(page).toHaveURL(/\/home$/);
 

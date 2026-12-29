@@ -12,6 +12,7 @@ const learnerNavigation: Array<{
   { label: "Learn", href: "/home", icon: "home" },
   { label: "Practice", href: "/practice", icon: "practice" },
   { label: "Stories", href: "/stories", icon: "stories" },
+  { label: "Progress", href: "/progress", icon: "trophy" },
   { label: "Profile", href: "/profile", icon: "profile" },
 ];
 
@@ -33,7 +34,7 @@ function LearnerNavLink({
       className={cn(
         "rounded-control ease-standard min-h-touch flex items-center gap-3 font-semibold transition duration-[var(--motion-duration-fast)]",
         compact
-          ? "flex-1 flex-col justify-center gap-1 px-2 py-2 text-xs"
+          ? "min-w-0 flex-1 flex-col justify-center gap-1 px-0.5 py-2 text-[0.6875rem] sm:text-xs"
           : "px-4 py-3",
         active
           ? "bg-primary-soft text-primary"
