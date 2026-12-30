@@ -48,12 +48,13 @@ export async function updateSession(request: NextRequest) {
     },
   );
 
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
-  const isAuthenticated = !error && user !== null;
   const pathname = request.nextUrl.pathname;
+  // Protected pages still check the live user and profile in requireViewer.
+  // Match that live check on sign-in to avoid redirecting a revoked session.
+  const isAuthenticated =
+    pathname === "/sign-in"
+      ? !!(await supabase.auth.getUser()).data.user
+      : !!(await supabase.auth.getClaims()).data?.claims.sub;
 
   if (isProtectedRoute(pathname) && !isAuthenticated) {
     const signInUrl = request.nextUrl.clone();

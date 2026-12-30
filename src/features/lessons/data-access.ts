@@ -77,7 +77,28 @@ export const getLearningDashboard = cache(
     userId: string,
     selection?: { track?: string; lesson?: string },
   ): Promise<LearningDashboard> => {
-    const access = await getAccess();
+    const supabase = await createServerSupabaseClient();
+    // Only the track query needs the selected path. Start learner reads together.
+    const [access, attemptsResult, statsResult, preferencesResult] =
+      await Promise.all([
+        getAccess(),
+        supabase
+          .from("lesson_attempts")
+          .select("id, lesson_id")
+          .eq("user_id", userId)
+          .eq("status", "in_progress")
+          .is("practice_mode", null),
+        supabase
+          .from("learner_stats")
+          .select("total_xp, current_streak")
+          .eq("user_id", userId)
+          .maybeSingle(),
+        supabase
+          .from("learner_preferences")
+          .select("daily_goal_minutes")
+          .eq("user_id", userId)
+          .single(),
+      ]);
     const tracks = new Map<string, LearningDashboard["tracks"][number]>();
     for (const row of access) {
       const track = tracks.get(row.track_slug) ?? {
@@ -107,42 +128,22 @@ export const getLearningDashboard = cache(
         .map((row) => [row.lesson_id, row]),
     );
 
-    const supabase = await createServerSupabaseClient();
-    const [trackResult, attemptsResult, statsResult, preferencesResult] =
-      await Promise.all([
-        supabase
-          .from("tracks")
-          .select(
-            `
+    const trackResult = await supabase
+      .from("tracks")
+      .select(
+        `
           title, sections(id, title, urdu_title, description, sort_order,
             units(id, title, urdu_title, sort_order,
               lessons(id, title, urdu_title, description, objective, lesson_kind,
                 estimated_minutes, xp_reward, sort_order)))
         `,
-          )
-          .eq("slug", trackSlug)
-          .eq("status", "published")
-          .eq("sections.status", "published")
-          .eq("sections.units.status", "published")
-          .eq("sections.units.lessons.status", "published")
-          .single(),
-        supabase
-          .from("lesson_attempts")
-          .select("id, lesson_id")
-          .eq("user_id", userId)
-          .eq("status", "in_progress")
-          .is("practice_mode", null),
-        supabase
-          .from("learner_stats")
-          .select("total_xp, current_streak")
-          .eq("user_id", userId)
-          .maybeSingle(),
-        supabase
-          .from("learner_preferences")
-          .select("daily_goal_minutes")
-          .eq("user_id", userId)
-          .single(),
-      ]);
+      )
+      .eq("slug", trackSlug)
+      .eq("status", "published")
+      .eq("sections.status", "published")
+      .eq("sections.units.status", "published")
+      .eq("sections.units.lessons.status", "published")
+      .single();
 
     for (const result of [
       trackResult,
@@ -168,6 +169,13 @@ export const getLearningDashboard = cache(
 
     const byOrder = (a: { sort_order: number }, b: { sort_order: number }) =>
       a.sort_order - b.sort_order;
+    const pathState = z.enum([
+      "active",
+      "challenge",
+      "locked",
+      "completed",
+      "skipped",
+    ]);
     let currentLesson: PathLesson | null = null;
     let totalLessons = 0;
 
@@ -184,9 +192,7 @@ export const getLearningDashboard = cache(
             lessons: unit.lessons.sort(byOrder).map((lesson): PathLesson => {
               totalLessons += 1;
               const rule = byLesson.get(lesson.id);
-              const state = z
-                .enum(["active", "challenge", "locked", "completed", "skipped"])
-                .parse(rule?.path_state ?? "locked");
+              const state = pathState.parse(rule?.path_state ?? "locked");
               const pathLesson = {
                 id: lesson.id,
                 title: lesson.title,

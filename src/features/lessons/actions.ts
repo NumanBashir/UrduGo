@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { getAttemptSnapshot } from "./data-access";
 import { practiceMode } from "./practice";
 import { z } from "zod";
 
@@ -83,10 +84,7 @@ export async function startLessonAction(formData: FormData) {
   redirect(`/learn/${lessonId}/session?attempt=${attemptId}`);
 }
 
-export async function submitLessonAnswerAction(
-  _previous: string,
-  formData: FormData,
-) {
+export async function submitLessonAnswerAction(formData: FormData) {
   let answer: unknown;
   try {
     answer = JSON.parse(getString(formData, "answer"));
@@ -132,21 +130,32 @@ export async function submitLessonAnswerAction(
     .object({ status: z.enum(["in_progress", "completed", "failed"]) })
     .parse(data);
 
+  // The write is committed. Never resubmit it if reading the next question fails.
+  if (result.status === "in_progress") {
+    try {
+      const next = await getAttemptSnapshot(parsed.attemptId);
+      if (
+        next.lesson.id === parsed.lessonId &&
+        next.status === "in_progress" &&
+        next.currentQuestion &&
+        next.lastFeedback?.questionId === parsed.questionId
+      )
+        return next;
+    } catch {
+      // Recover through the same authenticated session page as a manual reload.
+    }
+    redirect(
+      `/learn/${parsed.lessonId}/session?attempt=${parsed.attemptId}&feedback=1`,
+    );
+  }
+
   revalidatePath("/home");
   revalidatePath("/practice");
   revalidatePath("/progress");
   revalidatePath(`/learn/${parsed.lessonId}`);
-
-  if (result.status === "completed") {
-    redirect(`/learn/${parsed.lessonId}/complete?attempt=${parsed.attemptId}`);
-  }
-
-  if (result.status === "failed") {
-    redirect(`/learn/${parsed.lessonId}/result?attempt=${parsed.attemptId}`);
-  }
-
+  const destination = result.status === "completed" ? "complete" : "result";
   redirect(
-    `/learn/${parsed.lessonId}/session?attempt=${parsed.attemptId}&feedback=1`,
+    `/learn/${parsed.lessonId}/${destination}?attempt=${parsed.attemptId}`,
   );
 }
 

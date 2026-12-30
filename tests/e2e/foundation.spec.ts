@@ -64,7 +64,7 @@ async function completeLesson(
     if (index < questionCount - 1) {
       await page.getByRole("button", { name: "Check answer" }).click();
       await expect(page.getByText("Correct", { exact: true })).toBeVisible();
-      await page.getByRole("link", { name: "Continue" }).click();
+      await page.getByRole("button", { name: "Continue" }).click();
     } else {
       await Promise.all([
         page.waitForURL(/\/complete\?attempt=/, { timeout: 15_000 }),
@@ -219,6 +219,7 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   await page.getByRole("radio").nth(1).check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.getByText("Not quite", { exact: true })).toBeVisible();
+  await expect(page).not.toHaveURL(/feedback=1/);
   await expect(page.getByText(/question will return later/i)).toBeVisible();
   await expect(page.getByLabel("2 lives remaining")).toBeVisible();
 
@@ -233,7 +234,14 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   await page.getByRole("radio").first().check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.getByText("Correct", { exact: true })).toBeVisible();
-  await page.getByRole("link", { name: "Continue" }).click();
+  // Feedback already delivered the next question. Continue must work offline.
+  await page.context().setOffline(true);
+  try {
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(page.getByRole("radio").first()).toBeVisible();
+  } finally {
+    await page.context().setOffline(false);
+  }
   await page.getByRole("radio").first().check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page).toHaveURL(/\/complete\?attempt=/);

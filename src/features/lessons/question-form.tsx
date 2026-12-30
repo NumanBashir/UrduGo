@@ -1,60 +1,59 @@
 "use client";
 
-import { useActionState, useRef, useState } from "react";
-import { useFormStatus } from "react-dom";
+import { startTransition, useActionState, useState } from "react";
 import { Button } from "@/components/ui";
 import { submitLessonAnswerAction } from "./actions";
 import { answerIsReady, type ExerciseAnswer } from "./exercise-contract";
 import { ExerciseRenderer } from "./exercise-renderer";
-import type { AttemptQuestion } from "./types";
+import type { AttemptQuestion, AttemptSnapshot } from "./types";
 
-function Submit({ ready }: { ready: boolean }) {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" size="lg" disabled={!ready || pending}>
-      {pending ? "Checking…" : "Check answer"}
-    </Button>
-  );
-}
 export function QuestionForm({
   attemptId,
   lessonId,
   question,
   romanSupportAllowed,
+  onGraded,
 }: {
   attemptId: string;
   lessonId: string;
   question: AttemptQuestion;
   romanSupportAllowed: boolean;
+  onGraded: (next: AttemptSnapshot) => void;
 }) {
-  const [message, action] = useActionState(submitLessonAnswerAction, "");
+  const [message, action, pending] = useActionState(
+    async (_: string, form: FormData) => {
+      const result = await submitLessonAnswerAction(form);
+      if (typeof result === "string") return result;
+      onGraded(result);
+      return "";
+    },
+    "",
+  );
   const [startedAt] = useState(() => Date.now());
   const [answer, setAnswer] = useState<ExerciseAnswer>({ optionId: "" });
   const [showRoman, setShowRoman] = useState(false);
   const [usedRoman, setUsedRoman] = useState(false);
   const [usedHint, setUsedHint] = useState(false);
-  const responseTimeInput = useRef<HTMLInputElement>(null);
+  const ready = answerIsReady(question, answer);
   return (
     <form
-      action={action}
       className="grid gap-6"
-      onSubmit={() => {
-        if (responseTimeInput.current)
-          responseTimeInput.current.value = String(
-            Math.min(3_600_000, Math.max(0, Date.now() - startedAt)),
-          );
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (pending || !ready) return;
+        // Keep the learner's selection intact if the server asks them to retry.
+        const form = new FormData(event.currentTarget);
+        form.set(
+          "responseTimeMs",
+          String(Math.min(3_600_000, Math.max(0, Date.now() - startedAt))),
+        );
+        startTransition(() => action(form));
       }}
     >
       <input type="hidden" name="attemptId" value={attemptId} />
       <input type="hidden" name="lessonId" value={lessonId} />
       <input type="hidden" name="questionId" value={question.questionId} />
       <input type="hidden" name="answer" value={JSON.stringify(answer)} />
-      <input
-        ref={responseTimeInput}
-        type="hidden"
-        name="responseTimeMs"
-        defaultValue="0"
-      />
       <input type="hidden" name="usedRomanSupport" value={String(usedRoman)} />
       <input type="hidden" name="usedHint" value={String(usedHint)} />
       {question.isChallenge && (
@@ -97,7 +96,9 @@ export function QuestionForm({
         onChange={setAnswer}
         showRoman={showRoman}
       />
-      <Submit ready={answerIsReady(question, answer)} />
+      <Button type="submit" size="lg" disabled={!ready || pending}>
+        {pending ? "Checking…" : "Check answer"}
+      </Button>
       {message && (
         <div role="alert">
           <p>{message}</p>
