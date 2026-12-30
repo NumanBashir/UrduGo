@@ -33,7 +33,15 @@ export default async function ProgressPage() {
   return (
     <div className="grid min-w-0 gap-7">
       {!r.zone && <DetectZone />}
-      <h1 className="text-title">Your progress</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-title">Your progress</h1>
+        <Link
+          href="/progress/insights"
+          className="bg-primary rounded-control min-h-touch inline-flex items-center gap-2 px-4 font-semibold text-white"
+        >
+          Skills and trends <Icon name="chevron-right" />
+        </Link>
+      </div>
       <section className="rounded-control bg-brand-950 grid items-center gap-6 p-5 text-white sm:p-8 md:grid-cols-2">
         <div className="grid gap-4">
           <h2 className="text-3xl font-bold">{r.current} day streak</h2>

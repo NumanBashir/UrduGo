@@ -1874,6 +1874,8 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      learner_analytics: { Args: { window_days?: number }; Returns: Json };
+      admin_analytics: { Args: { window_days?: number }; Returns: Json };
       admin_curriculum: {
         Args: { command: string; expected?: number; payload?: Json };
         Returns: Json;

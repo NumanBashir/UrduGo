@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Card, Icon } from "@/components/ui";
-import { requireViewer } from "@/features/auth/data-access";
+import {
+  requireViewer,
+  currentViewerIsAdmin,
+} from "@/features/auth/data-access";
 import { ProfileForm } from "@/features/auth/profile-form";
 import { getOnboardingData } from "@/features/learner-profile/onboarding-data";
 import { OnboardingPreferencesForm } from "@/features/learner-profile/onboarding-preferences-form";
@@ -31,6 +34,15 @@ export default async function ProfilePage() {
           Keep your learner identity simple and confirm that UrduGo is suitable
           for your age.
         </p>
+        {(await currentViewerIsAdmin()) && (
+          <Link
+            href="/admin"
+            className="text-primary min-h-touch inline-flex items-center gap-2 font-bold underline"
+          >
+            <Icon name="layers" />
+            Open admin board
+          </Link>
+        )}
       </section>
 
       <Card elevated className="grid gap-6 md:grid-cols-[auto_1fr]">

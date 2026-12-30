@@ -26,6 +26,7 @@ function LearnerNavLink({
   const pathname = usePathname();
   const active =
     item.href === pathname ||
+    (item.href === "/progress" && pathname.startsWith("/progress/")) ||
     (item.href === "/home" && pathname.startsWith("/learn/"));
   return (
     <Link

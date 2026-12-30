@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { usePanel } from "@/features/admin/navigation";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -15,6 +16,7 @@ const adminNavigation: Array<{
   icon: IconName;
 }> = [
   { label: "Curriculum", href: "/admin#curriculum", icon: "layers" },
+  { label: "Analytics", href: "/admin/analytics", icon: "trophy" },
   { label: "Library", href: "/admin#library", icon: "book" },
   { label: "Import JSON", href: "/admin#import", icon: "layers" },
   { label: "Versions", href: "/admin#versions", icon: "replay" },
@@ -28,7 +30,9 @@ export function AdminShell({
   children: ReactNode;
   viewer: { displayName: string };
 }) {
-  const current = "/admin#" + usePanel();
+  const panel = usePanel();
+  const path = usePathname();
+  const current = path === "/admin" ? "/admin#" + panel : path;
   return (
     <PageContainer className="flex bg-neutral-100">
       <aside className="bg-brand-950 hidden w-64 shrink-0 flex-col px-4 py-6 text-white md:flex">

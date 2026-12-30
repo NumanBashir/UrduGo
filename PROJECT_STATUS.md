@@ -5,9 +5,9 @@
 
 ## Current position
 
-- **Current phase** Phase 12 gamification is implemented locally. Production is on Phase 11.
-- **Current review** Signed-in Progress and admin browser journeys remain open. The local server could not bind port 3000 in the execution environment.
-- **Next delivery** Phase 13 analytics after review.
+- **Current phase** Phase 13 analytics is implemented locally. The live admin workspace is accessible. Analytics has not been deployed.
+- **Current review** Signed-in analytics and phone checks remain open. Local server startup was blocked by the execution environment.
+- **Next delivery** Phase 14 privacy, security, recovery and operations.
 
 ## Phase status
 
@@ -26,7 +26,7 @@
 | 10 — Mastery and practice                    |       117–126 | Accepted |
 | 11 — Curriculum administration               |       127–143 | Accepted   |
 | 12 — Gamification                            |       144–151 | Accepted |
-| 13 — Analytics                               |       152–160 | Pending  |
+| 13 — Analytics                               |       152–160 | Accepted |
 | 14 — Privacy, security, recovery, operations |       161–174 | Pending  |
 | 15 — Broad curriculum production             |       175–195 | Pending  |
 | 16 — Release validation and personal launch  |       196–207 | Pending  |
@@ -57,7 +57,8 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 | 117–126 | Accepted | Mastery and practice, 173 local database assertions and clean schema lint |
 | 127–143 | Accepted | [Curriculum workspace and verification](docs/CURRICULUM_ADMIN.md) |
 | 144–151 | Accepted | [Gamification rules and review](docs/GAMIFICATION.md) |
-| 152–212 | Pending  | Implement sequentially under their phase gates             |
+| 152–160 | Accepted | [Learner and admin analytics](docs/ANALYTICS.md) |
+| 161–212 | Pending  | Implement sequentially under their phase gates             |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
@@ -282,3 +283,9 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - The local admin suite now passes, including catalog publication. Accepted marks implementation scope. Manual admin and gamification browser review remain release checks.
 - Applied `20261230110000_gamification.sql` locally only. All eight local database suites passed in separate transactions through Studio (211 assertions). The Phase 12 PL/pgSQL checks returned no warnings.
 - See [gamification](docs/GAMIFICATION.md) for steps 144–151, migration assumptions and browser checks.
+
+## Phase 13 — Analytics (30 December 2026)
+
+- Steps 152–160 implemented. See [metric definitions and review](docs/ANALYTICS.md). Accepted covers implementation. The signed-in mobile review is outstanding.
+- The owner confirmed the production account. Granted its application admin role and verified that the deployed curriculum editor opened. No curriculum or analytics migration was published to production.
+- Rehearsed the analytics migration with rollback, applied `20261230130000_analytics.sql` locally and ran all nine suites through local Studio. All 232 assertions passed, including 21 analytics checks. The two functions passed PL/pgSQL checks. All 73 Vitest tests passed.

@@ -287,6 +287,28 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   await expect(page.getByLabel("Study time zone")).toHaveValue(
     "Europe/Copenhagen",
   );
+  await page.getByRole("link", { name: "Skills and trends" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your skills" }),
+  ).toBeVisible();
+  await page.getByLabel("Period").selectOption("28");
+  await page.getByRole("button", { name: "Apply filters" }).click();
+  await expect(page.getByText(/Last 28 days including practice/)).toBeVisible();
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page
+    .locator("summary")
+    .filter({ hasText: /reading/i })
+    .first()
+    .press("Enter");
+  await expect(page.getByText(/Accuracy .* across/).first()).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/admin/analytics");
+  await expect(page).toHaveURL(/\/home\?notice=admin-required$/);
   await page.goto("/onboarding");
   await expect(page).toHaveURL(/\/home$/);
 
@@ -301,7 +323,8 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   ).toBeVisible();
 
   await page.goto("/home");
-  await expect(page.getByText("15 min", { exact: true })).toBeVisible();
+  // The first answer freezes today’s target. The new preference starts tomorrow.
+  await expect(page.getByText("10 min", { exact: true })).toBeVisible();
 
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/home\?notice=admin-required$/);
