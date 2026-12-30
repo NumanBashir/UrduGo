@@ -26,6 +26,7 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
     "backup": "node scripts/backup.mjs",
     "backup:verify": "node scripts/backup.mjs verify",
+    "curriculum": "node --experimental-strip-types scripts/curriculum.mjs",
     "check:client": "node scripts/check-client.mjs"
   },
   "dependencies": {

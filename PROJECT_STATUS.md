@@ -5,9 +5,9 @@
 
 ## Current position
 
-- **Current phase** Phase 14 implementation and application-table restore are complete locally. No Phase 14 production changes.
-- **Current review** Signed-in browser testing and an external archive recovery with Auth and real media remain release checks.
-- **Next delivery** Phase 15 broad curriculum production.
+- **Current phase** Phase 15 is active. The course is drafted locally and awaits editorial review.
+- **Current review** Review First shapes, its recordings and the proposed authoring standards.
+- **Next delivery** Verify the first unit in local Supabase and on a phone before publication.
 
 ## Phase status
 
@@ -28,7 +28,7 @@
 | 12 — Gamification                            |       144–151 | Accepted |
 | 13 — Analytics                               |       152–160 | Accepted |
 | 14 — Privacy, security, recovery, operations |       161–174 | Accepted |
-| 15 — Broad curriculum production             |       175–195 | Pending  |
+| 15 — Broad curriculum production             |       175–195 | Active   |
 | 16 — Release validation and personal launch  |       196–207 | Pending  |
 | 17 — Personal-use refinement                 |       208–212 | Pending  |
 | 18 — Optional public-readiness gate          |       213–223 | Pending  |
@@ -59,7 +59,8 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 | 144–151 | Accepted | [Gamification rules and review](docs/GAMIFICATION.md) |
 | 152–160 | Accepted | [Learner and admin analytics](docs/ANALYTICS.md) |
 | 161–174 | Accepted | [Privacy, operations and recovery](docs/PRIVACY_AND_RECOVERY.md) |
-| 175–212 | Pending  | Implement sequentially under their phase gates             |
+| 175–195 | Active   | [Broad curriculum drafts and review](docs/BROAD_CURRICULUM.md) |
+| 196–212 | Pending  | Implement sequentially under their phase gates             |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
@@ -298,3 +299,9 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Verified an active weekly cron job, one JSON catalog snapshot and database readiness. Restored a consistent local snapshot of all 51 application tables into empty temporary tables and validated row equality and app foreign keys. The local media inventory was empty. Tested copying, checksums, missing files and path containment with fixtures.
 - Formatting, ESLint, TypeScript, 81 Vitest tests, the media test, a Webpack production build with cached font responses and the browser credential scan (51 assets) passed. Playwright discovered 16 tests. The local server could not bind port 3100 (EPERM), so the new signed-in export and deletion journey awaits execution.
 - No hosted migration, off-site archive, live Auth change or media transfer was performed. Before launch, exercise the offline archive process against a disposable Supabase stack and review actual uploaded files and operator access.
+
+## Phase 15 — Broad curriculum (30 December 2026)
+
+- Drafted ten core sections and five parallel starters with 51 units, 259 lessons including 25 stories, 15 checkpoints and 15 bosses, and 1,966 exercises. See the [editorial guide](docs/BROAD_CURRICULUM.md) for generation, counting and release rules.
+- In-memory tests imported all numbered batches, rendered every exercise through the admin preview and checked a simulated release. Formatting, lint, TypeScript, 85 tests, Webpack build with cached font responses and the browser credential scan passed.
+- No database or production changes. Docker was unavailable and the local dev watcher hit a file limit. Playwright could not launch Chromium in this environment. Qualified review, 456 normal and slow recording pairs, asset approval, database import, phone completion, publication and observation remain open.

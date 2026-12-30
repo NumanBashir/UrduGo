@@ -562,6 +562,13 @@ export const sectionImportSchema = z
   .object({
     schemaVersion: z.literal(1),
     section: sectionSchema,
+    batch: z
+      .strictObject({
+        previousUnitSlug: slugSchema.nullable(),
+        previousSectionSlug: slugSchema.optional(),
+        newTrackTitle: shortTextSchema.optional(),
+      })
+      .optional(),
   })
   .strict();
 

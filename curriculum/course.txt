@@ -1,0 +1,609 @@
+# Meet the Urdu Alphabet
+@ First shapes | Read right to left. Start with the upright stroke, then compare the dots below the bowl and the marks above it.
+ا/alif/alif · vowel carrier
+ب/be/be · b
+پ/pe/pe · p
+ت/te/te · dental t
+ٹ/Te/ṭe · retroflex t
+ث/se/se · s
+ج/jeem/jeem · j
+چ/che/che · ch
+ح/baRi he/large he · h
+خ/khe/khe · kh
+@ Curves and dots | Look for a small ط above a curved stroke in the retroflex letters. Compare د and ڈ before moving to ر and ڑ.
+د/daal/daal · dental d
+ڈ/Daal/ḍaal · retroflex d
+ذ/zaal/zaal · z
+ر/re/re · r
+ڑ/Re/ṛe · retroflex flap
+ز/ze/ze · z
+ژ/zhe/zhe · zh
+س/seen/seen · s
+ش/sheen/sheen · sh
+ص/suaad/suaad · s
+@ Loops and tails | Compare the dots on ص and ض, then find the same contrast in ط and ظ.
+ض/zuaad/zuaad · z
+ط/toe/toe · t
+ظ/zoe/zoe · z
+ع/ain/ain · often a vowel onset
+غ/ghain/ghain · gh
+ف/fe/fe · f
+ق/qaaf/qaaf · q
+ک/kaaf/kaaf · k
+گ/gaaf/gaaf · g
+ل/laam/laam · l
+@ Final shapes | Compare the two forms of ye. Noon ghunna marks a nasal vowel. Do chashmi he combines with another letter to show aspiration.
+م/meem/meem · m
+ن/noon/noon · n
+ں/noon ghunna/noon ghunna · nasal vowel
+و/waao/waao · w or a vowel
+ہ/chhoTi he/small he · h
+ھ/do chashmi he/two-eyed he · aspiration
+ء/hamza/hamza · vowel separation
+ی/chhoTi ye/small ye · y or ee
+ے/baRi ye/large ye · e or ai
+آ/alif madd/alif with madd · aa
+@ A puff of air | Read ھ with the letter before it. Contrast پھ in پھل with پ in پل.
+بھ/bh/aspirated b
+پھ/ph/aspirated p
+تھ/th/aspirated dental t
+ٹھ/Th/aspirated retroflex t
+جھ/jh/aspirated j
+چھ/chh/aspirated ch
+دھ/dh/aspirated dental d
+ڈھ/Dh/aspirated retroflex d
+کھ/kh/aspirated k
+گھ/gh/aspirated g
+# Letters in Detail
+@ A changing shape | Follow the connecting line in ب، بـ، ـبـ، ـب. Read the joined letters in بلب.
+ب/be/isolated be
+بـ/be shuruu mein/initial be
+ـبـ/be beech mein/medial be
+ـب/be aakhir mein/final be
+بلب/balb/light bulb
+بکری/bakri/goat
+سبز/sabz/green
+سیب/seb/apple
+@ Where the line stops | In دال the د cannot connect to the next letter. Look for breaks after ا، د، ڈ، ذ، ر، ڑ، ز، ژ، و.
+دال/daal/lentils
+ڈبہ/Dabba/box
+ذرا/zara/a little
+رات/raat/night
+گاڑی/gaaRi/car
+زبان/zabaan/language
+ژالہ/zhaala/hailstone
+وقت/waqt/time
+@ Count the dots | Read the entire word before deciding which dotted letter you see.
+جال/jaal/net
+چال/chaal/gait
+حال/haal/condition
+خال/khaal/beauty mark
+بال/baal/hair
+پال/paal/sail
+تال/taal/rhythm
+ٹال/Taal/put off
+@ Short vowels | Under the first letter, zer gives i. Above it, zabar gives a and pesh gives u.
+دِل/dil/heart
+دَم/dam/breath
+گُل/gul/flower
+گِل/gil/clay
+پُل/pul/bridge
+پَل/pal/moment
+سَر/sar/head
+سُر/sur/musical note
+# Reading Foundations
+@ Build a syllable | Read the first consonant with its long vowel. Add the final consonant last.
+با/baa/b plus aa
+بی/bee/b plus ee
+بو/boo/b plus oo
+بے/be/b plus e
+بات/baat/matter
+بیس/bees/twenty
+بوند/boond/drop
+بیل/bel/vine
+@ Small contrasts | Hold the long vowel in آم. Notice how the final ں changes the vowel in ماں.
+آم/aam/mango
+عام/aam/common
+ماں/maan/mother
+میں/main/I
+کان/kaan/ear
+کہاں/kahaan/where/kahan
+نام/naam/name
+ناک/naak/nose
+@ At the door | Use the location word before ہے to work out where something is.
+گھر/ghar/home
+دروازہ/darwaaza/door
+کھلا/khula/open
+بند/band/closed
+اندر/andar/inside
+باہر/baahar/outside
+کون/kaun/who
+یہاں/yahaan/here
+! A visitor
+دروازہ کھلا ہے۔/Darwaaza khula hai./The door is open.
+علی باہر ہے۔/Ali baahar hai./Ali is outside.
+? What is open?|The door|The window|The box
+? Where is Ali?|Outside|Inside|Upstairs
+@ Read a sign | Read the noun before the direction to follow a sign.
+راستہ/raasta/way
+دائیں/daaen/right
+بائیں/baaen/left
+سیدھا/seedha/straight
+اسکول/iskool/school/school
+بازار/baazaar/market/bazaar
+قریب/qareeb/near
+دور/door/far
+# People and Everyday Objects
+@ Who is home | In میری بہن the possessive agrees with the sister. Compare میرا بھائی.
+ابو/abbu/dad
+امی/ammi/mum
+بھائی/bhaai/brother
+بہن/behen/sister
+میرا بھائی/mera bhaai/my brother
+میری بہن/meri behen/my sister
+میرا گھر/mera ghar/my home
+میری امی/meri ammi/my mum
+! Back home
+میرا بھائی گھر پر ہے۔/Mera bhaai ghar par hai./My brother is home.
+میری بہن اسکول میں ہے۔/Meri behen iskool mein hai./My sister is at school.
+? Who is at home?|The brother|The sister|The dad
+? Where is the sister?|At school|At the market|At home
+@ In my bag | Use یہ for a nearby object and وہ for one farther away.
+کتاب/kitaab/book/kitab
+قلم/qalam/pen
+کاغذ/kaaghaz/paper
+بستہ/basta/schoolbag
+یہ کتاب/yeh kitaab/this book
+وہ قلم/woh qalam/that pen
+یہ کاغذ/yeh kaaghaz/this paper
+وہ بستہ/woh basta/that schoolbag
+@ At the table | Put پر after the surface and میں after the container.
+میز/mez/table
+کرسی/kursi/chair
+کپ/kap/cup
+پانی/paani/water/pani
+میز پر/mez par/on the table
+کپ میں/kap mein/in the cup
+کرسی پر/kursi par/on the chair
+گھر میں/ghar mein/in the house
+! A spill
+کپ میز پر تھا۔/Kap mez par tha./The cup was on the table.
+اب پانی کرسی پر ہے۔/Ab paani kursi par hai./Now the water is on the chair.
+? What was on the table?|A cup|A book|A chair
+? Where is the water now?|On the chair|In the bag|In the cup
+@ Colours and number | Compare کالا and کالی. Many adjectives ending in ا change with the noun.
+کالا قلم/kaala qalam/black pen
+کالی بلی/kaali billi/black cat
+نیلا کپ/neela kap/blue cup
+نیلی کتاب/neeli kitaab/blue book
+ایک کرسی/ek kursi/one chair
+دو کرسیاں/do kursiyaan/two chairs
+تین کتابیں/teen kitaabein/three books
+چار قلم/chaar qalam/four pens
+# Greetings and Introductions
+@ First meetings | Use آپ for a polite greeting. Match the reply to the opening.
+السلام علیکم/assalaam alaikum/peace be upon you
+وعلیکم السلام/wa alaikum assalaam/and peace be upon you
+خوش آمدید/khush aamdeed/welcome
+شکریہ/shukriya/thank you/shukria
+آپ کیسے ہیں/aap kaise hain/how are you (to a man)
+میں ٹھیک ہوں/main theek hoon/I am fine
+آپ کیسی ہیں/aap kaisi hain/how are you (to a woman)
+پھر ملیں گے/phir milein ge/see you again
+@ Names and places | Use کا before نام and سے after a place of origin.
+آپ کا نام کیا ہے/aap ka naam kya hai/what is your name
+میرا نام علی ہے/mera naam Ali hai/my name is Ali
+میں سارا ہوں/main Saara hoon/I am Sara
+یہ احمد ہے/yeh Ahmad hai/this is Ahmad
+آپ کہاں سے ہیں/aap kahaan se hain/where are you from
+میں لاہور سے ہوں/main Lahore se hoon/I am from Lahore
+وہ کراچی سے ہے/woh Karachi se hai/she is from Karachi
+ہم یہاں سے ہیں/ham yahaan se hain/we are from here
+! Two new classmates
+میرا نام علی ہے۔/Mera naam Ali hai./My name is Ali.
+میں لاہور سے ہوں اور سارا کراچی سے ہے۔/Main Lahore se hoon aur Saara Karachi se hai./I am from Lahore and Sara is from Karachi.
+? Who is speaking?|Ali|Sara|Ahmad
+? Where is Sara from?|Karachi|Lahore|Islamabad
+@ Introduce a friend | Use ہیں for plural subjects and respectful references.
+دوست/dost/friend
+استاد/ustaad/teacher
+طالب علم/taalib ilm/student
+ڈاکٹر/DaakTar/doctor
+یہ میرے دوست ہیں/yeh mere dost hain/these are my friends
+وہ ہمارے استاد ہیں/woh hamaare ustaad hain/he is our teacher
+ہم طالب علم ہیں/ham taalib ilm hain/we are students
+آپ ڈاکٹر ہیں/aap DaakTar hain/you are a doctor
+@ A polite visit | Listen for the polite ending یے in invitations.
+آئیے/aaiye/please come
+بیٹھیے/baiThiye/please sit
+لیجیے/leejiye/please take
+بتائیے/bataaiye/please tell me
+چائے لیجیے/chaay leejiye/have some tea
+پانی پیجیے/paani peejiye/drink some water
+یہاں بیٹھیے/yahaan baiThiye/sit here
+کل آئیے/kal aaiye/come tomorrow
+! Tea for two
+خالہ آئیں۔/Khaala aaeen./My aunt arrived.
+امی نے کہا، چائے لیجیے۔/Ammi ne kaha, chaay leejiye./Mum said, have some tea.
+? Who came to visit?|An aunt|A teacher|A brother
+? What did Mum offer?|Tea|Water|Juice
+# Actions and Simple Sentences
+@ Daily routines | Compare پڑھتا and پڑھتی. In habitual sentences the ending agrees with the subject.
+میں پڑھتا ہوں/main paRhta hoon/I read (male speaker)
+میں پڑھتی ہوں/main paRhti hoon/I read (female speaker)
+علی لکھتا ہے/Ali likhta hai/Ali writes
+سارا لکھتی ہے/Saara likhti hai/Sara writes
+ہم کھیلتے ہیں/ham khelte hain/we play
+بچے سوتے ہیں/bachche sote hain/the children sleep
+وہ کھاتی ہے/woh khaati hai/she eats
+وہ پیتا ہے/woh peeta hai/he drinks
+@ Right now | Put رہا، رہی or رہے after the verb stem for an action in progress.
+آ رہا ہے/aa raha hai/he is coming
+جا رہی ہے/ja rahi hai/she is going
+کھیل رہے ہیں/khel rahe hain/they are playing
+سو رہی ہے/so rahi hai/she is sleeping
+علی آ رہا ہے/Ali aa raha hai/Ali is coming
+سارا جا رہی ہے/Saara ja rahi hai/Sara is going
+بچے کھیل رہے ہیں/bachche khel rahe hain/the children are playing
+بلی سو رہی ہے/billi so rahi hai/the cat is sleeping
+! A quiet corner
+بچے باہر کھیل رہے ہیں۔/Bachche baahar khel rahe hain./The children are playing outside.
+اندر بلی سو رہی ہے۔/Andar billi so rahi hai./Inside the cat is sleeping.
+? Who is playing?|The children|The cat|Ali
+? What is happening inside?|A cat is asleep|Children are running|Sara is reading
+@ Yes or no | Place نہیں before the action to deny it. Initial کیا can turn a statement into a yes or no question.
+ہاں/haan/yes
+نہیں/naheen/no/nahin
+شاید/shaayad/perhaps
+ضرور/zaroor/certainly
+کیا وہ آئے گا/kya woh aae ga/will he come
+وہ نہیں آئے گا/woh naheen aae ga/he will not come
+کیا یہ ٹھیک ہے/kya yeh theek hai/is this right
+یہ ٹھیک نہیں ہے/yeh theek naheen hai/this is not right
+@ Yesterday and tomorrow | Use the verb to decide whether کل points to yesterday or tomorrow.
+آج/aaj/today
+ابھی/abhi/right now
+صبح/subah/morning
+شام/shaam/evening
+کل وہ آیا/kal woh aaya/he came yesterday
+کل وہ آئے گا/kal woh aae ga/he will come tomorrow
+کل وہ گئی/kal woh gai/she went yesterday
+کل وہ جائے گی/kal woh jaae gi/she will go tomorrow
+! A return trip
+کل سارا لاہور گئی۔/Kal Saara Lahore gai./Sara went to Lahore yesterday.
+وہ کل واپس آئے گی۔/Woh kal waapas aae gi./She will come back tomorrow.
+? When did Sara leave?|Yesterday|Today|Tomorrow
+? What will she do tomorrow?|Return|Leave for Lahore|Start school
+# Everyday Conversation
+@ Shopping | Use کتنے for a masculine plural like روپے and کتنی for a feminine noun like قیمت.
+قیمت/qeemat/price
+روپے/rupay/rupees
+سستا/sasta/inexpensive
+مہنگا/mehnga/expensive
+قیمت کتنی ہے/qeemat kitni hai/what is the price
+کتنے روپے/kitne rupay/how many rupees
+کچھ کم کریں/kuchh kam karein/lower it a little
+یہ لے لیں/yeh le lein/take this
+! A bargain
+قلم سو روپے کا تھا۔/Qalam sau rupay ka tha./The pen cost a hundred rupees.
+دکاندار نے دس روپے کم کیے۔/Dukaandaar ne das rupay kam kiye./The shopkeeper took ten rupees off.
+? What was for sale?|A pen|A cup|A bag
+? What was the final price in rupees?|90|100|110
+@ Ordering lunch | Use چاہیے after the item you want.
+روٹی/roTi/flatbread
+چاول/chaawal/rice
+سبزی/sabzi/vegetables
+نمک/namak/salt
+مجھے پانی چاہیے/mujhe paani chaahiye/I want water
+دو روٹیاں دیں/do roTiyaan dein/give me two flatbreads
+نمک کم رکھیں/namak kam rakhein/use less salt
+بل لائیں/bil laaen/bring the bill
+@ Finding a bus | Place تک after the destination and سے after the starting point.
+بس/bas/bus
+اڈہ/aDDa/station
+ٹکٹ/TikaT/ticket
+اگلا موڑ/agla moR/next turn
+بازار تک/baazaar tak/as far as the market
+گھر سے/ghar se/from home
+یہاں اتریں/yahaan utrein/get off here
+بس کب آئے گی/bas kab aae gi/when will the bus arrive
+! One stop too far
+مجھے بازار جانا تھا۔/Mujhe baazaar jaana tha./I needed to go to the market.
+میں اگلے اڈے پر اترا اور پیدل واپس آیا۔/Main agle aDDe par utra aur paidal waapas aaya./I got off at the next station and walked back.
+? Where did the narrator want to go?|The market|School|Home
+? How did he get back?|On foot|By train|By car
+@ Make plans | Use بجے after an hour and کو after a day when setting a date.
+پیر کو/peer ko/on Monday
+جمعے کو/jume ko/on Friday
+دو بجے/do baje/at two
+ساڑھے تین بجے/saaRhe teen baje/at half past three
+کب ملیں/kab milein/when shall we meet
+کہاں ملیں/kahaan milein/where shall we meet
+میں فارغ ہوں/main faarigh hoon/I am free
+پھر کبھی/phir kabhi/another time
+# Independent Reading and Listening
+@ A voice message | Follow the time words to reconstruct the order of instructions.
+پہلے/pehle/first
+پھر/phir/then
+آخر میں/aakhir mein/finally
+فوراً/fauran/immediately
+پیغام سنیں/paighaam sunein/listen to the message
+دوبارہ کہیں/dobaara kahein/say it again
+آہستہ بولیں/aahista bolein/speak slowly
+مجھے فون کریں/mujhe fon karein/call me
+! Missed call
+پہلے میرا پیغام سنیں۔/Pehle mera paighaam sunein./Listen to my message first.
+پھر گھر پہنچ کر مجھے فون کریں۔/Phir ghar pahunch kar mujhe fon karein./Then call me once you reach home.
+? What should happen first?|Listen to the message|Call back|Write a letter
+? When should the listener call?|On reaching home|Before leaving|At noon
+@ Notices | Find the date and the exception before deciding whether a place is open.
+اطلاع/ittilaa/notice
+تعطیل/taateel/holiday
+داخلہ/daakhila/entry
+اجازت/ijaazat/permission
+آج بند ہے/aaj band hai/closed today
+کل کھلے گا/kal khule ga/will open tomorrow
+اتوار کے سوا/itwaar ke siwa/except Sunday
+صبح سے شام تک/subah se shaam tak/from morning until evening
+@ Weather report | Separate forecasts from observations by looking for امکان or a future ending.
+موسم/mausam/weather
+بارش/baarish/rain
+بادل/baadal/clouds
+دھوپ/dhoop/sunshine
+تیز ہوا/tez hawa/strong wind
+بارش کا امکان/baarish ka imkaan/chance of rain
+موسم صاف ہے/mausam saaf hai/the sky is clear
+سردی بڑھے گی/sardi baRhe gi/it will get colder
+! A change of plan
+صبح دھوپ تھی۔/Subah dhoop thi./It was sunny in the morning.
+شام کو بارش کا امکان تھا اس لیے ہم جلدی نکلے۔/Shaam ko baarish ka imkaan tha is liye ham jaldi nikle./Rain was possible in the evening so we left early.
+? What was observed in the morning?|Sunshine|Rain|Snow
+? Why did they leave early?|Rain was forecast|The bus was late|It was already dark
+@ Listen for a correction | Use بلکہ to find the corrected information after a negated claim.
+اصل میں/asl mein/actually
+یعنی/yaani/that is
+بلکہ/balke/but rather
+دوبارہ/dobaara/again
+آج نہیں بلکہ کل/aaj naheen balke kal/tomorrow instead of today
+دو نہیں بلکہ تین/do naheen balke teen/three instead of two
+پھر سے پڑھیں/phir se paRhein/read again
+میں سمجھ گیا/main samajh gaya/I understood (male speaker)
+# Intermediate Urdu
+@ Completed actions | In علی نے کتاب پڑھی the verb agrees with کتاب. Compare خط لکھا.
+خط لکھا/khat likha/wrote a letter
+کتاب پڑھی/kitaab paRhi/read a book (past)
+روٹی کھائی/roTi khaai/ate flatbread
+پانی پیا/paani piya/drank water
+علی نے خط لکھا/Ali ne khat likha/Ali wrote a letter
+سارا نے پانی پیا/Saara ne paani piya/Sara drank water
+میں نے کتاب پڑھی/main ne kitaab paRhi/I read a book (past)
+ہم نے روٹی کھائی/ham ne roTi khaai/we ate flatbread
+! A letter from home
+علی نے خط لکھا۔/Ali ne khat likha./Ali wrote a letter.
+سارا نے خط پڑھا اور جواب بھیجا۔/Saara ne khat paRha aur jawaab bheja./Sara read the letter and sent a reply.
+? Who wrote first?|Ali|Sara|The teacher
+? What did Sara send?|A reply|A book|Food
+@ Causes and results | Read the cause after کیونکہ and the result after اس لیے.
+کیونکہ/kyoonke/because
+اس لیے/is liye/therefore
+لیکن/lekin/but
+اگرچہ/agarche/although
+دیر ہو گئی/der ho gai/it got late
+بس نکل گئی/bas nikal gai/the bus left
+ہم رک گئے/ham ruk gae/we stopped
+راستہ بند تھا/raasta band tha/the road was closed
+@ Conditions | Link a condition beginning with اگر to a consequence introduced by تو.
+اگر/agar/if
+ورنہ/warna/otherwise
+جب تک/jab tak/until
+جیسے ہی/jaise hi/as soon as
+اگر وقت ملا/agar waqt mila/if there is time
+تو ہم جائیں گے/to ham jaaen ge/then we will go
+اگر بارش ہوئی/agar baarish hui/if it rains
+تو ہم رکیں گے/to ham rukein ge/then we will stay
+! The picnic
+اگر بارش ہوئی تو ہم گھر میں رہیں گے۔/Agar baarish hui to ham ghar mein rahein ge./If it rains we will stay home.
+ورنہ ہم باغ جائیں گے۔/Warna ham baagh jaaen ge./Otherwise we will go to the garden.
+? What determines their plan?|Rain|A visitor|A bus
+? Where will they go if it stays dry?|The garden|School|The market
+@ Relative clauses | Connect جو to its partner وہ to identify a person or thing.
+جو آیا/jo aaya/whoever came
+جس نے کہا/jis ne kaha/the one who said
+جہاں ہم رہتے ہیں/jahaan ham rehte hain/where we live
+جب میں آیا/jab main aaya/when I came
+وہی شخص/wohi shakhs/that very person
+وہی کتاب/wohi kitaab/the very same book
+وہاں بارش ہوئی/wahaan baarish hui/it rained there
+تب وہ سو رہا تھا/tab woh so raha tha/he was sleeping then
+# Advanced and Specialised Urdu
+@ News and attribution | Use کے مطابق to distinguish a source from the claim it reports.
+ذرائع/zaraae/sources
+بیان/bayaan/statement
+تصدیق/tasdeeq/confirmation
+تردید/tardeed/denial
+رپورٹ کے مطابق/report ke mutaabiq/according to the report
+حکام نے بتایا/hukkaam ne bataaya/officials stated
+تحقیق جاری ہے/tahqeeq jaari hai/investigation continues
+خبر کی تصدیق ہوئی/khabar ki tasdeeq hui/the news was confirmed
+! A cautious headline
+ذرائع کے مطابق پل کل کھلے گا۔/Zaraae ke mutaabiq pul kal khule ga./According to sources the bridge will open tomorrow.
+حکام نے ابھی تصدیق نہیں کی۔/Hukkaam ne abhi tasdeeq naheen ki./Officials have yet to confirm it.
+? What might open?|A bridge|A school|A hospital
+? What is still missing?|Official confirmation|A date in the report|A reference to sources
+@ Read an argument | Separate a claim from its support and a possible objection.
+دعویٰ/daawa/claim
+دلیل/daleel/argument
+اعتراض/aitiraaz/objection
+نتیجہ/nateeja/conclusion
+مثال کے طور پر/misaal ke taur par/for example
+اس کے برعکس/is ke baraks/in contrast
+یہ لازم نہیں/yeh laazim naheen/this is not necessary
+مزید ثبوت/mazeed suboot/further evidence
+@ Literary images | Identify the comparison introduced by کی طرح before interpreting the image.
+تشبیہ/tashbeeh/simile
+استعارہ/istiaara/metaphor
+سایہ/saaya/shade
+خاموشی/khaamoshi/silence
+چاند کی طرح/chaand ki tarah/like the moon
+پھول کی طرح/phool ki tarah/like a flower
+دل کا بوجھ/dil ka bojh/a weight on the heart
+امید کی کرن/ummeed ki kiran/a ray of hope
+! The first light
+رات بھر خاموشی رہی۔/Raat bhar khaamoshi rahi./It was quiet all night.
+صبح ایک خط آیا، امید کی کرن کی طرح۔/Subah ek khat aaya, ummeed ki kiran ki tarah./In the morning a letter came like a ray of hope.
+? What happened in the morning?|A letter arriving|A train leaving|An argument
+? What feeling does the comparison suggest?|Hope|Anger|Fear
+@ Measure uncertainty | Compare ممکن ہے with یقینی ہے before summarising the strength of a statement.
+ممکن ہے/mumkin hai/it is possible
+غالباً/ghaaliban/probably
+یقینی ہے/yaqeeni hai/it is certain
+بظاہر/bazaahir/apparently
+اس کا امکان کم ہے/is ka imkaan kam hai/it is unlikely
+فی الحال/filhaal/for now
+اب تک/ab tak/so far
+حتمی فیصلہ/hatmi faisla/final decision
+# Conversation
+@ Check an address | Repeat the landmark and confirm the direction before leaving.
+راستہ/raasta/way
+دائیں/daaen/right
+بائیں/baaen/left
+سیدھا/seedha/straight
+معاف کیجیے/maaf keejiye/excuse me
+بینک کہاں ہے/baink kahaan hai/where is the bank
+سیدھا جائیں/seedha jaaen/go straight
+دائیں مڑیں/daaen muRein/turn right
+! A wrong turn
+میں بینک کے پاس بائیں مڑا۔/Main baink ke paas baaen muRa./I turned left near the bank.
+ایک آدمی نے کہا، دائیں مڑیں۔/Ek aadmi ne kaha, daaen muRein./A man said, turn right.
+? What was the landmark?|A bank|A park|A house
+? Which direction did the man suggest?|Right|Left|Straight
+@ Reschedule a visit | Use a short reason before suggesting another time.
+معذرت/maazrat/apologies
+مصروف/masroof/busy
+فارغ/faarigh/free
+ملاقات/mulaaqaat/meeting
+آج وقت نہیں ہے/aaj waqt naheen hai/there is no time today
+کل کیسا رہے گا/kal kaisa rahe ga/how about tomorrow
+دو بجے/do baje/at two
+ضرور آئیں/zaroor aaen/do come
+! A quick call
+سارا آج مصروف ہے۔/Saara aaj masroof hai./Sara is busy today.
+ہم کل دو بجے ملیں گے۔/Ham kal do baje milein ge./We will meet tomorrow at two.
+? Why was the visit moved?|Sara is busy|Ali is away|The road is closed
+? What time did they agree on?|Two|Three|Four
+# Reading and Stories
+@ A lost key | Follow the search by locating each object relative to the furniture.
+چابی/chaabi/key
+دروازہ/darwaaza/door
+میز/mez/table
+کرسی/kursi/chair
+کے نیچے/ke neeche/under
+کے پیچھے/ke peechhe/behind
+کے سامنے/ke saamne/in front of
+کے پاس/ke paas/near
+! Under the chair
+علی نے میز کے نیچے دیکھا۔/Ali ne mez ke neeche dekha./Ali looked under the table.
+چابی کرسی کے نیچے تھی۔/Chaabi kursi ke neeche thi./The key was under the chair.
+? Where did Ali look first?|Under the table|Near the door|Behind the chair
+? Where was the key?|Under the chair|Under the table|In the door
+@ The last train | Read the time markers to decide whether the traveller was late.
+ریل/rel/train
+مسافر/musaafir/traveller
+گھڑی/ghaRi/clock
+منٹ/minaT/minute
+وقت پر/waqt par/on time
+دیر سے/der se/late
+آخری ریل/aakhri rel/last train
+پانچ منٹ پہلے/paanch minaT pehle/five minutes earlier
+! Just in time
+مسافر وقت پر پہنچا۔/Musaafir waqt par pahuncha./The traveller arrived on time.
+آخری ریل پانچ منٹ دیر سے آئی۔/Aakhri rel paanch minaT der se aai./The last train arrived five minutes late.
+? Who was on time?|The traveller|The driver in a car|The ticket seller
+? How late was the train?|Five minutes|Ten minutes|An hour
+# Formal Urdu
+@ A written request | Choose the formal noun and pair it with the requested action.
+درخواست/darkhwaast/request
+اجازت/ijaazat/permission
+جواب/jawaab/reply
+تاریخ/taareekh/date
+براہ کرم/baraah e karam/please
+اجازت دیجیے/ijaazat deejiye/grant permission
+جواب دیجیے/jawaab deejiye/please reply
+تاریخ بتائیے/taareekh bataaiye/please state the date
+! Permission to attend
+علی نے شرکت کی اجازت مانگی۔/Ali ne shirkat ki ijaazat maangi./Ali asked for permission to attend.
+دفتر نے تاریخ پوچھی۔/Daftar ne taareekh poochhi./The office asked for the date.
+? What did Ali request?|Permission to attend|A payment|A new office
+? Which detail did the office need?|The date|The price|The name
+@ Meeting minutes | Recognise passive forms that report an outcome without naming the speaker.
+اجلاس/ijlaas/meeting
+تجویز/tajweez/proposal
+منظوری/manzoori/approval
+فیصلہ/faisla/decision
+غور کیا گیا/ghaur kiya gaya/was considered
+منظور کی گئی/manzoor ki gai/was approved (feminine)
+ملتوی ہوا/multawi hua/was postponed
+اعلان کیا گیا/elaan kiya gaya/was announced
+! A delayed decision
+تجویز پر غور کیا گیا۔/Tajweez par ghaur kiya gaya./The proposal was considered.
+فیصلہ اگلے اجلاس تک ملتوی ہوا۔/Faisla agle ijlaas tak multawi hua./The decision was postponed until the next meeting.
+? What was considered?|A proposal|A payment|A letter of apology
+? When will the decision be revisited?|At the next meeting|Immediately|After a year
+# Islamic Urdu
+@ Visiting a mosque | Identify places and objects in a visitor’s description.
+مسجد/masjid/mosque
+صحن/sehan/courtyard
+دروازہ/darwaaza/door
+قالین/qaaleen/carpet
+مسجد کے باہر/masjid ke baahar/outside the mosque
+صحن میں/sehan mein/in the courtyard
+دروازے کے پاس/darwaaze ke paas/near the door
+قالین پر/qaaleen par/on the carpet
+! A meeting place
+ہم مسجد کے باہر ملے۔/Ham masjid ke baahar mile./We met outside the mosque.
+پھر ہم صحن میں گئے۔/Phir ham sehan mein gae./Then we went into the courtyard.
+? Where did they first meet?|Outside the mosque|Inside a shop|In the courtyard
+? Where did they go next?|The courtyard|The library|The market
+@ Community dinner | Read a community invitation and identify the meal, time and host.
+رمضان/ramazaan/Ramadan
+افطار/iftaar/meal to break a fast
+دعوت/daawat/invitation
+مہمان/mehmaan/guest
+افطار کی دعوت/iftaar ki daawat/invitation to iftar
+شام کو/shaam ko/in the evening
+ہمارے گھر/hamaare ghar/at our home
+کھجوریں/khajoorein/dates (fruit)
+! An invitation
+خالہ نے افطار کی دعوت دی۔/Khaala ne iftaar ki daawat di./My aunt invited us to iftar.
+ہم کھجوریں لے کر گئے۔/Ham khajoorein le kar gae./We took dates with us.
+? Who sent the invitation?|An aunt|A neighbour|A teacher
+? What did the guests bring?|Dates|Rice|Tea
+# Academic Urdu
+@ Research questions | Separate a question from the method used to investigate it.
+تحقیق/tahqeeq/research
+سوال/sawaal/question
+طریقہ/tareeqa/method
+نمونہ/namoona/sample
+تحقیقی سوال/tahqeeqi sawaal/research question
+معلومات جمع کرنا/maaloomaat jama karna/collect information
+جائزہ لینا/jaaiza lena/review
+موازنہ کرنا/mawaazana karna/compare
+! Two schools
+ہم نے دو اسکولوں کا موازنہ کیا۔/Ham ne do iskoolon ka mawaazana kiya./We compared two schools.
+ہر اسکول سے دس طلبہ نے جواب دیا۔/Har iskool se das talaba ne jawaab diya./Ten students from each school responded.
+? What was compared?|Schools|Hospitals|Cities
+? How many students responded altogether?|Twenty|Ten|Two
+@ Interpret results | Identify a limitation before generalising a finding.
+ثبوت/suboot/evidence
+حدود/hudood/limitations
+اعداد و شمار/aadaad o shumaar/statistics
+نتیجہ/nateeja/conclusion
+چھوٹا نمونہ/chhoTa namoona/small sample
+مزید تحقیق/mazeed tahqeeq/further research
+واضح فرق/waazeh farq/clear difference
+ممکنہ وجہ/mumkina wajah/possible reason
+! A limited sample
+نمونہ چھوٹا تھا۔/Namoona chhoTa tha./The sample was small.
+اس لیے مزید تحقیق کی ضرورت ہے۔/Is liye mazeed tahqeeq ki zaroorat hai./Further research is therefore needed.
+? What was the limitation?|Sample size|Unclear dates|Missing names
+? What is recommended?|Further research|Immediate approval|Ending the study

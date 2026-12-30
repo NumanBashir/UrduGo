@@ -242,14 +242,62 @@ export function planImport(base: Catalog, source: string, unitId: string) {
   const input = parsed.data;
   if ("section" in input) {
     const section = input.section;
-    const track = find("tracks", section.trackSlug)!;
-    if (
-      siblings(data, "sections", track.id).some((r) => r.slug === section.slug)
-    )
+    const batch = input.batch;
+    const first = section.units[0];
+    if (batch && section.units.length !== 1)
+      throw Error("A unit batch must contain exactly one unit.");
+    let track = data.tracks.find((t) => t.slug === section.trackSlug);
+    if (batch?.newTrackTitle) {
+      if (track || first.order || section.order)
+        throw Error("A new track must start with its first section and unit.");
+      track = Object.assign(createRow(data, "tracks"), {
+        slug: section.trackSlug,
+        title: batch.newTrackTitle,
+      });
+      changes.push("Add · tracks · " + section.trackSlug);
+    }
+    if (!track)
+      throw Error("Missing reference in tracks — " + section.trackSlug);
+    const sections = siblings(data, "sections", track.id);
+    const existing = sections.find((r) => r.slug === section.slug);
+    if (existing && !batch)
       throw Error(
         "This section already exists. Import individual lessons to update it.",
       );
-    const s = upsert("sections", track, section);
+    if (batch) {
+      const units = existing ? siblings(data, "units", existing.id) : [];
+      if (
+        units.length !== first.order ||
+        (units.at(-1)?.slug ?? null) !== batch.previousUnitSlug ||
+        units.some((u) => u.slug === first.slug) ||
+        !!existing !== !!first.order
+      )
+        throw Error(
+          "Import the next unit in order. Existing units cannot be replaced.",
+        );
+      if (
+        batch.previousSectionSlug &&
+        (sections.at(-1)?.slug !== batch.previousSectionSlug ||
+          !data.assessments.some(
+            (a) =>
+              a.section_id === sections.at(-1)?.id &&
+              a.assessment_kind === "boss",
+          ))
+      )
+        throw Error("Import the preceding section first.");
+      if (
+        existing &&
+        data.assessments.some((a) => a.section_id === existing.id)
+      )
+        throw Error("Cannot append a unit after section assessments.");
+    }
+    const s =
+      existing ??
+      upsert(
+        "sections",
+        track,
+        batch ? { ...section, order: sections.length } : section,
+      );
     for (const u of section.units.toSorted((a, b) => a.order - b.order)) {
       const unit = upsert("units", s, u);
       for (const item of u.lessons.toSorted((a, b) => a.order - b.order))

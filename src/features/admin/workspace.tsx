@@ -381,7 +381,8 @@ export function WorkspaceEditor({ initial }: { initial: Workspace }) {
             <h2 className="text-heading">Add a section or update a lesson</h2>
             <p>
               Lesson slugs match within a unit. Omitted questions become drafts.
-              Section imports create a backup first.
+              Section and unit batch imports create a backup first. Upload
+              numbered unit files in order.
             </p>
             <label>
               Destination unit for a single lesson

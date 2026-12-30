@@ -68,3 +68,7 @@ section examples. The `invalid` directory intentionally demonstrates:
 
 Automated tests parse every fixture so the examples and executable format stay
 aligned. See [curriculum administration](CURRICULUM_ADMIN.md) for reference dependencies, imports and release review.
+
+## Ordered unit batches
+
+A version 1 section envelope may include a top-level `batch` object for [broad curriculum drafts](BROAD_CURRICULUM.md). Include exactly one unit. Set `previousUnitSlug` to null to append a new section or to the current final unit slug to append to an existing section. Unit order must equal the existing unit count. Optional `previousSectionSlug` requires the final section of the track to match and have a boss. Optional `newTrackTitle` creates a draft track at section and unit order zero. The importer refuses duplicates and appending after assessments. Ordinary section imports retain their existing behaviour.

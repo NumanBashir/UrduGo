@@ -15,3 +15,5 @@ vitest.config.mts
 vitest.setup.ts
 backups/
 *.dump
+
+curriculum/generated/
