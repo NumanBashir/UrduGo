@@ -5,9 +5,9 @@
 
 ## Current position
 
-- **Current phase** Phase 15.5 is implemented locally. Database verification and Phase 15 editorial review remain open.
-- **Current review** Review First shapes, its recordings and the proposed authoring standards.
-- **Next delivery** Verify the first unit in local Supabase and on a phone before publication.
+- **Current phase** Phase 16 personal release is live. Device, accessibility, media and recovery checks remain open.
+- **Current review** Start First shapes · 1 on a phone. Log confusing wording, awkward pacing and layout issues below.
+- **Next delivery** Use the personal learning log to prioritize Phase 17.
 
 ## Phase status
 
@@ -30,7 +30,7 @@
 | 14 — Privacy, security, recovery, operations |       161–174 | Accepted |
 | 15 — Broad curriculum production             |       175–195 | Active   |
 | 15.5 — Short lessons and rotating examples   |     Extension | Active   |
-| 16 — Release validation and personal launch  |       196–207 | Pending  |
+| 16 — Release validation and personal launch  |       196–207 | Active   |
 | 17 — Personal-use refinement                 |       208–212 | Pending  |
 | 18 — Optional public-readiness gate          |       213–223 | Pending  |
 
@@ -312,3 +312,30 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - 102 new alternatives across 51 units bring the draft bank to 2,068 questions. Still 259 lessons. The recording queue now contains 536 pairs. See [the rollout checklist](docs/BROAD_CURRICULUM.md#release-order).
 - All 87 application tests passed, including simulated import and preview. Formatting, lint, type checking, Webpack build with cached font responses and the browser credential scan passed. Docker was unavailable and the local PostgreSQL fallback could not allocate shared memory. The migration and pgTAP suite await database verification.
 - Production check on 30 December found 7 published Foundations lessons and migration history ending at 20261230093000. The health endpoint returned unavailable. No live changes were made.
+
+- Follow-up on 30 December after Docker started. Rehearsed and applied 20261230190000 locally. Schema lint passed. All 270 pgTAP assertions across 11 suites passed through psql, including six rotation tests. The CLI test wrapper could not access the Docker socket.
+
+## Phase 16 — Local release rehearsal (30 December 2026)
+
+- Used the actual local release snapshot and admin import planner with commit 1c23515. Verified the first unit and the combined 51-unit catalog separately through the local bulk and release RPCs in rollback transactions. Published lesson counts reached 11 and 266 respectively, returning to 7 after each rollback. No draft or publication was retained. This checks database compatibility only.
+- Local readiness passed. Temporary restore verified 305 rows across 51 application tables. Hosted rollout results follow below.
+
+### Phase 16 release checks and issue log
+
+- [Production](https://urdugo.vercel.app/home) on 30 December 2026. A hosted rollback rehearsal preserved the seven pilot lessons. The live transaction outlasted the HTTP request. A separate query verified committed revision 7 against the live catalog, with 53 published units, 266 published lessons, 2,081 exercises, 26 stories and 32 assessments. Temporary staging was removed. The weekly curriculum job is active with one initial export. Health returned HTTP 200 and signed-in Chrome Home offered First shapes · 1 without starting an attempt.
+
+- Release [42bdbdd](https://github.com/NumanBashir/UrduGo/commit/42bdbdd1933520b3edfecb4da5f8746a6c13b750) passed [CI](https://github.com/NumanBashir/UrduGo/actions/runs/52810231083) with 87 application tests and 16 Chromium tests. Vercel reported success. Local database checks passed 270 assertions. The lesson page now requests one lesson and its skills alongside the active attempt. Audio links load concurrently. Long paths defer offscreen rendering and avoid speculative lesson requests.
+- Local browser checks covered a fresh email account, onboarding, time zone and leaderboard privacy changes, keyboard activation, answering Meet Alif, resuming after reload and receiving a badge. The narrow view fit at 360 px. Admin publication, report resolution, history and restore have database coverage. A complete admin browser run remains open.
+- The owner approved all 51 generated units for personal use. This approval does not establish independent language review. No audio was uploaded or generated.
+- The four approved migrations passed a hosted rollback rehearsal before application. History now ends at 20261230190000. A local encrypted prelaunch copy covers 199 rows across 45 application and migration tables. Auth and storage files are outside this archive. There were no storage objects at backup time. Authenticated decryption passed. Store the key separately before relying on off-site recovery.
+- Recovery reference for the owner only. In the ignored backups directory, phase16-prelaunch/application.json.gcm contains a 12-byte nonce, 16-byte authentication tag and AES-256-GCM ciphertext. The raw key is in .keys/phase16-prelaunch.key. Verify authentication before parsing. Restore into an isolated matching schema and check foreign keys and counts before considering a live recovery. For content corrections use admin revision history first.
+
+| Priority | Remaining validation or issue | Pass condition |
+| --- | --- | --- |
+| P1 | Real phone learning | Complete First shapes on iOS Safari and Android Chrome. Reopen after interruption, repeat the lesson and confirm short sessions and varied questions. |
+| P1 | Audio and Urdu quality | Review pronunciations and translations, supply the missing 536 normal/slow recording pairs and test offline or broken playback. Keep TTS paused. |
+| P1 | Accessibility | Check mixed long Urdu, Roman Urdu and English with VoiceOver, keyboard only, 200% zoom, reduced motion and contrast checks. |
+| P1 | Recovery | Verify a separate off-site copy, key custody and an isolated restore of the hosted snapshot. |
+| P2 | Release regression | Time path and lesson loads on a slow phone. Check expired sessions, duplicate taps and a full admin import, correction, report, restore and export on disposable data. |
+
+Record the device, lesson, observed result and expected result for each new issue. Escalate blocked learning or lost progress immediately.
