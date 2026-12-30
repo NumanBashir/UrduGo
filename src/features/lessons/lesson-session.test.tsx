@@ -70,3 +70,52 @@ it("keeps the answer on error and continues locally with a fresh question after 
   expect(screen.getByRole("button", { name: "Check answer" })).toBeDisabled();
   expect(submit).toHaveBeenCalledTimes(2);
 });
+
+it("keeps the letter visible without an empty recording panel", () => {
+  const question = {
+    ...first,
+    type: "identify_letter_sound" as const,
+    promptUrdu: "چ",
+    transcript: "چ",
+  };
+  render(
+    <LessonSession
+      initial={{ ...initial, currentQuestion: question }}
+      feedback={false}
+    />,
+  );
+  expect(screen.getByText("چ")).toBeVisible();
+  expect(screen.queryByText(/reviewed recording not available/i)).toBeNull();
+  expect(screen.queryByRole("button", { name: /device speech/i })).toBeNull();
+  expect(screen.queryByText("Show transcript")).toBeNull();
+});
+
+it("retains the transcript as the prompt when a listening exercise has no audio or Urdu prompt", () => {
+  const question = {
+    ...first,
+    type: "listen_choose" as const,
+    promptUrdu: null,
+    transcript: "سلام",
+  };
+  render(
+    <LessonSession
+      initial={{ ...initial, currentQuestion: question }}
+      feedback={false}
+    />,
+  );
+  expect(screen.getByText("سلام")).toBeVisible();
+});
+
+it("keeps playback for a reviewed recording", () => {
+  const question = {
+    ...first,
+    normalAudio: { bucket: "public-media", path: "normal.mp3" },
+  };
+  render(
+    <LessonSession
+      initial={{ ...initial, currentQuestion: question }}
+      feedback={false}
+    />,
+  );
+  expect(screen.getByRole("button", { name: "Play audio" })).toBeVisible();
+});

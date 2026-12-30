@@ -70,12 +70,14 @@ export default async function LessonIntroPage({
                 {segment.englishText ? (
                   <p className="text-body">{segment.englishText}</p>
                 ) : null}
-                <AudioReplay
-                  text={segment.urduText}
-                  transcript={segment.urduText}
-                  normalAudio={segment.normalAudio}
-                  slowAudio={segment.slowAudio}
-                />
+                {segment.normalAudio && (
+                  <AudioReplay
+                    text={segment.urduText}
+                    transcript={segment.urduText}
+                    normalAudio={segment.normalAudio}
+                    slowAudio={segment.slowAudio}
+                  />
+                )}
               </div>
             ))}
             {lesson.state === "completed" && (

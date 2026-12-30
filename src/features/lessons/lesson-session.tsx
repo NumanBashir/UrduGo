@@ -23,6 +23,8 @@ export function LessonSession({
   const practice = snapshot.practiceMode;
   const question = snapshot.currentQuestion;
   if (!question) return null;
+  const promptUrdu =
+    question.promptUrdu || (!question.normalAudio && question.transcript);
   const showFeedback = feedbackVisible && snapshot.lastFeedback;
 
   return (
@@ -75,9 +77,9 @@ export function LessonSession({
               {question.instructions ?? "Choose the best answer."}
             </p>
             <h1 className="grid gap-3">
-              {question.promptUrdu ? (
+              {promptUrdu ? (
                 <UrduText className="block text-4xl font-bold sm:text-5xl">
-                  {question.promptUrdu}
+                  {promptUrdu}
                 </UrduText>
               ) : null}
               {question.promptEnglish ? (
@@ -87,9 +89,7 @@ export function LessonSession({
           </div>
         )}
 
-        {!showFeedback &&
-        (question.normalAudio ||
-          (question.promptUrdu && question.transcript)) ? (
+        {!showFeedback && question.normalAudio ? (
           <AudioReplay
             text={question.promptUrdu ?? ""}
             transcript={

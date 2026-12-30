@@ -66,12 +66,7 @@ function Question({ data, e }: { data: Catalog; e: Row }) {
       <p className="text-muted">{q.instructions}</p>
       {q.promptUrdu && <UrduText className="text-3xl">{q.promptUrdu}</UrduText>}
       <h3 className="text-heading">{q.promptEnglish}</h3>
-      {(q.normalAudio ||
-        [
-          "listen_choose",
-          "hear_word_select_meaning",
-          "identify_letter_sound",
-        ].includes(q.type)) && (
+      {q.normalAudio && (
         <AudioReplay
           normalAudio={q.normalAudio}
           slowAudio={q.slowAudio}
