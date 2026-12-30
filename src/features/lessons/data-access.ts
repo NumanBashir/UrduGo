@@ -244,21 +244,50 @@ export async function getLessonIntro(
   lessonId: string,
   userId: string,
 ): Promise<LessonIntro | null> {
-  const dashboard = await getLearningDashboard(userId, { lesson: lessonId });
-  const lesson = dashboard.sections
-    .flatMap((section) => section.units)
-    .flatMap((unit) => unit.lessons)
-    .find((candidate) => candidate.id === lessonId);
-
-  if (!lesson || lesson.state === "locked") return null;
-
+  if (!z.uuid().safeParse(lessonId).success) return null;
+  // Read only this lesson and its skills. Path access remains authoritative.
   const supabase = await createServerSupabaseClient();
-  const [skillsResult, storyResult, history] = await Promise.all([
+  const [access, details, attempt] = await Promise.all([
+    getAccess(),
     supabase
-      .from("lesson_skills")
-      .select("skill_area, is_primary")
+      .from("lessons")
+      .select(
+        "id,title,urdu_title,description,objective,lesson_kind,estimated_minutes,xp_reward,lesson_skills(skill_area,is_primary)",
+      )
+      .eq("id", lessonId)
+      .eq("status", "published")
+      .maybeSingle(),
+    supabase
+      .from("lesson_attempts")
+      .select("id")
+      .eq("user_id", userId)
       .eq("lesson_id", lessonId)
-      .order("is_primary", { ascending: false }),
+      .eq("status", "in_progress")
+      .is("practice_mode", null)
+      .maybeSingle(),
+  ]);
+  if (details.error || attempt.error)
+    throw new Error("UrduGo data is temporarily unavailable.");
+  const rule = access.find((row) => row.lesson_id === lessonId);
+  const row = details.data;
+  if (!row || !rule || rule.path_state === "locked") return null;
+  const lesson: PathLesson = {
+    id: row.id,
+    title: row.title,
+    urduTitle: row.urdu_title,
+    description: row.description,
+    objective: row.objective,
+    kind: row.lesson_kind,
+    estimatedMinutes: row.estimated_minutes,
+    xpReward: row.xp_reward,
+    state: z
+      .enum(["active", "challenge", "completed", "skipped"])
+      .parse(rule.path_state),
+    lives: rule.lives,
+    passMark: rule.pass_mark,
+    activeAttemptId: attempt.data?.id ?? null,
+  };
+  const [storyResult, history] = await Promise.all([
     lesson.kind === "story"
       ? supabase
           .from("stories")
@@ -297,29 +326,33 @@ export async function getLessonIntro(
       .createSignedUrl(path, 3600);
     return data ? { bucket, path, url: data.signedUrl } : null;
   }
-  if (skillsResult.error)
-    throw new Error("UrduGo data is temporarily unavailable.");
   if (storyResult.error)
     throw new Error("UrduGo data is temporarily unavailable.");
 
   const storySegments = await Promise.all(
     storyResult.data?.story_segments
       ?.sort((left, right) => left.sort_order - right.sort_order)
-      .map(async (segment) => ({
-        normalAudio: await recording(segment.normal),
-        slowAudio: await recording(segment.slow),
-        id: segment.id,
-        urduText: segment.urdu_text,
-        romanUrdu: segment.roman_urdu,
-        englishText: segment.english_text,
-      })) ?? [],
+      .map(async (segment) => {
+        const [normalAudio, slowAudio] = await Promise.all([
+          recording(segment.normal),
+          recording(segment.slow),
+        ]);
+        return {
+          normalAudio,
+          slowAudio,
+          id: segment.id,
+          urduText: segment.urdu_text,
+          romanUrdu: segment.roman_urdu,
+          englishText: segment.english_text,
+        };
+      }) ?? [],
   );
 
   return {
     ...lesson,
     history: history.data ?? [],
     primarySkill: humanizeSkill(
-      skillsResult.data?.find((skill) => skill.is_primary)?.skill_area,
+      row.lesson_skills.find((skill) => skill.is_primary)?.skill_area,
     ),
     storySegments,
   };

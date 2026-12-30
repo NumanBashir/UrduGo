@@ -1,4 +1,5 @@
 "use server";
+import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireViewer } from "@/features/auth/data-access";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -23,10 +24,11 @@ export async function setZone(zone: string, initial = false) {
 export async function savePreference(_previous: string, form: FormData) {
   const user = await viewer();
   const mode = form.get("mode");
-  if (mode === "zone")
-    return (await setZone(String(form.get("zone"))))
-      ? "Time zone saved."
-      : "Unable to save that time zone.";
+  if (mode === "zone") {
+    if (!(await setZone(String(form.get("zone")))))
+      return "Unable to save that time zone.";
+    redirect("/progress?notice=zone-saved#study-zone");
+  }
   if (mode !== "join" && mode !== "leave")
     return "Choose a leaderboard setting.";
   const db = await createServerSupabaseClient();
@@ -38,7 +40,9 @@ export async function savePreference(_previous: string, form: FormData) {
     .single();
   if (error) return "Unable to save. Please try again.";
   revalidatePath("/progress");
-  return mode === "join"
-    ? "You joined the weekly board."
-    : "You are no longer listed.";
+  redirect(
+    mode === "join"
+      ? "/progress?notice=joined#weekly-board"
+      : "/progress?notice=left#weekly-board",
+  );
 }

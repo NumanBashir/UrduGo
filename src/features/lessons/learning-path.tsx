@@ -84,6 +84,7 @@ function LessonNode({ lesson }: { lesson: PathLesson }) {
 
   return (
     <Link
+      prefetch={lesson.state === "active" ? undefined : false}
       href={`/learn/${lesson.id}`}
       aria-current={lesson.state === "active" ? "step" : undefined}
       className={cn(
@@ -125,7 +126,7 @@ export function LearningPath({ sections }: { sections: PathSection[] }) {
         <Card
           key={section.id}
           elevated={current?.sectionNumber === sectionIndex + 1}
-          className="grid gap-5"
+          className="grid gap-5 [contain-intrinsic-size:auto_1100px] [content-visibility:auto]"
         >
           <div className="grid gap-2">
             <p className="text-label text-primary">

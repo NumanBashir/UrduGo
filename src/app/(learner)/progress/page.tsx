@@ -12,7 +12,12 @@ import {
 import { studyTime } from "@/features/lessons/practice";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
-export default async function ProgressPage() {
+export default async function ProgressPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ notice?: string }>;
+}) {
+  const { notice } = await searchParams;
   const user = await requireViewer("/progress");
   if (!user.onboardingCompletedAt) redirect("/onboarding");
   const r = await getRewards();
@@ -111,10 +116,24 @@ export default async function ProgressPage() {
               Scores reset Monday at 00:00 UTC. Tied scores share a rank.
             </p>
             {r.joined && <Board rows={board?.data ?? null} />}
-            <Participation joined={r.joined} />
+            <div id="weekly-board">
+              <Participation joined={r.joined} />
+              <p role="status">
+                {notice === "joined" && r.joined
+                  ? "You joined the weekly board."
+                  : notice === "left" && !r.joined
+                    ? "You are no longer listed."
+                    : null}
+              </p>
+            </div>
           </Card>
           <Card className="grid min-w-0 gap-2">
-            <ZoneForm zone={r.zone ?? "UTC"} options={zones} />
+            <div id="study-zone">
+              <ZoneForm zone={r.zone ?? "UTC"} options={zones} />
+              {notice === "zone-saved" && r.zone && (
+                <p role="status">Time zone saved.</p>
+              )}
+            </div>
             <Link
               href="/profile"
               className="text-primary font-semibold underline"
