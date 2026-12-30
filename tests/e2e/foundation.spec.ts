@@ -180,6 +180,29 @@ test("email learner lifecycle is protected and isolated from admin", async ({
     }),
   ).toBeVisible();
   await expect(page.getByText("10 min", { exact: true })).toBeVisible();
+  // Keep the short seed path offscreen like later sections in the full course.
+  // The rounded shell clips overflow, so document width alone misses this bug.
+  const spacer = await page.addStyleTag({
+    content:
+      'section[aria-labelledby="learning-path-heading"] { margin-top: 500vh; }',
+  });
+  const originalViewport = page.viewportSize();
+  for (const width of [320, 425, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect
+      .poll(
+        () =>
+          page
+            .locator("main")
+            .evaluate((main) => main.scrollWidth - main.clientWidth),
+        { message: "Dashboard overflow at " + width + "px" },
+      )
+      .toBeLessThanOrEqual(1);
+  }
+  await spacer.evaluate((element) => {
+    element.parentNode?.removeChild(element);
+  });
+  if (originalViewport) await page.setViewportSize(originalViewport);
   await expect(
     page.getByRole("heading", {
       level: 2,

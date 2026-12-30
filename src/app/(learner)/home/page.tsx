@@ -38,7 +38,7 @@ export default async function LearnerHomePage({
     .find((lesson) => lesson.state === "challenge");
 
   return (
-    <div className="grid gap-8">
+    <div className="grid grid-cols-1 gap-8 [overflow-wrap:anywhere]">
       {params.notice === "admin-required" ? (
         <Feedback tone="warning" title="Learner access only">
           <p>Your account does not have the database-admin role.</p>
@@ -74,7 +74,7 @@ export default async function LearnerHomePage({
           ))}
         </nav>
       )}
-      <section className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
+      <section className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
         <div className="grid gap-3">
           <p className="text-label text-primary tracking-[0.18em] uppercase">
             {dashboard.trackTitle}
@@ -187,7 +187,10 @@ export default async function LearnerHomePage({
         )}
       </Card>
 
-      <section aria-labelledby="learning-path-heading" className="grid gap-4">
+      <section
+        aria-labelledby="learning-path-heading"
+        className="grid grid-cols-1 gap-4"
+      >
         <div>
           <p className="text-label text-primary">Your path</p>
           <h2 id="learning-path-heading" className="text-heading">

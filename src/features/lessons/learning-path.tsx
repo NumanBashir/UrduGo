@@ -112,7 +112,7 @@ export function LearningPath({ sections }: { sections: PathSection[] }) {
       unit.lessons.some((lesson) => lesson.state === "active"),
     );
   return (
-    <div className="grid gap-8">
+    <div className="grid grid-cols-1 gap-8">
       {current && (
         <a
           href={`#unit-${current.unit.id}`}
@@ -126,7 +126,7 @@ export function LearningPath({ sections }: { sections: PathSection[] }) {
         <Card
           key={section.id}
           elevated={current?.sectionNumber === sectionIndex + 1}
-          className="grid gap-5 [contain-intrinsic-size:auto_1100px] [content-visibility:auto]"
+          className="grid grid-cols-1 gap-5 [contain-intrinsic-height:auto_1100px] [content-visibility:auto]"
         >
           <div className="grid gap-2">
             <p className="text-label text-primary">
