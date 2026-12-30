@@ -300,6 +300,22 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   await expect(
     page.getByRole("link", { name: /Up next.*Joining Preview/i }),
   ).toBeVisible();
+  // Check the frozen daily target before changing zones. UTC and Copenhagen
+  // can be on different calendar dates even within the same test run.
+  await page.goto("/profile");
+  await page.getByLabel("Urdu confidence").selectOption("advanced");
+  await page.getByLabel("Main learning goal").selectOption("advanced");
+  await page.getByLabel("Daily study target").selectOption("15");
+  await page.getByLabel("Chosen starting point").selectOption("alphabet");
+  await page.getByRole("button", { name: "Save learning preferences" }).click();
+  await expect(
+    page.getByText("Your learning preferences have been saved."),
+  ).toBeVisible();
+
+  await page.goto("/home");
+  // The first answer freezes today’s target. The new preference starts tomorrow.
+  await expect(page.getByText("10 min", { exact: true })).toBeVisible();
+
   await page.goto("/progress");
   await expect(
     page.getByRole("heading", { name: "Your progress" }),
@@ -342,20 +358,6 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   await expect(page).toHaveURL(/\/home\?notice=admin-required$/);
   await page.goto("/onboarding");
   await expect(page).toHaveURL(/\/home$/);
-
-  await page.goto("/profile");
-  await page.getByLabel("Urdu confidence").selectOption("advanced");
-  await page.getByLabel("Main learning goal").selectOption("advanced");
-  await page.getByLabel("Daily study target").selectOption("15");
-  await page.getByLabel("Chosen starting point").selectOption("alphabet");
-  await page.getByRole("button", { name: "Save learning preferences" }).click();
-  await expect(
-    page.getByText("Your learning preferences have been saved."),
-  ).toBeVisible();
-
-  await page.goto("/home");
-  // The first answer freezes today’s target. The new preference starts tomorrow.
-  await expect(page.getByText("10 min", { exact: true })).toBeVisible();
 
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/home\?notice=admin-required$/);
