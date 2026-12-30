@@ -16,6 +16,7 @@ type Unit = {
   title: string;
   tip: string;
   items: Phrase[];
+  challenges: (Phrase | { answer: string; context: string; clue: string })[];
   story?: string;
   lines: Phrase[];
   questions: string[][];
@@ -41,17 +42,25 @@ function parse(source: string) {
           title: name,
           tip,
           items: [],
+          challenges: [],
           lines: [],
           questions: [],
         };
         for (const line of lines) {
-          if (line.startsWith("! ")) unit.story = line.slice(2);
+          if (line.startsWith("+ "))
+            unit.challenges.push(phrase(line.slice(2)));
+          else if (line.startsWith("?+ ")) {
+            const [answer, context, clue] = line.slice(3).split("/");
+            if (!answer || !clue) throw Error(line);
+            unit.challenges.push({ answer, context, clue });
+          } else if (line.startsWith("! ")) unit.story = line.slice(2);
           else if (line.startsWith("? "))
             unit.questions.push(line.slice(2).split("|"));
           else (unit.story ? unit.lines : unit.items).push(phrase(line));
         }
         if (
           !tip ||
+          unit.challenges.length !== 2 ||
           ![8, 10].includes(unit.items.length) ||
           (unit.story
             ? unit.lines.length < 2 || unit.questions.length < 2
@@ -104,7 +113,11 @@ export function build(
           : sections[6].units.at(-1));
       const lessons: Lesson[] = [];
       const { items, tip } = unit;
-      for (const p of [...items, ...unit.lines]) {
+      for (const p of [
+        ...items,
+        ...unit.lines,
+        ...unit.challenges.filter((c) => "urdu" in c),
+      ]) {
         if (!queue.has(id(p)))
           queue.set(id(p), {
             urdu: p.urdu,
@@ -369,18 +382,70 @@ export function build(
         "Match the script to its reading.",
         mix(items, prefix).map((p, i) => exercise(p, i, "sound")),
       );
+      // Preserve the first six (or eight) retrieval questions. The last two
+      // slots each offer a new context and a familiar alternative on replay.
+      const practice = mix(items, prefix + "apply").map((p, i) =>
+        exercise(
+          p,
+          i,
+          alphabet || /[ـَُِ]/u.test(p.urdu) ? "reverse" : "build",
+        ),
+      );
+      const familiar = practice.splice(-2);
+      unit.challenges.forEach((challenge, j) => {
+        const variantGroup = "apply-" + (j + 1);
+        let fresh: Exercise;
+        if ("urdu" in challenge) {
+          fresh = exercise(challenge, items.length + j, "build");
+          fresh.instructions = "Try a new combination. " + fresh.instructions;
+        } else {
+          const target = items.find((p) => p.urdu === challenge.answer);
+          if (!target) throw Error("Unknown letter or word in " + name);
+          const choices = mix(
+            [
+              target,
+              ...mix(
+                items.filter((p) => p !== target),
+                prefix + j,
+              ).slice(0, 3),
+            ],
+            prefix + "letter" + j,
+          );
+          fresh = {
+            slug: "q-" + (items.length + j),
+            order: 0,
+            difficulty,
+            type: "match_urdu_english",
+            config: {
+              skillArea: "reading",
+              masteryKey: id(target),
+              pairCount: choices.length,
+            },
+            instructions: "Use the shape and the sound.",
+            prompt: {
+              english: challenge.clue,
+              urdu: challenge.context || undefined,
+            },
+            answers: choices.map((x, order) => ({
+              order,
+              urdu: x.urdu,
+              correct: x === target,
+              feedback: tip,
+            })),
+          };
+        }
+        for (const candidate of [fresh, familiar[j]]) {
+          candidate.config.variantGroup = variantGroup;
+          candidate.order = practice.length;
+          practice.push(candidate);
+        }
+      });
       lesson(
         "Use it · " + unit.title,
         alphabet
           ? "Connect each shape to its name and sound."
-          : "Reconstruct the Urdu from memory.",
-        mix(items, prefix + "apply").map((p, i) =>
-          exercise(
-            p,
-            i,
-            alphabet || /[ـَُِ]/u.test(p.urdu) ? "reverse" : "build",
-          ),
-        ),
+          : "Apply what you learned in a new context.",
+        practice,
       );
       if (unit.story) {
         const passageUrdu = unit.lines.map((p) => p.urdu).join(" ");

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
+import { sectionImportSchema } from "../curriculum/import-schema";
 import { build } from "../../../curriculum/build";
 import { createRow, fields, type Catalog } from "./catalog";
 import { planImport } from "./import";
@@ -115,3 +116,37 @@ it("imports and previews every draft through the admin pipeline", () => {
       if (row.status === "draft") row.status = "published";
   checkRelease(data);
 }, 30000);
+
+it("keeps every applied lesson short and shows fresh combinations in its two rotating slots", () => {
+  for (const { section } of batches) {
+    const lessons = section.units[0].lessons;
+    const application = lessons[3];
+    const groups = application.exercises.filter((q) => q.config.variantGroup);
+    expect(groups.map((q) => q.config.variantGroup)).toEqual([
+      "apply-1",
+      "apply-1",
+      "apply-2",
+      "apply-2",
+    ]);
+    expect(application.exercises.length - 2).toBe(lessons[2].exercises.length);
+    for (const l of lessons.filter((l) => l !== application))
+      expect(l.exercises.some((q) => q.config.variantGroup)).toBe(false);
+  }
+  const names = batches.find(
+    (b) => b.section.units[0].slug === "names-and-places",
+  )!;
+  const fresh = names.section.units[0].lessons[3].exercises.filter(
+    (q) => q.slug === "q-8" || q.slug === "q-9",
+  );
+  expect(fresh.map((q) => q.answers[0].urdu)).toEqual([
+    "میرا نام سارا ہے",
+    "میں کراچی سے ہوں",
+  ]);
+});
+it("prevents rotation in graded assessments", () => {
+  const copy = structuredClone(batches[4]);
+  const boss = copy.section.units[0].lessons.at(-1)!;
+  expect(boss.kind).toBe("boss");
+  boss.exercises[0].config.variantGroup = "skip";
+  expect(sectionImportSchema.safeParse(copy).success).toBe(false);
+});

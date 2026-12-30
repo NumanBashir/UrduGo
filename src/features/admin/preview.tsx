@@ -57,6 +57,12 @@ function Question({ data, e }: { data: Catalog; e: Row }) {
   const q = parsed.data;
   return (
     <div className="grid gap-4">
+      {typeof q.config.variantGroup === "string" && (
+        <p className="text-caption">
+          Learners see one question from group {q.config.variantGroup} per
+          attempt.
+        </p>
+      )}
       <p className="text-muted">{q.instructions}</p>
       {q.promptUrdu && <UrduText className="text-3xl">{q.promptUrdu}</UrduText>}
       <h3 className="text-heading">{q.promptEnglish}</h3>

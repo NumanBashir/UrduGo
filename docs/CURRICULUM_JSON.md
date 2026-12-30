@@ -72,3 +72,7 @@ aligned. See [curriculum administration](CURRICULUM_ADMIN.md) for reference depe
 ## Ordered unit batches
 
 A version 1 section envelope may include a top-level `batch` object for [broad curriculum drafts](BROAD_CURRICULUM.md). Include exactly one unit. Set `previousUnitSlug` to null to append a new section or to the current final unit slug to append to an existing section. Unit order must equal the existing unit count. Optional `previousSectionSlug` requires the final section of the track to match and have a boss. Optional `newTrackTitle` creates a draft track at section and unit order zero. The importer refuses duplicates and appending after assessments. Ordinary section imports retain their existing behaviour.
+
+## Alternative exercises
+
+Standard lessons can give multiple exercises the same optional kebab-case `config.variantGroup` within one lesson. One published exercise occupies the group’s earliest position in a new attempt. Each alternative retains its own grading and mastery data. Leave this field unset for required questions. Stories and assessments cannot use it. Deploy the lesson_variants migration before importing grouped content.

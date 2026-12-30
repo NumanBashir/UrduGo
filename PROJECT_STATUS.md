@@ -5,7 +5,7 @@
 
 ## Current position
 
-- **Current phase** Phase 15 is active. The course is drafted locally and awaits editorial review.
+- **Current phase** Phase 15.5 is implemented locally. Database verification and Phase 15 editorial review remain open.
 - **Current review** Review First shapes, its recordings and the proposed authoring standards.
 - **Next delivery** Verify the first unit in local Supabase and on a phone before publication.
 
@@ -29,6 +29,7 @@
 | 13 — Analytics                               |       152–160 | Accepted |
 | 14 — Privacy, security, recovery, operations |       161–174 | Accepted |
 | 15 — Broad curriculum production             |       175–195 | Active   |
+| 15.5 — Short lessons and rotating examples   |     Extension | Active   |
 | 16 — Release validation and personal launch  |       196–207 | Pending  |
 | 17 — Personal-use refinement                 |       208–212 | Pending  |
 | 18 — Optional public-readiness gate          |       213–223 | Pending  |
@@ -305,3 +306,9 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Drafted ten core sections and five parallel starters with 51 units, 259 lessons including 25 stories, 15 checkpoints and 15 bosses, and 1,966 exercises. See the [editorial guide](docs/BROAD_CURRICULUM.md) for generation, counting and release rules.
 - In-memory tests imported all numbered batches, rendered every exercise through the admin preview and checked a simulated release. Formatting, lint, TypeScript, 85 tests, Webpack build with cached font responses and the browser credential scan passed.
 - No database or production changes. Docker was unavailable and the local dev watcher hit a file limit. Playwright could not launch Chromium in this environment. Qualified review, 456 normal and slow recording pairs, asset approval, database import, phone completion, publication and observation remain open.
+
+## Phase 15.5 — Short lessons and rotating examples (30 December 2026)
+
+- 102 new alternatives across 51 units bring the draft bank to 2,068 questions. Still 259 lessons. The recording queue now contains 536 pairs. See [the rollout checklist](docs/BROAD_CURRICULUM.md#release-order).
+- All 87 application tests passed, including simulated import and preview. Formatting, lint, type checking, Webpack build with cached font responses and the browser credential scan passed. Docker was unavailable and the local PostgreSQL fallback could not allocate shared memory. The migration and pgTAP suite await database verification.
+- Production check on 30 December found 7 published Foundations lessons and migration history ending at 20261230093000. The health endpoint returned unavailable. No live changes were made.

@@ -87,6 +87,7 @@ const exerciseBaseSchema = z
   .strict();
 
 const itemMetadata = {
+  variantGroup: slugSchema.optional(),
   masteryKey: z
     .string()
     .regex(/^[a-z0-9][a-z0-9:_-]{0,119}$/)
@@ -470,6 +471,16 @@ export const lessonContentSchema = lessonContentBaseSchema.superRefine(
       });
     }
 
+    if (
+      lesson.kind !== "standard" &&
+      lesson.exercises.some((e) => e.config.variantGroup)
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["exercises"],
+        message: "Only standard lessons can rotate questions.",
+      });
+    }
     const exerciseBySlug = new Map(
       lesson.exercises.map((exercise) => [exercise.slug, exercise]),
     );

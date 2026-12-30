@@ -290,6 +290,7 @@ export function RecordEditor({
             "hint",
             "skillArea",
             "masteryKey",
+            ...(owner?.lesson_kind === "standard" ? ["variantGroup"] : []),
             ...(row.exercise_type === "type_short_answer" ? ["keyboard"] : []),
             ...(row.exercise_type === "passage_comprehension"
               ? ["passageEnglish"]

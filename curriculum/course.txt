@@ -1,5 +1,7 @@
 # Meet the Urdu Alphabet
 @ First shapes | Read right to left. Start with the upright stroke, then compare the dots below the bowl and the marks above it.
+?+ ب/بات/Which letter starts baat (matter)?
+?+ چ/چال/Which letter starts chaal (gait)?
 ا/alif/alif · vowel carrier
 ب/be/be · b
 پ/pe/pe · p
@@ -11,6 +13,8 @@
 ح/baRi he/large he · h
 خ/khe/khe · kh
 @ Curves and dots | Look for a small ط above a curved stroke in the retroflex letters. Compare د and ڈ before moving to ر and ڑ.
+?+ ش/شام/Which letter starts shaam (evening)?
+?+ د/دل/Which letter starts dil (heart)?
 د/daal/daal · dental d
 ڈ/Daal/ḍaal · retroflex d
 ذ/zaal/zaal · z
@@ -22,6 +26,8 @@
 ش/sheen/sheen · sh
 ص/suaad/suaad · s
 @ Loops and tails | Compare the dots on ص and ض, then find the same contrast in ط and ظ.
+?+ ق/قلم/Which letter starts qalam (pen)?
+?+ ک/کتاب/Which letter starts kitaab (book)?
 ض/zuaad/zuaad · z
 ط/toe/toe · t
 ظ/zoe/zoe · z
@@ -33,6 +39,8 @@
 گ/gaaf/gaaf · g
 ل/laam/laam · l
 @ Final shapes | Compare the two forms of ye. Noon ghunna marks a nasal vowel. Do chashmi he combines with another letter to show aspiration.
+?+ م/میز/Which letter starts mez (table)?
+?+ ن/نام/Which letter starts naam (name)?
 م/meem/meem · m
 ن/noon/noon · n
 ں/noon ghunna/noon ghunna · nasal vowel
@@ -44,6 +52,8 @@
 ے/baRi ye/large ye · e or ai
 آ/alif madd/alif with madd · aa
 @ A puff of air | Read ھ with the letter before it. Contrast پھ in پھل with پ in پل.
+?+ پھ/پھول/Which pair starts phool (flower)?
+?+ گھ/گھر/Which pair starts ghar (home)?
 بھ/bh/aspirated b
 پھ/ph/aspirated p
 تھ/th/aspirated dental t
@@ -56,6 +66,8 @@
 گھ/gh/aspirated g
 # Letters in Detail
 @ A changing shape | Follow the connecting line in ب، بـ، ـبـ، ـب. Read the joined letters in بلب.
+?+ بـ/باب/Which shape does be take at the start?
+?+ ـب/سب/Which shape does be take at the end?
 ب/be/isolated be
 بـ/be shuruu mein/initial be
 ـبـ/be beech mein/medial be
@@ -65,6 +77,8 @@
 سبز/sabz/green
 سیب/seb/apple
 @ Where the line stops | In دال the د cannot connect to the next letter. Look for breaks after ا، د، ڈ، ذ، ر، ڑ، ز، ژ، و.
+?+ دال//Which word starts with daal and means lentils?
+?+ رات//Which word starts with re and means night?
 دال/daal/lentils
 ڈبہ/Dabba/box
 ذرا/zara/a little
@@ -74,6 +88,8 @@
 ژالہ/zhaala/hailstone
 وقت/waqt/time
 @ Count the dots | Read the entire word before deciding which dotted letter you see.
+?+ جال//Find the word for net with one dot below its first letter.
+?+ چال//Find the word for gait with three dots below its first letter.
 جال/jaal/net
 چال/chaal/gait
 حال/haal/condition
@@ -83,6 +99,8 @@
 تال/taal/rhythm
 ٹال/Taal/put off
 @ Short vowels | Under the first letter, zer gives i. Above it, zabar gives a and pesh gives u.
+?+ پُل//Choose bridge with pesh.
+?+ پَل//Choose moment with zabar.
 دِل/dil/heart
 دَم/dam/breath
 گُل/gul/flower
@@ -93,6 +111,8 @@
 سُر/sur/musical note
 # Reading Foundations
 @ Build a syllable | Read the first consonant with its long vowel. Add the final consonant last.
+?+ بات//Which word begins with baa and ends in te?
+?+ بیس//Which word begins with bee and ends in seen?
 با/baa/b plus aa
 بی/bee/b plus ee
 بو/boo/b plus oo
@@ -102,6 +122,8 @@
 بوند/boond/drop
 بیل/bel/vine
 @ Small contrasts | Hold the long vowel in آم. Notice how the final ں changes the vowel in ماں.
+?+ آم//Find mango with a madd over alif.
+?+ ماں//Find mother with a nasal ending.
 آم/aam/mango
 عام/aam/common
 ماں/maan/mother
@@ -111,6 +133,8 @@
 نام/naam/name
 ناک/naak/nose
 @ At the door | Use the location word before ہے to work out where something is.
++ دروازہ بند ہے/darwaaza band hai/the door is closed
++ کون باہر ہے/kaun baahar hai/who is outside
 گھر/ghar/home
 دروازہ/darwaaza/door
 کھلا/khula/open
@@ -125,6 +149,8 @@
 ? What is open?|The door|The window|The box
 ? Where is Ali?|Outside|Inside|Upstairs
 @ Read a sign | Read the noun before the direction to follow a sign.
++ بازار قریب ہے/baazaar qareeb hai/the market is near
++ اسکول دور ہے/iskool door hai/the school is far away
 راستہ/raasta/way
 دائیں/daaen/right
 بائیں/baaen/left
@@ -135,6 +161,8 @@
 دور/door/far
 # People and Everyday Objects
 @ Who is home | In میری بہن the possessive agrees with the sister. Compare میرا بھائی.
++ میری بہن گھر پر ہے/meri behen ghar par hai/my sister is at home
++ میرا بھائی یہاں ہے/mera bhaai yahaan hai/my brother is here
 ابو/abbu/dad
 امی/ammi/mum
 بھائی/bhaai/brother
@@ -149,6 +177,8 @@
 ? Who is at home?|The brother|The sister|The dad
 ? Where is the sister?|At school|At the market|At home
 @ In my bag | Use یہ for a nearby object and وہ for one farther away.
++ یہ قلم/yeh qalam/this pen
++ وہ کتاب/woh kitaab/that book
 کتاب/kitaab/book/kitab
 قلم/qalam/pen
 کاغذ/kaaghaz/paper
@@ -158,6 +188,8 @@
 یہ کاغذ/yeh kaaghaz/this paper
 وہ بستہ/woh basta/that schoolbag
 @ At the table | Put پر after the surface and میں after the container.
++ کتاب میز پر ہے/kitaab mez par hai/the book is on the table
++ قلم کپ میں ہے/qalam kap mein hai/the pen is in the cup
 میز/mez/table
 کرسی/kursi/chair
 کپ/kap/cup
@@ -172,6 +204,8 @@
 ? What was on the table?|A cup|A book|A chair
 ? Where is the water now?|On the chair|In the bag|In the cup
 @ Colours and number | Compare کالا and کالی. Many adjectives ending in ا change with the noun.
++ نیلی کرسی/neeli kursi/blue chair
++ کالا کپ/kaala kap/black cup
 کالا قلم/kaala qalam/black pen
 کالی بلی/kaali billi/black cat
 نیلا کپ/neela kap/blue cup
@@ -182,6 +216,8 @@
 چار قلم/chaar qalam/four pens
 # Greetings and Introductions
 @ First meetings | Use آپ for a polite greeting. Match the reply to the opening.
++ شکریہ میں ٹھیک ہوں/shukriya main theek hoon/thank you, I am fine
++ السلام علیکم آپ کیسے ہیں/assalaam alaikum aap kaise hain/peace be upon you, how are you (to a man)
 السلام علیکم/assalaam alaikum/peace be upon you
 وعلیکم السلام/wa alaikum assalaam/and peace be upon you
 خوش آمدید/khush aamdeed/welcome
@@ -191,6 +227,8 @@
 آپ کیسی ہیں/aap kaisi hain/how are you (to a woman)
 پھر ملیں گے/phir milein ge/see you again
 @ Names and places | Use کا before نام and سے after a place of origin.
++ میرا نام سارا ہے/mera naam Saara hai/my name is Sara
++ میں کراچی سے ہوں/main Karachi se hoon/I am from Karachi
 آپ کا نام کیا ہے/aap ka naam kya hai/what is your name
 میرا نام علی ہے/mera naam Ali hai/my name is Ali
 میں سارا ہوں/main Saara hoon/I am Sara
@@ -205,6 +243,8 @@
 ? Who is speaking?|Ali|Sara|Ahmad
 ? Where is Sara from?|Karachi|Lahore|Islamabad
 @ Introduce a friend | Use ہیں for plural subjects and respectful references.
++ ہم ڈاکٹر ہیں/ham DaakTar hain/we are doctors
++ یہ میرے استاد ہیں/yeh mere ustaad hain/this is my teacher
 دوست/dost/friend
 استاد/ustaad/teacher
 طالب علم/taalib ilm/student
@@ -214,6 +254,8 @@
 ہم طالب علم ہیں/ham taalib ilm hain/we are students
 آپ ڈاکٹر ہیں/aap DaakTar hain/you are a doctor
 @ A polite visit | Listen for the polite ending یے in invitations.
++ پانی لیجیے/paani leejiye/have some water
++ چائے پیجیے/chaay peejiye/drink some tea
 آئیے/aaiye/please come
 بیٹھیے/baiThiye/please sit
 لیجیے/leejiye/please take
@@ -229,6 +271,8 @@
 ? What did Mum offer?|Tea|Water|Juice
 # Actions and Simple Sentences
 @ Daily routines | Compare پڑھتا and پڑھتی. In habitual sentences the ending agrees with the subject.
++ سارا پڑھتی ہے/Saara paRhti hai/Sara reads
++ علی کھیلتا ہے/Ali khelta hai/Ali plays
 میں پڑھتا ہوں/main paRhta hoon/I read (male speaker)
 میں پڑھتی ہوں/main paRhti hoon/I read (female speaker)
 علی لکھتا ہے/Ali likhta hai/Ali writes
@@ -238,6 +282,8 @@
 وہ کھاتی ہے/woh khaati hai/she eats
 وہ پیتا ہے/woh peeta hai/he drinks
 @ Right now | Put رہا، رہی or رہے after the verb stem for an action in progress.
++ علی سو رہا ہے/Ali so raha hai/Ali is sleeping
++ سارا کھیل رہی ہے/Saara khel rahi hai/Sara is playing
 آ رہا ہے/aa raha hai/he is coming
 جا رہی ہے/ja rahi hai/she is going
 کھیل رہے ہیں/khel rahe hain/they are playing
@@ -252,6 +298,8 @@
 ? Who is playing?|The children|The cat|Ali
 ? What is happening inside?|A cat is asleep|Children are running|Sara is reading
 @ Yes or no | Place نہیں before the action to deny it. Initial کیا can turn a statement into a yes or no question.
++ کیا علی آئے گا/kya Ali aae ga/will Ali come
++ علی نہیں آئے گا/Ali naheen aae ga/Ali will not come
 ہاں/haan/yes
 نہیں/naheen/no/nahin
 شاید/shaayad/perhaps
@@ -261,6 +309,8 @@
 کیا یہ ٹھیک ہے/kya yeh theek hai/is this right
 یہ ٹھیک نہیں ہے/yeh theek naheen hai/this is not right
 @ Yesterday and tomorrow | Use the verb to decide whether کل points to yesterday or tomorrow.
++ کل علی آیا/kal Ali aaya/Ali came yesterday
++ کل سارا جائے گی/kal Saara jaae gi/Sara will go tomorrow
 آج/aaj/today
 ابھی/abhi/right now
 صبح/subah/morning
@@ -276,6 +326,8 @@
 ? What will she do tomorrow?|Return|Leave for Lahore|Start school
 # Everyday Conversation
 @ Shopping | Use کتنے for a masculine plural like روپے and کتنی for a feminine noun like قیمت.
++ یہ قلم مہنگا ہے/yeh qalam mehnga hai/this pen is expensive
++ وہ کپ سستا ہے/woh kap sasta hai/that cup is inexpensive
 قیمت/qeemat/price
 روپے/rupay/rupees
 سستا/sasta/inexpensive
@@ -290,6 +342,8 @@
 ? What was for sale?|A pen|A cup|A bag
 ? What was the final price in rupees?|90|100|110
 @ Ordering lunch | Use چاہیے after the item you want.
++ مجھے چائے چاہیے/mujhe chaay chaahiye/I want tea
++ مجھے روٹی چاہیے/mujhe roTi chaahiye/I want flatbread
 روٹی/roTi/flatbread
 چاول/chaawal/rice
 سبزی/sabzi/vegetables
@@ -299,6 +353,8 @@
 نمک کم رکھیں/namak kam rakhein/use less salt
 بل لائیں/bil laaen/bring the bill
 @ Finding a bus | Place تک after the destination and سے after the starting point.
++ اسکول تک/iskool tak/as far as the school
++ بازار سے/baazaar se/from the market
 بس/bas/bus
 اڈہ/aDDa/station
 ٹکٹ/TikaT/ticket
@@ -313,6 +369,8 @@
 ? Where did the narrator want to go?|The market|School|Home
 ? How did he get back?|On foot|By train|By car
 @ Make plans | Use بجے after an hour and کو after a day when setting a date.
++ پیر کو دو بجے/peer ko do baje/on Monday at two
++ جمعے کو کہاں ملیں/jume ko kahaan milein/where shall we meet on Friday
 پیر کو/peer ko/on Monday
 جمعے کو/jume ko/on Friday
 دو بجے/do baje/at two
@@ -323,6 +381,8 @@
 پھر کبھی/phir kabhi/another time
 # Independent Reading and Listening
 @ A voice message | Follow the time words to reconstruct the order of instructions.
++ پہلے آہستہ بولیں/pehle aahista bolein/first speak slowly
++ پھر مجھے فون کریں/phir mujhe fon karein/then call me
 پہلے/pehle/first
 پھر/phir/then
 آخر میں/aakhir mein/finally
@@ -337,6 +397,8 @@
 ? What should happen first?|Listen to the message|Call back|Write a letter
 ? When should the listener call?|On reaching home|Before leaving|At noon
 @ Notices | Find the date and the exception before deciding whether a place is open.
++ بازار آج بند ہے/baazaar aaj band hai/the market is closed today
++ اسکول کل کھلے گا/iskool kal khule ga/the school will open tomorrow
 اطلاع/ittilaa/notice
 تعطیل/taateel/holiday
 داخلہ/daakhila/entry
@@ -346,6 +408,8 @@
 اتوار کے سوا/itwaar ke siwa/except Sunday
 صبح سے شام تک/subah se shaam tak/from morning until evening
 @ Weather report | Separate forecasts from observations by looking for امکان or a future ending.
++ آج موسم صاف ہے/aaj mausam saaf hai/the sky is clear today
++ کل سردی بڑھے گی/kal sardi baRhe gi/it will get colder tomorrow
 موسم/mausam/weather
 بارش/baarish/rain
 بادل/baadal/clouds
@@ -360,6 +424,8 @@
 ? What was observed in the morning?|Sunshine|Rain|Snow
 ? Why did they leave early?|Rain was forecast|The bus was late|It was already dark
 @ Listen for a correction | Use بلکہ to find the corrected information after a negated claim.
++ دو نہیں بلکہ چار/do naheen balke chaar/four instead of two
++ کل نہیں بلکہ آج/kal naheen balke aaj/today instead of tomorrow
 اصل میں/asl mein/actually
 یعنی/yaani/that is
 بلکہ/balke/but rather
@@ -370,6 +436,8 @@
 میں سمجھ گیا/main samajh gaya/I understood (male speaker)
 # Intermediate Urdu
 @ Completed actions | In علی نے کتاب پڑھی the verb agrees with کتاب. Compare خط لکھا.
++ علی نے پانی پیا/Ali ne paani piya/Ali drank water
++ سارا نے کتاب پڑھی/Saara ne kitaab paRhi/Sara read a book
 خط لکھا/khat likha/wrote a letter
 کتاب پڑھی/kitaab paRhi/read a book (past)
 روٹی کھائی/roTi khaai/ate flatbread
@@ -384,6 +452,8 @@
 ? Who wrote first?|Ali|Sara|The teacher
 ? What did Sara send?|A reply|A book|Food
 @ Causes and results | Read the cause after کیونکہ and the result after اس لیے.
++ ہم رک گئے کیونکہ راستہ بند تھا/ham ruk gae kyoonke raasta band tha/we stopped because the road was closed
++ دیر ہو گئی اس لیے بس نکل گئی/der ho gai is liye bas nikal gai/it got late so the bus left
 کیونکہ/kyoonke/because
 اس لیے/is liye/therefore
 لیکن/lekin/but
@@ -393,6 +463,8 @@
 ہم رک گئے/ham ruk gae/we stopped
 راستہ بند تھا/raasta band tha/the road was closed
 @ Conditions | Link a condition beginning with اگر to a consequence introduced by تو.
++ اگر وقت ملا تو ہم کھیلیں گے/agar waqt mila to ham khelein ge/if there is time we will play
++ اگر بارش ہوئی تو ہم نہیں جائیں گے/agar baarish hui to ham naheen jaaen ge/if it rains we will not go
 اگر/agar/if
 ورنہ/warna/otherwise
 جب تک/jab tak/until
@@ -407,6 +479,8 @@
 ? What determines their plan?|Rain|A visitor|A bus
 ? Where will they go if it stays dry?|The garden|School|The market
 @ Relative clauses | Connect جو to its partner وہ to identify a person or thing.
++ جب میں آیا تب وہ سو رہا تھا/jab main aaya tab woh so raha tha/when I came he was sleeping
++ جہاں ہم رہتے ہیں وہاں بارش ہوئی/jahaan ham rehte hain wahaan baarish hui/it rained where we live
 جو آیا/jo aaya/whoever came
 جس نے کہا/jis ne kaha/the one who said
 جہاں ہم رہتے ہیں/jahaan ham rehte hain/where we live
@@ -417,6 +491,8 @@
 تب وہ سو رہا تھا/tab woh so raha tha/he was sleeping then
 # Advanced and Specialised Urdu
 @ News and attribution | Use کے مطابق to distinguish a source from the claim it reports.
++ حکام کے مطابق تحقیق جاری ہے/hukkaam ke mutaabiq tahqeeq jaari hai/according to officials the investigation continues
++ رپورٹ کے مطابق خبر کی تصدیق ہوئی/report ke mutaabiq khabar ki tasdeeq hui/according to the report the news was confirmed
 ذرائع/zaraae/sources
 بیان/bayaan/statement
 تصدیق/tasdeeq/confirmation
@@ -431,6 +507,8 @@
 ? What might open?|A bridge|A school|A hospital
 ? What is still missing?|Official confirmation|A date in the report|A reference to sources
 @ Read an argument | Separate a claim from its support and a possible objection.
++ اس دعوے کی دلیل/is daawe ki daleel/the argument for this claim
++ اس نتیجے پر اعتراض/is nateeje par aitiraaz/an objection to this conclusion
 دعویٰ/daawa/claim
 دلیل/daleel/argument
 اعتراض/aitiraaz/objection
@@ -440,6 +518,8 @@
 یہ لازم نہیں/yeh laazim naheen/this is not necessary
 مزید ثبوت/mazeed suboot/further evidence
 @ Literary images | Identify the comparison introduced by کی طرح before interpreting the image.
++ پھول کی طرح کھلا/phool ki tarah khila/bloomed like a flower
++ امید کی ایک کرن/ummeed ki ek kiran/a single ray of hope
 تشبیہ/tashbeeh/simile
 استعارہ/istiaara/metaphor
 سایہ/saaya/shade
@@ -454,6 +534,8 @@
 ? What happened in the morning?|A letter arriving|A train leaving|An argument
 ? What feeling does the comparison suggest?|Hope|Anger|Fear
 @ Measure uncertainty | Compare ممکن ہے with یقینی ہے before summarising the strength of a statement.
++ ممکن ہے بارش ہو/mumkin hai baarish ho/it may rain
++ فی الحال تحقیق جاری ہے/filhaal tahqeeq jaari hai/for now the investigation continues
 ممکن ہے/mumkin hai/it is possible
 غالباً/ghaaliban/probably
 یقینی ہے/yaqeeni hai/it is certain
@@ -464,6 +546,8 @@
 حتمی فیصلہ/hatmi faisla/final decision
 # Conversation
 @ Check an address | Repeat the landmark and confirm the direction before leaving.
++ بائیں مڑیں/baaen muRein/turn left
++ اسکول کہاں ہے/iskool kahaan hai/where is the school
 راستہ/raasta/way
 دائیں/daaen/right
 بائیں/baaen/left
@@ -478,6 +562,8 @@
 ? What was the landmark?|A bank|A park|A house
 ? Which direction did the man suggest?|Right|Left|Straight
 @ Reschedule a visit | Use a short reason before suggesting another time.
++ میں آج مصروف ہوں/main aaj masroof hoon/I am busy today
++ کل دو بجے آئیں/kal do baje aaen/come tomorrow at two
 معذرت/maazrat/apologies
 مصروف/masroof/busy
 فارغ/faarigh/free
@@ -493,6 +579,8 @@
 ? What time did they agree on?|Two|Three|Four
 # Reading and Stories
 @ A lost key | Follow the search by locating each object relative to the furniture.
++ میز کے پیچھے/mez ke peechhe/behind the table
++ دروازے کے سامنے/darwaaze ke saamne/in front of the door
 چابی/chaabi/key
 دروازہ/darwaaza/door
 میز/mez/table
@@ -507,6 +595,8 @@
 ? Where did Ali look first?|Under the table|Near the door|Behind the chair
 ? Where was the key?|Under the chair|Under the table|In the door
 @ The last train | Read the time markers to decide whether the traveller was late.
++ ریل وقت پر آئی/rel waqt par aai/the train arrived on time
++ مسافر دیر سے آیا/musaafir der se aaya/the traveller arrived late
 ریل/rel/train
 مسافر/musaafir/traveller
 گھڑی/ghaRi/clock
@@ -522,6 +612,8 @@
 ? How late was the train?|Five minutes|Ten minutes|An hour
 # Formal Urdu
 @ A written request | Choose the formal noun and pair it with the requested action.
++ براہ کرم جواب دیجیے/baraah e karam jawaab deejiye/kindly reply
++ درخواست کی تاریخ/darkhwaast ki taareekh/date of the request
 درخواست/darkhwaast/request
 اجازت/ijaazat/permission
 جواب/jawaab/reply
@@ -536,6 +628,8 @@
 ? What did Ali request?|Permission to attend|A payment|A new office
 ? Which detail did the office need?|The date|The price|The name
 @ Meeting minutes | Recognise passive forms that report an outcome without naming the speaker.
++ تجویز منظور کی گئی/tajweez manzoor ki gai/the proposal was approved
++ اجلاس ملتوی ہوا/ijlaas multawi hua/the meeting was postponed
 اجلاس/ijlaas/meeting
 تجویز/tajweez/proposal
 منظوری/manzoori/approval
@@ -551,6 +645,8 @@
 ? When will the decision be revisited?|At the next meeting|Immediately|After a year
 # Islamic Urdu
 @ Visiting a mosque | Identify places and objects in a visitor’s description.
++ مسجد کے صحن میں/masjid ke sehan mein/in the mosque courtyard
++ صحن کے باہر/sehan ke baahar/outside the courtyard
 مسجد/masjid/mosque
 صحن/sehan/courtyard
 دروازہ/darwaaza/door
@@ -565,6 +661,8 @@
 ? Where did they first meet?|Outside the mosque|Inside a shop|In the courtyard
 ? Where did they go next?|The courtyard|The library|The market
 @ Community dinner | Read a community invitation and identify the meal, time and host.
++ مہمان شام کو آئے/mehmaan shaam ko aae/the guests came in the evening
++ ہمارے گھر افطار/hamaare ghar iftaar/iftar at our home
 رمضان/ramazaan/Ramadan
 افطار/iftaar/meal to break a fast
 دعوت/daawat/invitation
@@ -580,6 +678,8 @@
 ? What did the guests bring?|Dates|Rice|Tea
 # Academic Urdu
 @ Research questions | Separate a question from the method used to investigate it.
++ تحقیق کا طریقہ/tahqeeq ka tareeqa/the research method
++ دو نمونوں کا موازنہ/do namoonon ka mawaazana/a comparison of two samples
 تحقیق/tahqeeq/research
 سوال/sawaal/question
 طریقہ/tareeqa/method
@@ -594,6 +694,8 @@
 ? What was compared?|Schools|Hospitals|Cities
 ? How many students responded altogether?|Twenty|Ten|Two
 @ Interpret results | Identify a limitation before generalising a finding.
++ تحقیق کی حدود/tahqeeq ki hudood/limitations of the research
++ مزید ثبوت کی ضرورت/mazeed suboot ki zaroorat/the need for more evidence
 ثبوت/suboot/evidence
 حدود/hudood/limitations
 اعداد و شمار/aadaad o shumaar/statistics

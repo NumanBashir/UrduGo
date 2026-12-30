@@ -114,6 +114,13 @@ export function checkRelease(data: Catalog) {
       slowAudioMediaSlug: media(row.slow_audio_asset_id),
     });
     const { hint, ...config } = e.config as Row;
+    if (
+      config.variantGroup &&
+      !data.lessons.some(
+        (l) => l.id === e.lesson_id && l.lesson_kind === "standard",
+      )
+    )
+      errors.push("Only standard lessons can rotate questions.");
     const pairs = siblings(data, "exercise_pairs", e.id);
     const alternatives = siblings(data, "exercise_accepted_answers", e.id);
     const parsed = exerciseImportSchema.safeParse({

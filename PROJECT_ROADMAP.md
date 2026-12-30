@@ -297,6 +297,15 @@ For every unit in steps 180–194, repeat this micro-cycle:
 
 **Phase gate:** The app supports a coherent journey beyond the alphabet into everyday, intermediate, and starter advanced Urdu.
 
+## Phase 15.5 — More variety in short lessons
+
+- Keep the existing unit sequence, three lives and section assessments.
+- Put two new applications of learned material into each unit’s Use it lesson. Rotate alternatives on replay without adding a required lesson.
+- Choose one question per group on the server. Keep that choice on resume and retry. Fit review into a ten-question budget for the generated standard lessons.
+- Review all alternatives in Admin. Test rotation locally before publishing the first batch.
+
+**Phase gate** A learner encounters fresh examples without extra required steps. Verify a miss, resume and replay on a phone.
+
 ## Phase 16 — Release validation and personal launch
 
 196. Test all core journeys on current mobile Safari, mobile Chrome, and desktop browsers.
@@ -321,6 +330,9 @@ For every unit in steps 180–194, repeat this micro-cycle:
 210. Improve inconsistent audio, illustrations, hints, and Roman-support reduction.
 211. Expand weak curriculum areas and add stories in small reviewed batches.
 212. Review backup success and restore readiness regularly.
+
+- You encounter it throughout the unit in different exercise formats. Eventually, you might memorise that exact sentence without fully understanding how to construct new sentences --> so like make it more variated and more dynamic
+- Performance, it takes some time to load pages
 
 **Phase gate:** The personal product is stable and educationally useful over sustained use.
 

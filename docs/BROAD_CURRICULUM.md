@@ -24,3 +24,28 @@ A unit contains two guided sets, reading practice and application. Standard less
 2. Run `npm test -- src/features/admin/course.test.tsx`. With local Supabase running, start `npm run dev:local`. Sign in as a local admin and open [Import JSON](http://localhost:3000/admin#import). Upload `01-first-shapes.json` from the generated directory, validate, inspect each exercise, then import as draft. Each numbered file creates a backup. A repeat upload is refused. Use the editor or a single-lesson envelope for corrections.
 3. Review visibility and the complete proposed release diff. Use a disposable local environment to publish for learner testing. Complete the unit on a phone, including wrong answers, retries, Roman reveal, audio at both speeds, story questions, checkpoint skipping and boss locks where applicable. Record device and result. Fix issues and repeat.
 4. Only after approval, publish the reviewed changes in the intended environment. Record the backup and release revisions. Check reports, wrong-answer patterns and exits in Admin Analytics before advancing. With no learner evidence, keep the observation step open. Restore a known revision if needed and verify progress is intact.
+
+## Phase 15.5 challenge authoring
+
+Each unit includes two new situations. A line beginning with `+ ` gives a fresh Urdu phrase, Roman reading and English prompt separated by slashes. Use familiar vocabulary in a new combination. For early script work, `?+ ` gives the existing answer shape, an optional context word and a clue separated by slashes. Check that the context does not give away the answer. These are authored examples, so reviewers can inspect every possibility.
+
+The last two positions in Use it each contain one new example and one familiar alternative. Admin and the private review page show both. A learner sees one per position. A later start prefers unseen questions, then the least recently answered. The same attempt keeps its selection. A miss requeues that exact question. Generated standard lessons have eight or ten base questions with up to two prior items when space permits. Retries can take the total over ten. No extra unit unlock or XP award is required.
+
+## Release order
+
+1. Start Docker Desktop and run the following in a local checkout. Verify the migration list and use a local test learner to check replay, mistakes, resuming, practice and path progression.
+
+   ```sh
+   npm run db:start
+   npx supabase migration up --local
+   npm run db:lint
+   npm run db:test
+   npm run curriculum
+   npm run dev:local
+   ```
+
+2. Before touching production, verify the linked project, [backup and recovery](PRIVACY_AND_RECOVERY.md), and compare `npx supabase migration list --linked` with `npx supabase db push --linked --dry-run`. At the 30 December check the expected pending files were gamification, analytics, privacy_operations and lesson_variants in that order. Investigate discrepancies before proceeding.
+3. After approval, apply verified migrations with `npx supabase db push --linked`. Check migration history again. Confirm the tested commit is deployed on Vercel, check [readiness](https://urdugo.vercel.app/api/health) for ok and verify signed-in Home, Practice, Progress and Admin. Health checks dependencies and cannot prove that the correct curriculum is live.
+4. Only then import approved numbered batches through Admin, starting with First shapes. Verify the backup revision, stage visibility for the intended branch only, review the release diff, publish and check Home with a learner. Confirm prior pilot progress remains. Continue the editorial cycle above. Never reset a hosted database to load a course.
+
+For Phase 17 record the unit, what you tried, expected and actual behaviour, and whether it blocked learning. Include the device and approximate wait for slow pages.
