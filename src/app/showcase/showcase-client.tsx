@@ -211,7 +211,7 @@ export function ShowcaseClient() {
             Mascot states
           </p>
           <h2 id="mascot-heading" className="text-heading mt-1">
-            Miro the Markhor placeholder
+            Miro the Markhor
           </h2>
         </div>
         <Card className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
