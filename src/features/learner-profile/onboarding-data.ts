@@ -37,7 +37,7 @@ export async function getOnboardingData(userId: string) {
     .eq("user_id", userId)
     .single();
 
-  if (error) throw error;
+  if (error) throw new Error("UrduGo data is temporarily unavailable.");
 
   return {
     confidenceLevel: data.confidence_level,

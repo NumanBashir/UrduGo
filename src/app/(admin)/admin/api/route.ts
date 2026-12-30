@@ -1,3 +1,5 @@
+import { sameOrigin } from "@/lib/request";
+import { boundedBody, workspaceCommand } from "@/features/admin/requests";
 import { requireAdminViewer } from "@/features/auth/data-access";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/database.types";
@@ -8,14 +10,10 @@ import type { Workspace } from "@/features/admin/catalog";
 import { revalidatePath } from "next/cache";
 
 export async function POST(request: Request) {
-  const origin = request.headers.get("origin");
-  if (
-    !origin ||
-    !URL.canParse(origin) ||
-    new URL(origin).host !== request.headers.get("host") ||
-    !/^https?:/.test(origin)
-  )
-    return new Response(null, { status: 403 });
+  if (!sameOrigin(request)) return new Response(null, { status: 403 });
+  const type = request.headers.get("content-type")?.split(";")[0].trim();
+  if (type !== "application/json" && type !== "multipart/form-data")
+    return new Response(null, { status: 415 });
   await requireAdminViewer();
   const db = await createServerSupabaseClient();
   async function rpc(command: string, expected?: number, payload?: Json) {
@@ -24,14 +22,23 @@ export async function POST(request: Request) {
       expected,
       payload,
     });
-    if (error) throw Error(error.message);
+    if (error)
+      throw Error(
+        error.code === "PT429"
+          ? "Please wait a minute before saving again."
+          : error.message.startsWith("Draft changed")
+            ? "Draft changed. Reload before saving."
+            : "The database rejected this change. Check the draft and try again.",
+      );
     return data;
   }
   try {
     if (
       request.headers.get("content-type")?.startsWith("multipart/form-data")
     ) {
-      const form = await request.formData();
+      const form = await (
+        await boundedBody(request, 10485760 + 65536)
+      ).formData();
       const file = form.get("file");
       if (!(file instanceof File) || file.size > 10485760)
         throw Error("Choose a file up to 10 MB.");
@@ -53,11 +60,20 @@ export async function POST(request: Request) {
               alt_text: description,
             }
           : { duration_ms: number("duration"), transcript: description };
-      const path = `curriculum/${crypto.randomUUID()}.${ext}`;
+      const { data: path, error: authorization } = await db.rpc(
+        "authorize_media_upload",
+        { extension: ext },
+      );
+      if (authorization || !path)
+        throw Error(
+          authorization?.code === "PT429"
+            ? "Upload limit reached. Try again in a minute."
+            : "Upload not authorized.",
+        );
       const { error } = await db.storage
         .from("public-media")
         .upload(path, bytes, { contentType: file.type, upsert: false });
-      if (error) throw Error(error.message);
+      if (error) throw Error("Media upload failed. Try again.");
       return Response.json({
         ...meta,
         storage_bucket: "public-media",
@@ -67,21 +83,12 @@ export async function POST(request: Request) {
         mime_type: file.type,
       });
     }
-    const { command, revision, payload } = await request.json();
-    if (
-      ![
-        "version",
-        "read",
-        "resolve",
-        "reopen",
-        "release",
-        "draft",
-        "restore",
-        "preview",
-        "import",
-      ].includes(command)
-    )
-      throw Error("Unknown action.");
+    const parsed = workspaceCommand.safeParse(
+      await (await boundedBody(request, 4 * 1024 * 1024)).json(),
+    );
+    if (!parsed.success)
+      throw Error("Invalid workspace request. Check the fields and try again.");
+    const { command, revision, payload } = parsed.data;
     if (
       command === "release" ||
       command === "preview" ||
@@ -100,8 +107,7 @@ export async function POST(request: Request) {
         } catch (error) {
           await rpc("rejected", revision, {
             file: payload.file ?? "Pasted JSON",
-            error:
-              error instanceof Error ? error.message : "Invalid curriculum",
+            error: "Invalid curriculum",
           });
           throw error;
         }
@@ -123,7 +129,11 @@ export async function POST(request: Request) {
     return Response.json(
       {
         error:
-          e instanceof Error ? e.message : "Unable to update the workspace.",
+          e instanceof Error &&
+          !(e instanceof SyntaxError) &&
+          !(e instanceof TypeError)
+            ? e.message.slice(0, 2000)
+            : "Unable to update the workspace.",
       },
       { status: 400 },
     );

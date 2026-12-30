@@ -36,3 +36,7 @@ Phase 8 exercise-engine review and local testing are documented in [docs/EXERCIS
 - `tests/e2e` contains browser-level user-flow tests.
 
 The full scope and delivery sequence are documented in `PRODUCT_REQUIREMENTS.md` and `PROJECT_ROADMAP.md`.
+
+## Privacy and operations
+
+See [Privacy and recovery](docs/PRIVACY_AND_RECOVERY.md) for account controls, health checks, weekly curriculum snapshots, offline backups and the local restore rehearsal.

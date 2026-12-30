@@ -5,9 +5,9 @@
 
 ## Current position
 
-- **Current phase** Phase 13 analytics is implemented locally. The live admin workspace is accessible. Analytics has not been deployed.
-- **Current review** Signed-in analytics and phone checks remain open. Local server startup was blocked by the execution environment.
-- **Next delivery** Phase 14 privacy, security, recovery and operations.
+- **Current phase** Phase 14 implementation and application-table restore are complete locally. No Phase 14 production changes.
+- **Current review** Signed-in browser testing and an external archive recovery with Auth and real media remain release checks.
+- **Next delivery** Phase 15 broad curriculum production.
 
 ## Phase status
 
@@ -27,7 +27,7 @@
 | 11 — Curriculum administration               |       127–143 | Accepted   |
 | 12 — Gamification                            |       144–151 | Accepted |
 | 13 — Analytics                               |       152–160 | Accepted |
-| 14 — Privacy, security, recovery, operations |       161–174 | Pending  |
+| 14 — Privacy, security, recovery, operations |       161–174 | Accepted |
 | 15 — Broad curriculum production             |       175–195 | Pending  |
 | 16 — Release validation and personal launch  |       196–207 | Pending  |
 | 17 — Personal-use refinement                 |       208–212 | Pending  |
@@ -58,7 +58,8 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 | 127–143 | Accepted | [Curriculum workspace and verification](docs/CURRICULUM_ADMIN.md) |
 | 144–151 | Accepted | [Gamification rules and review](docs/GAMIFICATION.md) |
 | 152–160 | Accepted | [Learner and admin analytics](docs/ANALYTICS.md) |
-| 161–212 | Pending  | Implement sequentially under their phase gates             |
+| 161–174 | Accepted | [Privacy, operations and recovery](docs/PRIVACY_AND_RECOVERY.md) |
+| 175–212 | Pending  | Implement sequentially under their phase gates             |
 | 213–223 | Pending  | Begin only after a separate public-readiness decision |
 
 ## Phase 0 decisions
@@ -289,3 +290,11 @@ The ranges below assign a state to every numbered step in `PROJECT_ROADMAP.md`. 
 - Steps 152–160 implemented. See [metric definitions and review](docs/ANALYTICS.md). Accepted covers implementation. The signed-in mobile review is outstanding.
 - The owner confirmed the production account. Granted its application admin role and verified that the deployed curriculum editor opened. No curriculum or analytics migration was published to production.
 - Rehearsed the analytics migration with rollback, applied `20261230130000_analytics.sql` locally and ran all nine suites through local Studio. All 232 assertions passed, including 21 analytics checks. The two functions passed PL/pgSQL checks. All 73 Vitest tests passed.
+
+## Phase 14 — Privacy, security, recovery and operations (30 December 2026)
+
+- Steps 161–174 implemented locally. Accepted covers implementation and the local logical restore. See [the operator guide](docs/PRIVACY_AND_RECOVERY.md) for deployment settings, export contents, rate limits and recovery boundaries.
+- Applied `20261230140000_privacy_operations.sql` only to local Supabase after a rollback rehearsal. All 264 assertions across ten suites passed through Studio. The new PL/pgSQL checks passed. The privacy suite used synthetic identities in a rolled-back transaction. It exercised the three access contexts, export, storage permissions and deletion.
+- Verified an active weekly cron job, one JSON catalog snapshot and database readiness. Restored a consistent local snapshot of all 51 application tables into empty temporary tables and validated row equality and app foreign keys. The local media inventory was empty. Tested copying, checksums, missing files and path containment with fixtures.
+- Formatting, ESLint, TypeScript, 81 Vitest tests, the media test, a Webpack production build with cached font responses and the browser credential scan (51 assets) passed. Playwright discovered 16 tests. The local server could not bind port 3100 (EPERM), so the new signed-in export and deletion journey awaits execution.
+- No hosted migration, off-site archive, live Auth change or media transfer was performed. Before launch, exercise the offline archive process against a disposable Supabase stack and review actual uploaded files and operator access.

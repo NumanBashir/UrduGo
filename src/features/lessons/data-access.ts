@@ -68,7 +68,7 @@ function humanizeSkill(value: string | undefined) {
 export const getAccess = cache(async () => {
   const db = await createServerSupabaseClient();
   const { data, error } = await db.rpc("learning_access");
-  if (error) throw error;
+  if (error) throw new Error("UrduGo data is temporarily unavailable.");
   return data;
 });
 
@@ -150,7 +150,8 @@ export const getLearningDashboard = cache(
       statsResult,
       preferencesResult,
     ]) {
-      if (result.error) throw result.error;
+      if (result.error)
+        throw new Error("UrduGo data is temporarily unavailable.");
     }
 
     const track = trackResult.data;
@@ -280,7 +281,7 @@ export async function getLessonIntro(
           .order("ended_at", { ascending: false })
       : Promise.resolve({ data: [], error: null }),
   ]);
-  if (history.error) throw history.error;
+  if (history.error) throw new Error("UrduGo data is temporarily unavailable.");
   async function recording(
     asset: {
       storage_bucket: string;
@@ -296,8 +297,10 @@ export async function getLessonIntro(
       .createSignedUrl(path, 3600);
     return data ? { bucket, path, url: data.signedUrl } : null;
   }
-  if (skillsResult.error) throw skillsResult.error;
-  if (storyResult.error) throw storyResult.error;
+  if (skillsResult.error)
+    throw new Error("UrduGo data is temporarily unavailable.");
+  if (storyResult.error)
+    throw new Error("UrduGo data is temporarily unavailable.");
 
   const storySegments = await Promise.all(
     storyResult.data?.story_segments
@@ -328,7 +331,7 @@ export async function getAttemptSnapshot(attemptId: string) {
     target_attempt_id: attemptId,
   });
 
-  if (error) throw error;
+  if (error) throw new Error("UrduGo data is temporarily unavailable.");
   const snapshot = attemptSnapshotSchema.parse(data) satisfies AttemptSnapshot;
   const question = snapshot.currentQuestion;
   if (question) {
@@ -366,7 +369,7 @@ export async function getReview(
       .eq("lesson_attempt_id", attemptId)
       .maybeSingle(),
   ]);
-  if (result.error) throw result.error;
+  if (result.error) throw new Error("UrduGo data is temporarily unavailable.");
   const weak = result.data?.weak_areas ?? [];
   const section = dashboard.sections.find((s) =>
     s.units.some((u) => u.lessons.some((l) => l.id === lessonId)),
@@ -387,7 +390,7 @@ export async function getReview(
       earlier.map((l) => l.id),
     )
     .in("skill_area", weak);
-  if (skills.error) throw skills.error;
+  if (skills.error) throw new Error("UrduGo data is temporarily unavailable.");
   const score = (id: string) =>
     skills.data.reduce(
       (sum, row) => (row.lesson_id === id ? sum + row.weight : sum),
@@ -415,7 +418,8 @@ export async function getStories(userId: string) {
       .eq("stories.status", "published")
       .order("latest_completed_at", { ascending: false }),
   ]);
-  if (progress.error) throw progress.error;
+  if (progress.error)
+    throw new Error("UrduGo data is temporarily unavailable.");
   return progress.data.flatMap(({ stories: story, ...stats }) => {
     const track = access.find(
       (row) =>

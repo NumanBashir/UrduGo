@@ -47,8 +47,14 @@ jobs:
       - name: Run unit tests
         run: npm run test
 
+      - name: Test original media backup and verification
+        run: node --test scripts/media.test.mjs
+
       - name: Build production application
         run: npm run build
+
+      - name: Check client assets for privileged credentials
+        run: npm run check:client
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
@@ -61,6 +67,9 @@ jobs:
 
       - name: Lint database schemas
         run: npm run db:lint
+
+      - name: Rehearse a clean restore of all application tables
+        run: docker exec -i supabase_db_urdugo psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 < scripts/restore-rehearsal.sql
 
       - name: Run browser tests
         run: npm run test:e2e

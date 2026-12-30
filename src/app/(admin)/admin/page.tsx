@@ -14,6 +14,6 @@ export default async function AdminPage() {
         Apply the Phase 11 curriculum migration before opening the workspace.
       </Card>
     );
-  if (error) throw error;
+  if (error) throw new Error("UrduGo data is temporarily unavailable.");
   return <WorkspaceEditor initial={data as unknown as Workspace} />;
 }

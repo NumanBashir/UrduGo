@@ -40,7 +40,13 @@ export default async function SignInPage({
 
         <SignInPanel
           nextPath={nextPath}
-          notice={params.notice === "signed-out" ? "signed-out" : undefined}
+          notice={
+            params.notice === "deleted"
+              ? "deleted"
+              : params.notice === "signed-out"
+                ? "signed-out"
+                : undefined
+          }
           googleEnabled={serverEnvironment.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED}
         />
       </main>

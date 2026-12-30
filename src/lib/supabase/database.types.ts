@@ -1874,6 +1874,13 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      authorize_media_upload: { Args: { extension: string }; Returns: string };
+      app_ready: { Args: never; Returns: boolean };
+      export_learner_data: { Args: never; Returns: Json };
+      delete_my_account: {
+        Args: { account_id: string; confirmation: string };
+        Returns: boolean;
+      };
       learner_analytics: { Args: { window_days?: number }; Returns: Json };
       admin_analytics: { Args: { window_days?: number }; Returns: Json };
       admin_curriculum: {

@@ -6,3 +6,5 @@ playwright-report
 supabase/.temp
 test-results
 package-lock.json
+backups/
+*.dump

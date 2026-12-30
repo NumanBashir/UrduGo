@@ -1,5 +1,7 @@
 "use server";
 
+import { allowAuth } from "./limits";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { serverEnvironment } from "@/lib/env/server";
@@ -34,6 +36,11 @@ export async function requestEmailOtpAction(
     };
   }
 
+  if (!allowAuth("send", parsed.data.email))
+    return {
+      status: "error",
+      message: "Please wait a minute before requesting another code.",
+    };
   const nextPath = sanitizePostAuthPath(String(formData.get("next") ?? ""));
   const origin = await getRequestOrigin();
   const supabase = await createServerSupabaseClient();
@@ -84,6 +91,11 @@ export async function verifyEmailOtpAction(
   }
 
   const supabase = await createServerSupabaseClient();
+  if (!allowAuth("verify", parsed.data.email))
+    return {
+      status: "error",
+      message: "Please wait a minute before trying another code.",
+    };
   const { error } = await supabase.auth.verifyOtp({
     email: parsed.data.email,
     token: parsed.data.token,
@@ -108,6 +120,16 @@ export async function signInWithGoogleAction(
   _previousState: AuthFormState,
   formData: FormData,
 ): Promise<AuthFormState> {
+  if (
+    !allowAuth(
+      "google",
+      (await headers()).get("x-vercel-forwarded-for") ?? "local",
+    )
+  )
+    return {
+      status: "error",
+      message: "Please wait a minute before trying again.",
+    };
   if (!serverEnvironment.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED) {
     return {
       status: "error",

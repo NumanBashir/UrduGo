@@ -1,3 +1,4 @@
+import { PrivacyControls } from "@/features/privacy/controls";
 import Link from "next/link";
 import { Card, Icon } from "@/components/ui";
 import {
@@ -91,6 +92,10 @@ export default async function ProfilePage() {
           </Link>
         </Card>
       ) : null}
+      <PrivacyControls
+        id={viewer.id}
+        email={viewer.email ?? viewer.displayName}
+      />
     </div>
   );
 }

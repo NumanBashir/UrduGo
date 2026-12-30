@@ -11,7 +11,10 @@ const serverEnvironmentSchema = z.object({
 
 const supabaseEnvironmentSchema = z.object({
   NEXT_PUBLIC_SUPABASE_URL: z.url(),
-  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(20),
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z
+    .string()
+    .min(20)
+    .regex(/^sb_publishable_[A-Za-z0-9_-]+$/),
 });
 
 export type ServerEnvironment = z.infer<typeof serverEnvironmentSchema>;

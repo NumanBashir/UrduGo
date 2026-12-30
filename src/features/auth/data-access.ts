@@ -37,7 +37,7 @@ export const getCurrentViewer = cache(
       .maybeSingle();
 
     if (profileError) {
-      throw profileError;
+      throw new Error("UrduGo data is temporarily unavailable.");
     }
 
     return {
@@ -77,7 +77,7 @@ export const currentViewerIsAdmin = cache(async () => {
     .maybeSingle();
 
   if (error) {
-    throw error;
+    throw new Error("UrduGo data is temporarily unavailable.");
   }
 
   return data?.role === "admin";

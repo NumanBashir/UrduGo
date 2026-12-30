@@ -31,7 +31,7 @@ export default async function Practice({
   if (!viewer.onboardingCompletedAt) redirect("/onboarding");
   const db = await createServerSupabaseClient();
   const { data, error } = await db.rpc("practice_summary");
-  if (error) throw error;
+  if (error) throw new Error("UrduGo data is temporarily unavailable.");
   const summary = practiceSummary.parse(data);
   const active = summary.active;
   const recommended =

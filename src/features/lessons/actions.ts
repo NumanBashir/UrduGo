@@ -16,7 +16,13 @@ const answerSubmissionSchema = z.object({
   answer: z.union([
     z.object({ optionId: z.uuid() }),
     z.object({ text: z.string().trim().min(1).max(1000) }),
-    z.object({ pairs: z.record(z.string(), z.string()) }),
+    z.object({
+      pairs: z
+        .record(z.uuid(), z.uuid())
+        .refine(
+          (p) => Object.keys(p).length > 0 && Object.keys(p).length <= 100,
+        ),
+    }),
   ]),
   usedHint: z.enum(["true", "false"]).transform((value) => value === "true"),
   responseTimeMs: z.coerce.number().int().min(0).max(3_600_000).default(0),
@@ -52,6 +58,8 @@ export async function reportContentAction(
     reason: parsed.data.reason,
     details: parsed.data.details,
   });
+  if (error?.code === "PT429")
+    return "Please wait a minute before sending more reports.";
   if (error?.code === "23505")
     return "Thank you — this question has already been reported.";
   if (error) return "We could not save your report. Please try again.";
@@ -69,7 +77,7 @@ export async function startLessonAction(formData: FormData) {
     { target_lesson_id: lessonId },
   );
 
-  if (error) throw error;
+  if (error) throw new Error("UrduGo data is temporarily unavailable.");
 
   revalidatePath("/home");
   redirect(`/learn/${lessonId}/session?attempt=${attemptId}`);
@@ -113,6 +121,8 @@ export async function submitLessonAnswerAction(
     used_roman_support: parsed.usedRomanSupport,
   });
 
+  if (error?.code === "PT429")
+    return "Please wait a minute before answering again.";
   if (error)
     return error.code === "22023" || error.code === "42501"
       ? "This question is no longer available or the answer was invalid. Refresh the lesson to continue."
@@ -147,13 +157,13 @@ export async function startPracticeAction(form: FormData) {
   const db = await createServerSupabaseClient();
   const { data, error } = await db.rpc("start_practice", { mode });
   if (error?.code === "22023") redirect("/practice?empty=1");
-  if (error) throw error;
+  if (error) throw new Error("UrduGo data is temporarily unavailable.");
   const { data: attempt, error: lookupError } = await db
     .from("lesson_attempts")
     .select("lesson_id")
     .eq("user_id", viewer.id)
     .eq("id", data)
     .single();
-  if (lookupError) throw lookupError;
+  if (lookupError) throw new Error("UrduGo data is temporarily unavailable.");
   redirect(`/learn/${attempt.lesson_id}/session?attempt=${data}`);
 }

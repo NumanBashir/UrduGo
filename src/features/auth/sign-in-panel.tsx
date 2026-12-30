@@ -40,7 +40,7 @@ export function SignInPanel({
   googleEnabled,
 }: {
   nextPath: string;
-  notice?: "signed-out";
+  notice?: "signed-out" | "deleted";
   googleEnabled: boolean;
 }) {
   const [emailState, requestEmailAction, emailPending] = useActionState(
@@ -59,6 +59,11 @@ export function SignInPanel({
 
   return (
     <Card elevated className="grid gap-6 sm:p-8">
+      {notice === "deleted" && (
+        <Feedback tone="success" title="Account deleted">
+          <p>Your UrduGo account and learning history have been removed.</p>
+        </Feedback>
+      )}
       {notice === "signed-out" ? (
         <Feedback tone="success" title="You are signed out">
           <p>Your UrduGo session ended safely.</p>

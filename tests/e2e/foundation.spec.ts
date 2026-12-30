@@ -371,3 +371,55 @@ test("component showcase remains usable", async ({ page }) => {
   await page.getByRole("button", { name: "Keep learning" }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
 });
+
+test("a disposable learner can export and erase only their own account", async ({
+  page,
+  request,
+  baseURL,
+}) => {
+  test.skip(baseURL !== "http://127.0.0.1:3100", "Local Supabase only");
+  test.setTimeout(60000);
+  const health = await request.get("/api/health");
+  expect(health.status()).toBe(200);
+  expect(await health.json()).toEqual({ status: "ok" });
+  const email = `privacy-${crypto.randomUUID()}@urdugo.test`;
+  await page.goto("/sign-in?next=%2Fprofile");
+  await page.getByLabel("Email address").fill(email);
+  await page
+    .getByRole("button", { name: "Email me a sign-in link or code" })
+    .click();
+  await expect(page.getByText("Check your inbox")).toBeVisible();
+  await page
+    .getByLabel("Six-digit code")
+    .fill(await waitForEmailOtp(request, email));
+  await page.getByRole("button", { name: "Verify and continue" }).click();
+  await expect(page).toHaveURL(/\/profile$/);
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download my data" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("urdugo-data.json");
+  const stream = await file.createReadStream();
+  let body = "";
+  stream.setEncoding("utf8");
+  for await (const chunk of stream) body += chunk;
+  expect(JSON.parse(body).identity.email).toBe(email);
+  expect(body).not.toContain("access_token");
+  await file.delete();
+  await page
+    .getByRole("button", { name: "Delete account and learning history" })
+    .click();
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await page
+    .getByRole("button", { name: "Delete account and learning history" })
+    .click();
+  await page.getByLabel(/I understand that my account/).check();
+  await page.getByLabel("Type DELETE MY ACCOUNT").fill("DELETE MY ACCOUNT");
+  await page
+    .getByRole("button", { name: "Permanently delete account" })
+    .click();
+  await expect(
+    page.getByText("Account deleted", { exact: true }),
+  ).toBeVisible();
+  await page.goto("/profile");
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fprofile$/);
+});

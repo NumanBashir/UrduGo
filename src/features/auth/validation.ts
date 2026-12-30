@@ -5,6 +5,7 @@ export const emailSignInSchema = z.object({
     .string()
     .trim()
     .min(1, "Enter your email address.")
+    .max(254)
     .email("Enter a valid email address."),
 });
 
