@@ -216,6 +216,20 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   ).toBeVisible();
   await page.getByRole("button", { name: "Start lesson" }).click();
 
+  await page.setViewportSize({ width: 360, height: 800 });
+  const prompt = page.locator("h1 [data-urdu]");
+  await expect(prompt).toBeVisible();
+  expect(
+    await prompt.evaluate((node) =>
+      parseFloat(getComputedStyle(node).fontSize),
+    ),
+  ).toBeGreaterThanOrEqual(26);
+  expect(
+    await page
+      .locator("main")
+      .evaluate((node) => node.scrollWidth - node.clientWidth),
+  ).toBeLessThanOrEqual(1);
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.getByRole("radio").nth(1).check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.getByText("Not quite", { exact: true })).toBeVisible();

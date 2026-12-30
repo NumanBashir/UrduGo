@@ -6,7 +6,7 @@ import {
   exerciseSchema,
   type ExerciseAnswer,
 } from "@/features/lessons/exercise-contract";
-import { UrduText } from "@/components/typography/urdu-text";
+import { UrduPrompt, UrduText } from "@/components/typography/urdu-text";
 import { Button, Card } from "@/components/ui";
 import { siblings, title, type Catalog, type Row } from "./catalog";
 
@@ -64,7 +64,7 @@ function Question({ data, e }: { data: Catalog; e: Row }) {
         </p>
       )}
       <p className="text-muted">{q.instructions}</p>
-      {q.promptUrdu && <UrduText className="text-3xl">{q.promptUrdu}</UrduText>}
+      {q.promptUrdu && <UrduPrompt text={q.promptUrdu} />}
       <h3 className="text-heading">{q.promptEnglish}</h3>
       {q.normalAudio && (
         <AudioReplay
@@ -74,6 +74,12 @@ function Question({ data, e }: { data: Catalog; e: Row }) {
           transcript={q.normalAudio?.transcript ?? q.promptUrdu ?? ""}
         />
       )}
+      <ExerciseRenderer
+        exercise={q}
+        answer={answer}
+        onChange={setAnswer}
+        showRoman={roman}
+      />
       <label>
         <input
           type="checkbox"
@@ -83,12 +89,6 @@ function Question({ data, e }: { data: Catalog; e: Row }) {
         Show Roman Urdu
       </label>
       {roman && <p>{q.promptRomanUrdu}</p>}
-      <ExerciseRenderer
-        exercise={q}
-        answer={answer}
-        onChange={setAnswer}
-        showRoman={roman}
-      />
       {q.hint && (
         <details>
           <summary>Hint</summary>

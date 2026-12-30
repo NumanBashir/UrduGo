@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { AttemptSnapshot } from "./types";
 import { practiceNames } from "@/features/lessons/practice";
 import Link from "next/link";
-import { UrduText } from "@/components/typography/urdu-text";
+import { UrduPrompt } from "@/components/typography/urdu-text";
 import { Card, Feedback, Icon, Progress } from "@/components/ui";
 import { AudioReplay } from "@/features/lessons/audio-replay";
 import { QuestionForm } from "@/features/lessons/question-form";
@@ -76,12 +76,8 @@ export function LessonSession({
             <p className="text-label text-primary">
               {question.instructions ?? "Choose the best answer."}
             </p>
-            <h1 className="grid gap-3">
-              {promptUrdu ? (
-                <UrduText className="block text-4xl font-bold sm:text-5xl">
-                  {promptUrdu}
-                </UrduText>
-              ) : null}
+            <h1 className="grid grid-cols-1 gap-3">
+              {promptUrdu && <UrduPrompt text={promptUrdu} />}
               {question.promptEnglish ? (
                 <span className="text-heading">{question.promptEnglish}</span>
               ) : null}

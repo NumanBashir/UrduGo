@@ -34,6 +34,11 @@ export function QuestionForm({
   const [showRoman, setShowRoman] = useState(false);
   const [usedRoman, setUsedRoman] = useState(false);
   const [usedHint, setUsedHint] = useState(false);
+  const canReveal =
+    romanSupportAllowed &&
+    question.romanSupportAllowed &&
+    !question.isChallenge;
+  const canHint = !!question.hint && !question.isChallenge;
   const ready = answerIsReady(question, answer);
   return (
     <form
@@ -61,41 +66,51 @@ export function QuestionForm({
           Final challenge — try without hints or Roman Urdu.
         </p>
       )}
-      {romanSupportAllowed && question.romanSupportAllowed && (
-        <div>
-          <Button
-            type="button"
-            variant="ghost"
-            aria-expanded={showRoman}
-            onClick={() => {
-              setShowRoman(!showRoman);
-              setUsedRoman(true);
-            }}
-          >
-            {showRoman ? "Hide Roman Urdu" : "Reveal Roman Urdu"}
-          </Button>
-          {showRoman && <p>{question.promptRomanUrdu}</p>}
-        </div>
-      )}
-      {question.hint && !question.isChallenge && (
-        <div>
-          <Button
-            type="button"
-            variant="ghost"
-            aria-expanded={usedHint}
-            onClick={() => setUsedHint(true)}
-          >
-            Show hint
-          </Button>
-          {usedHint && <p role="status">{question.hint}</p>}
-        </div>
-      )}
       <ExerciseRenderer
         exercise={question}
         answer={answer}
         onChange={setAnswer}
         showRoman={showRoman}
       />
+      {(canReveal || canHint) && (
+        <div className="grid gap-2">
+          <div className="flex flex-wrap justify-center gap-1">
+            {canReveal && (
+              <Button
+                size="sm"
+                variant="ghost"
+                aria-expanded={showRoman}
+                onClick={() => {
+                  setShowRoman(!showRoman);
+                  setUsedRoman(true);
+                }}
+              >
+                {showRoman ? "Hide Roman Urdu" : "Reveal Roman Urdu"}
+              </Button>
+            )}
+            {canHint && (
+              <Button
+                size="sm"
+                variant="ghost"
+                aria-expanded={usedHint}
+                onClick={() => setUsedHint(true)}
+              >
+                Show hint
+              </Button>
+            )}
+          </div>
+          {showRoman && question.promptRomanUrdu && (
+            <p className="text-center" role="status">
+              {question.promptRomanUrdu}
+            </p>
+          )}
+          {usedHint && (
+            <p className="text-center" role="status">
+              {question.hint}
+            </p>
+          )}
+        </div>
+      )}
       <Button type="submit" size="lg" disabled={!ready || pending}>
         {pending ? "Checking…" : "Check answer"}
       </Button>

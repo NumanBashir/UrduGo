@@ -10,7 +10,10 @@ vi.mock("./actions", () => ({
   submitLessonAnswerAction: submit,
   reportContentAction: vi.fn(),
 }));
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  submit.mockReset();
+});
 
 const first = exerciseExamples.find((q) => q.type === "select_missing_word")!;
 const initial: AttemptSnapshot = {
@@ -118,4 +121,35 @@ it("keeps playback for a reviewed recording", () => {
     />,
   );
   expect(screen.getByRole("button", { name: "Play audio" })).toBeVisible();
+});
+
+it("places both help controls after the choices and preserves the selected answer", async () => {
+  const user = userEvent.setup();
+  const question = { ...first, promptUrdu: "ا", promptRomanUrdu: "Alif" };
+  render(
+    <LessonSession
+      initial={{ ...initial, currentQuestion: question }}
+      feedback={false}
+    />,
+  );
+  const options = screen.getAllByRole("radio");
+  const reveal = screen.getByRole("button", { name: "Reveal Roman Urdu" });
+  const hint = screen.getByRole("button", { name: "Show hint" });
+  const check = screen.getByRole("button", { name: "Check answer" });
+  for (const control of [reveal, hint]) {
+    expect(
+      options.at(-1)!.compareDocumentPosition(control) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      control.compareDocumentPosition(check) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  }
+  await user.click(options[0]);
+  await user.click(reveal);
+  expect(screen.getByText("Alif")).toBeVisible();
+  await user.click(hint);
+  expect(screen.getByText(first.hint!)).toBeVisible();
+  expect(options[0]).toBeChecked();
+  expect(submit).not.toHaveBeenCalled();
 });
