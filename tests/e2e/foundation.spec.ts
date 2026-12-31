@@ -48,6 +48,36 @@ async function waitForEmailOtp(request: APIRequestContext, recipient: string) {
   return otp;
 }
 
+// A full navigation can show the server-rendered controls before React attaches.
+// PreferencesProvider applies the text size in its first client effect.
+async function waitForClient(page: Page) {
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-urdu-size",
+    /^(small|medium|large)$/,
+  );
+}
+
+async function submitAndWaitForSave(page: Page, button: string) {
+  const path = new URL(page.url()).pathname;
+  const [response] = await Promise.all([
+    page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname === path &&
+        response.request().method() === "POST" &&
+        Boolean(response.request().headers()["next-action"]),
+      { timeout: 15_000 },
+    ),
+    page.getByRole("button", { name: button, exact: true }).click(),
+  ]);
+  expect(response.status(), button + " server action").toBeLessThan(400);
+}
+
+async function saveOnboardingChoice(page: Page, title: string) {
+  await page.getByText(title, { exact: true }).click();
+  await expect(page.getByRole("radio", { name: title })).toBeChecked();
+  await submitAndWaitForSave(page, "Continue");
+}
+
 async function completeLesson(
   page: Page,
   title: string,
@@ -120,18 +150,15 @@ test("email learner lifecycle is protected and isolated from admin", async ({
   await expect(
     page.getByRole("group", { name: "How familiar are you with Urdu?" }),
   ).toBeVisible();
-  await page.getByText("I know a little Urdu", { exact: true }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
+  await waitForClient(page);
+  await saveOnboardingChoice(page, "I know a little Urdu");
 
   await expect(
     page.getByRole("group", {
       name: "What’s your main reason for learning Urdu?",
     }),
   ).toBeVisible();
-  await page
-    .getByText("Understand family conversations", { exact: true })
-    .click();
-  await page.getByRole("button", { name: "Continue" }).click();
+  await saveOnboardingChoice(page, "Understand family conversations");
 
   // Wait for the saved step before testing navigation away and resumption.
   await expect(
@@ -151,8 +178,8 @@ test("email learner lifecycle is protected and isolated from admin", async ({
       name: "How much Urdu would you like to study each day?",
     }),
   ).toBeVisible();
-  await page.getByText("10 minutes a day", { exact: true }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
+  await waitForClient(page);
+  await saveOnboardingChoice(page, "10 minutes a day");
 
   await expect(
     page.getByRole("heading", {
@@ -351,11 +378,30 @@ test("email learner lifecycle is protected and isolated from admin", async ({
     page.getByRole("heading", { name: "Your progress" }),
   ).toBeVisible();
   await expect(page.getByText(/91 total XP/)).toBeVisible();
+  await waitForClient(page);
   await page.getByLabel("Study time zone").selectOption("Europe/Copenhagen");
-  await page.getByRole("button", { name: "Save time zone" }).click();
+  await expect(page.getByLabel("Study time zone")).toHaveValue(
+    "Europe/Copenhagen",
+  );
+  await submitAndWaitForSave(page, "Save time zone");
+  await expect(page).toHaveURL(
+    (url) =>
+      url.pathname === "/progress" &&
+      url.searchParams.get("notice") === "zone-saved",
+  );
   await expect(page.getByText("Time zone saved.")).toBeVisible();
-  await page.getByRole("button", { name: "Join leaderboard" }).click();
-  await page.getByRole("button", { name: "Leave leaderboard" }).click();
+  await submitAndWaitForSave(page, "Join leaderboard");
+  await expect(page).toHaveURL(
+    (url) =>
+      url.pathname === "/progress" &&
+      url.searchParams.get("notice") === "joined",
+  );
+  await expect(page.getByText("You joined the weekly board.")).toBeVisible();
+  await submitAndWaitForSave(page, "Leave leaderboard");
+  await expect(page).toHaveURL(
+    (url) =>
+      url.pathname === "/progress" && url.searchParams.get("notice") === "left",
+  );
   await expect(page.getByText("You are no longer listed.")).toBeVisible();
   await page.reload();
   await expect(
