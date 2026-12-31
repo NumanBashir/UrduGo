@@ -64,6 +64,8 @@ async function submitAndWaitForSave(page: Page, button: string) {
   await submit.evaluate((element) =>
     element.scrollIntoView({ block: "center", behavior: "instant" }),
   );
+  // Wait for the current page's resources before a redirecting mutation.
+  await page.waitForLoadState("load");
   const path = new URL(page.url()).pathname;
   const [response] = await Promise.all([
     page.waitForResponse(
@@ -76,6 +78,16 @@ async function submitAndWaitForSave(page: Page, button: string) {
     submit.click(),
   ]);
   expect(response.status(), button + " server action").toBeLessThan(400);
+  const redirect = response.headers()["x-action-redirect"];
+  const destination = redirect
+    ? new URL(redirect.split(";")[0], page.url()).pathname
+    : undefined;
+  const finished = await response.finished();
+  expect(finished, button + " response interrupted").toBeNull();
+  if (button !== "Check answer") {
+    expect(destination, button + " did not redirect").toBe(path);
+  }
+  return destination;
 }
 
 async function saveOnboardingChoice(page: Page, title: string) {
@@ -98,12 +110,13 @@ async function completeLesson(
     const choice = page.getByRole("radio").first();
     await choice.check();
     await expect(choice).toBeChecked();
-    await submitAndWaitForSave(page, "Check answer");
+    const destination = await submitAndWaitForSave(page, "Check answer");
 
     if (index < questionCount - 1) {
       await expect(page.getByText("Correct", { exact: true })).toBeVisible();
       await page.getByRole("button", { name: "Continue" }).click();
     } else {
+      expect(destination, title + " final answer").toMatch(/\/complete$/);
       await expect(page).toHaveURL(/\/complete\?attempt=/, { timeout: 15_000 });
     }
   }
