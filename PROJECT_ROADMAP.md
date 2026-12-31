@@ -332,21 +332,27 @@ For every unit in steps 180–194, repeat this micro-cycle:
 212. Review backup success and restore readiness regularly.
 
 - You encounter it throughout the unit in different exercise formats. Eventually, you might memorise that exact sentence without fully understanding how to construct new sentences --> so like make it more variated and more dynamic
-- Performance, it takes some time to load pages
+- Performance, it takes some time to load pages ✅
 - Too long with the entire roadmap and track. Like can we maybe hide it or have a separate page to see the entire timeline or sections
-- If Reviewed recording not available is like this, then dont show it in the units and sections, just fills up the screen
-- Reveal roman urdu and show hint button should be below the answer that the user can choose
-- The question should be more visible, eg. alif was just the question, in section 3, but because it is just a vertical line, it was hard to notice the question
+- If Reviewed recording not available is like this, then dont show it in the units and sections, just fills up the screen ✅
+- Reveal roman urdu and show hint button should be below the answer that the user can choose ✅
+- The question should be more visible, eg. alif was just the question, in section 3, but because it is just a vertical line, it was hard to notice the question ✅
 - Harder options for the answer, dont have east and west as answers, as then the user can maybe just use that as hint for what is correct, rather than actually understanding why the answer is what is correct and understading
 - Where does reporting go to?
-- More interactive responses, like in duolingo, it like notifies, and makes a sound, like better feedback, especially visually
+- More interactive responses, like in duolingo, it like notifies, and makes a sound, like better feedback, especially visually, maybe even animated or something like that
 - Very slow in confirming the answer, should be most fast, also when continuing
 - Where can I find the answer sheet? review.html?
 - Der sker måske for mange ting, det svært at se hvor præcist skal øjnene falde og kigge
 - Can one fast forward? Or like skip certain parts? Can we maybe make my account open all for testing? 
 - Can we make some fake users that I can test on? 
 - Shop for later
-- Mascot NEEDS to be better, looks like a human, should be real animal Markhor
+- Mascot NEEDS to be better, looks like a human, should be real animal Markhor ✅
+- completed tracks can be collapsed
+- Practice logo giver ikke mening
+- Det tager meget lang tid at skifte sider, generelt meget slow i navigation ✅
+- Better font, not something generic, maybe we can even also improve the UI, colors etc.
+- Logo
+- How do I open all the locked paths?
 
 **Phase gate:** The personal product is stable and educationally useful over sustained use.
 
