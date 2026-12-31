@@ -97,7 +97,8 @@ export default async function LessonResultPage({
             </Button>
           </form>
           <Link
-            href="/home"
+            href={`/home?lesson=${lessonId}`}
+            scroll={false}
             className="rounded-control border-border-strong bg-surface hover:border-primary hover:bg-primary-soft text-body inline-flex min-h-14 items-center justify-center gap-2 border px-6 py-3.5 font-semibold"
           >
             Back to path

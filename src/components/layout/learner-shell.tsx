@@ -16,7 +16,7 @@ export function LearnerShell({
   return (
     <PageContainer className="bg-surface-subtle relative flex">
       <aside className="border-border bg-surface hidden w-64 shrink-0 flex-col border-r px-4 py-6 lg:flex">
-        <Wordmark className="mb-8 px-2" />
+        <Wordmark href="/home" className="mb-8 px-2" />
         <nav aria-label="Learner navigation" className="grid gap-2">
           <LearnerNavigation />
         </nav>
@@ -38,7 +38,7 @@ export function LearnerShell({
 
       <div className="min-w-0 flex-1 pb-24 lg:pb-0">
         <header className="border-border bg-surface/95 px-page-x sticky top-0 z-20 flex min-h-16 items-center justify-between border-b backdrop-blur lg:hidden">
-          <Wordmark />
+          <Wordmark href="/home" />
           <form action={signOutAction}>
             <button
               type="submit"

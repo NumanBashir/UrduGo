@@ -101,20 +101,23 @@ it.each([
     expect(dashboard.totalLessons).toBe(4);
     expect(dashboard.currentLesson?.id).toBe(next);
     render(<LearningPath sections={dashboard.sections} />);
-    expect(screen.getByRole("heading")).toHaveAttribute("id", "unit-" + unit);
-    expect(screen.queryByText("Alif")).toBeNull();
+    expect(screen.getAllByRole("button", { name: /^Section / })).toHaveLength(
+      2,
+    );
     const user = userEvent.setup();
-    const toggle = screen.getByRole("button", { name: "Full learning path" });
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await user.click(toggle);
-    await user.click(screen.getByRole("button", { name: /Section 1/ }));
+    const firstSection = screen.getByRole("button", { name: /^Section 1/ });
+    expect(firstSection).toHaveAttribute("aria-expanded", String(unit === "b"));
+    expect(
+      screen.getByRole("button", { name: /^Section .*You’re here/ }),
+    ).toHaveAttribute("aria-expanded", "true");
+    if (unit !== "b") await user.click(firstSection);
     expect(screen.queryByText("Alif")).toBeNull();
     await user.click(screen.getByRole("button", { name: /Letters/ }));
     expect(screen.getByRole("link", { name: /Alif/ })).toHaveAttribute(
       "href",
       "/learn/Alif",
     );
-    await user.click(toggle);
+    await user.click(screen.getByRole("button", { name: /Letters/ }));
     expect(screen.queryByText("Alif")).toBeNull();
     expect(screen.getByRole("link", { current: "step" })).toHaveAttribute(
       "href",
@@ -141,7 +144,7 @@ it("keeps skipped lessons available without increasing the count", async () => {
   expect(path.currentLesson?.id).toBe("Join");
   render(<LearningPath sections={path.sections} />);
   const user = userEvent.setup();
-  for (const name of [/Full learning path/, /Section 1/, /Letters/, /Words/])
+  for (const name of [/^Section 1/, /Letters/, /Words/])
     await user.click(screen.getByRole("button", { name }));
   expect(screen.getAllByRole("link", { name: /Skipped/ })).toHaveLength(2);
 });
@@ -200,7 +203,7 @@ it("keeps parallel tracks separate and offers only the server-approved challenge
   expect(path.tracks[1]).toMatchObject({ slug: "advanced", locked: true });
   render(<LearningPath sections={path.sections} />);
   const user = userEvent.setup();
-  for (const name of [/Full learning path/, /Section 1/, /Words/])
+  for (const name of [/Words/])
     await user.click(screen.getByRole("button", { name }));
   expect(screen.getByRole("link", { name: /Try ahead/ })).toHaveAttribute(
     "href",
@@ -215,10 +218,60 @@ it("keeps a completed track browsable without expanding every unit", async () =>
   render(<LearningPath sections={sections} />);
   expect(screen.queryByRole("link")).toBeNull();
   const user = userEvent.setup();
-  for (const name of [/Full learning path/, /Section 2/, /Pairs/])
+  for (const name of [/^Section 2/, /Pairs/])
     await user.click(screen.getByRole("button", { name }));
   expect(screen.getByRole("link", { name: /Join/ })).toHaveAttribute(
     "href",
     "/learn/Join",
   );
 });
+
+it("jumps back to the active lesson even when its section and unit were collapsed", async () => {
+  setup(["Alif"]);
+  const { sections } = await getLearningDashboard("user");
+  const user = userEvent.setup();
+  render(<LearningPath sections={sections} />);
+  const scroll = vi.fn();
+  const original = HTMLElement.prototype.scrollIntoView;
+  HTMLElement.prototype.scrollIntoView = scroll;
+  try {
+    await user.click(screen.getByRole("button", { name: /Words/ }));
+    await user.click(screen.getByRole("button", { name: /^Section 1/ }));
+    expect(screen.queryByRole("link", { current: "step" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: /Jump to current/ }));
+    await vi.waitFor(() => expect(scroll).toHaveBeenCalled());
+    expect(screen.getByRole("link", { current: "step" })).toHaveFocus();
+  } finally {
+    HTMLElement.prototype.scrollIntoView = original;
+  }
+});
+it.each(["link", "history"])(
+  "opens the earlier lesson on %s return",
+  async (mode) => {
+    setup(["Alif", "Listen", "Read"]);
+    const { sections } = await getLearningDashboard("user");
+    const original = HTMLElement.prototype.scrollIntoView;
+    const previous = history.state;
+    HTMLElement.prototype.scrollIntoView = vi.fn();
+    try {
+      if (mode === "history")
+        history.replaceState({ urduGoLesson: "Alif" }, "");
+      render(
+        <LearningPath
+          sections={sections}
+          returnLesson={mode === "link" ? "Alif" : undefined}
+        />,
+      );
+      await vi.waitFor(() =>
+        expect(screen.getByRole("link", { name: /Alif/ })).toHaveFocus(),
+      );
+      expect(screen.getByRole("link", { current: "step" })).toHaveAttribute(
+        "href",
+        "/learn/Join",
+      );
+    } finally {
+      history.replaceState(previous, "");
+      HTMLElement.prototype.scrollIntoView = original;
+    }
+  },
+);

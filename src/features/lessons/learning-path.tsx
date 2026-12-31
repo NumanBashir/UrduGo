@@ -1,10 +1,15 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
 
 import { UrduText } from "@/components/typography/urdu-text";
-import { Card, Icon, Progress } from "@/components/ui";
+import { Icon } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
 import type { PathLesson, PathSection, PathUnit } from "./types";
@@ -87,6 +92,14 @@ function LessonNode({ lesson }: { lesson: PathLesson }) {
 
   return (
     <Link
+      id={`lesson-${lesson.id}`}
+      onNavigate={() => {
+        // Keep the origin with this history entry, including previously completed units.
+        window.history.replaceState(
+          { ...window.history.state, urduGoLesson: lesson.id },
+          "",
+        );
+      }}
       prefetch={lesson.state === "active" ? undefined : false}
       href={`/learn/${lesson.id}`}
       aria-current={lesson.state === "active" ? "step" : undefined}
@@ -114,132 +127,259 @@ function Lessons({ unit }: { unit: PathUnit }) {
   );
 }
 
-function Expand({
+function subscribeToHistory(update: () => void) {
+  window.addEventListener("popstate", update);
+  return () => window.removeEventListener("popstate", update);
+}
+function historyLesson(): string | undefined {
+  return window.history.state?.urduGoLesson;
+}
+function scrollToLesson(id: string) {
+  const target = document.getElementById("lesson-" + id);
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: "center", behavior: "instant" });
+}
+
+function Disclosure({
   label,
+  open,
+  toggle,
   children,
 }: {
   label: ReactNode;
+  open: boolean;
+  toggle: () => void;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
   return (
-    <div className="grid grid-cols-1">
+    <>
       <button
         type="button"
         aria-expanded={open}
-        onClick={() => setOpen(!open)}
-        className="rounded-control text-primary hover:bg-primary-soft flex min-h-12 items-center justify-between gap-3 px-2 py-3 text-left font-semibold"
+        onClick={toggle}
+        className="rounded-control hover:bg-primary-soft flex min-h-12 w-full items-center justify-between gap-3 p-3 text-left sm:p-4"
       >
-        <span className="min-w-0">{label}</span>
+        <span className="min-w-0 flex-1">{label}</span>
         <Icon
           name="chevron-right"
-          className={cn("shrink-0", open && "rotate-90")}
+          className={cn("text-primary shrink-0", open && "rotate-90")}
         />
       </button>
-      {open && (
-        <div className="border-border grid grid-cols-1 gap-2 border-l pl-3 sm:pl-5">
-          {children}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function UnitLabel({ unit, index }: { unit: PathUnit; index: number }) {
-  return (
-    <>
-      <span className="text-caption text-muted block">
-        Unit {index + 1} ·{" "}
-        {unit.lessons.filter((l) => l.state === "completed").length}/
-        {unit.lessons.length} complete
-      </span>
-      {unit.title}
-      {unit.urduTitle && (
-        <UrduText className="text-muted block text-lg">
-          {unit.urduTitle}
-        </UrduText>
-      )}
+      {open && children}
     </>
   );
 }
 
-export function LearningPath({ sections }: { sections: PathSection[] }) {
-  const active = (unit: PathUnit) =>
-    unit.lessons.some((l) => l.state === "active");
-  const section = sections.find((s) => s.units.some(active));
-  const unit = section?.units.find(active);
+function PathLabel({
+  number,
+  title,
+  urdu,
+  done,
+  total,
+  current,
+}: {
+  number: string;
+  title: string;
+  urdu: string | null;
+  done: number;
+  total: number;
+  current: boolean;
+}) {
+  return (
+    <>
+      <span className="text-caption text-muted flex flex-wrap items-center gap-x-2 gap-y-1">
+        {number}
+        {current && (
+          <span className="bg-primary rounded-pill px-2 py-0.5 text-xs font-bold text-white">
+            You’re here
+          </span>
+        )}
+        <span className="ml-auto inline-flex items-center gap-1">
+          {done === total && total > 0 && (
+            <Icon name="check" size={16} className="text-primary" />
+          )}
+          {done}/{total} complete
+        </span>
+      </span>
+      <span className={cn("mt-1 block font-bold", current && "text-primary")}>
+        {title}
+      </span>
+      {urdu && <UrduText className="text-muted block text-lg">{urdu}</UrduText>}
+    </>
+  );
+}
+
+function locate(
+  sections: PathSection[],
+  matches: (lesson: PathLesson) => boolean,
+) {
+  for (const [i, section] of sections.entries()) {
+    for (const [j, unit] of section.units.entries()) {
+      const lesson = unit.lessons.find(matches);
+      if (lesson)
+        return {
+          section,
+          unit,
+          lesson,
+          sectionNumber: i + 1,
+          unitNumber: j + 1,
+        };
+    }
+  }
+}
+
+export function LearningPath({
+  sections,
+  returnLesson,
+}: {
+  sections: PathSection[];
+  returnLesson?: string;
+}) {
+  const previous = useSyncExternalStore(
+    subscribeToHistory,
+    historyLesson,
+    () => undefined,
+  );
+  const target = previous ?? returnLesson;
+  return (
+    <Timeline key={target ?? "start"} sections={sections} target={target} />
+  );
+}
+
+function Timeline({
+  sections,
+  target,
+}: {
+  sections: PathSection[];
+  target?: string;
+}) {
+  const current = locate(sections, (l) => l.state === "active");
+  const origin = target
+    ? locate(sections, (l) => l.id === target && l.state !== "locked")
+    : undefined;
+  const [expanded, setExpanded] = useState(
+    () =>
+      new Set(
+        [current, origin].flatMap((item) =>
+          item ? [item.section.id, item.unit.id] : [],
+        ),
+      ),
+  );
+  const originId = origin?.lesson.id;
+  useEffect(() => {
+    if (!originId) return;
+    const frame = requestAnimationFrame(() => scrollToLesson(originId));
+    return () => cancelAnimationFrame(frame);
+  }, [originId]);
+
+  function toggle(id: string) {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
   if (!sections.length) return null;
   return (
     <div className="grid grid-cols-1 gap-3">
-      {section && unit && (
-        <Card elevated className="grid grid-cols-1 gap-4">
-          <div>
-            <p className="text-label text-primary">
-              Section {sections.indexOf(section) + 1} · {section.title}
-            </p>
-            {section.urduTitle && (
-              <UrduText className="text-muted block text-lg">
-                {section.urduTitle}
-              </UrduText>
-            )}
-            <h3
-              id={`unit-${unit.id}`}
-              tabIndex={-1}
-              className="text-heading mt-2 scroll-mt-24"
-            >
-              <UnitLabel unit={unit} index={section.units.indexOf(unit)} />
-            </h3>
-          </div>
-          <Progress
-            value={section.completedLessons}
-            max={section.totalLessons}
-            label="Section progress"
-          />
-          <Lessons unit={unit} />
-        </Card>
+      {current && (
+        <button
+          type="button"
+          className="text-primary bg-primary-soft rounded-control inline-flex min-h-12 flex-wrap items-center justify-between gap-2 px-4 py-2 text-left font-semibold"
+          onClick={() => {
+            setExpanded((prev) =>
+              new Set(prev).add(current.section.id).add(current.unit.id),
+            );
+            requestAnimationFrame(() => scrollToLesson(current.lesson.id));
+          }}
+        >
+          <span>Jump to current lesson</span>
+          <span className="inline-flex items-center gap-1 text-sm">
+            Section {current.sectionNumber} · Unit {current.unitNumber}
+            <Icon name="chevron-right" size={16} />
+          </span>
+        </button>
       )}
-      <div className="rounded-card border-border bg-surface border p-2 sm:p-3">
-        <Expand key={unit?.id ?? "overview"} label="Full learning path">
-          {sections.map((s, i) => (
-            <Expand
+      <ol className="grid grid-cols-1 gap-3">
+        {sections.map((s, i) => {
+          const active = s === current?.section;
+          return (
+            <li
               key={s.id}
-              label={
-                <>
-                  <span className="text-caption text-muted block">
-                    Section {i + 1} · {s.completedLessons}/{s.totalLessons}{" "}
-                    complete{s === section ? " · Current" : ""}
-                  </span>
-                  {s.title}
-                  {s.urduTitle && (
-                    <UrduText className="text-muted block text-lg">
-                      {s.urduTitle}
-                    </UrduText>
-                  )}
-                </>
-              }
+              className={cn(
+                "rounded-card bg-surface border",
+                active
+                  ? "border-primary ring-primary shadow-resting ring-1"
+                  : "border-border",
+              )}
             >
-              {s.description && (
-                <p className="text-body text-muted">{s.description}</p>
-              )}
-              {s.units.map((u, j) =>
-                u === unit ? (
-                  <a
-                    key={u.id}
-                    href={`#unit-${u.id}`}
-                    className="text-primary block min-h-12 px-2 py-3 font-semibold underline underline-offset-4"
-                  >
-                    Back to current unit · {j + 1}. {u.title}
-                  </a>
-                ) : (
-                  <Expand key={u.id} label={<UnitLabel unit={u} index={j} />}>
-                    <Lessons unit={u} />
-                  </Expand>
-                ),
-              )}
-            </Expand>
-          ))}
-        </Expand>
-      </div>
+              <Disclosure
+                open={expanded.has(s.id)}
+                toggle={() => toggle(s.id)}
+                label={
+                  <>
+                    <PathLabel
+                      number={`Section ${i + 1}`}
+                      title={s.title}
+                      urdu={s.urduTitle}
+                      done={s.completedLessons}
+                      total={s.totalLessons}
+                      current={active}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="bg-surface-subtle mt-2 block h-1.5 overflow-hidden rounded-full"
+                    >
+                      <span
+                        className="bg-primary block h-full rounded-full"
+                        style={{
+                          width: `${(100 * s.completedLessons) / Math.max(1, s.totalLessons)}%`,
+                        }}
+                      />
+                    </span>
+                  </>
+                }
+              >
+                {s.description && (
+                  <p className="text-muted text-caption px-4 pb-3">
+                    {s.description}
+                  </p>
+                )}
+                <ol className="border-border divide-border grid grid-cols-1 divide-y border-t">
+                  {s.units.map((unit, j) => (
+                    <li key={unit.id}>
+                      <Disclosure
+                        open={expanded.has(unit.id)}
+                        toggle={() => toggle(unit.id)}
+                        label={
+                          <PathLabel
+                            number={`Unit ${j + 1}`}
+                            title={unit.title}
+                            urdu={unit.urduTitle}
+                            done={
+                              unit.lessons.filter(
+                                (l) => l.state === "completed",
+                              ).length
+                            }
+                            total={unit.lessons.length}
+                            current={unit === current?.unit}
+                          />
+                        }
+                      >
+                        <div className="px-3 pb-4 sm:px-4">
+                          <Lessons unit={unit} />
+                        </div>
+                      </Disclosure>
+                    </li>
+                  ))}
+                </ol>
+              </Disclosure>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }

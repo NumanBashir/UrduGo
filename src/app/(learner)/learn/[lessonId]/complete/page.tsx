@@ -109,16 +109,19 @@ export default async function LessonCompletePage({
               Next: {nextLesson.title}
               <Icon name="chevron-right" />
             </Link>
-          ) : (
-            <Link
-              href={`/home?notice=lesson-complete&track=${dashboard.trackSlug}`}
-              className="rounded-control border-primary bg-primary hover:bg-primary-hover text-body inline-flex min-h-14 items-center justify-center gap-2 border px-6 py-3.5 font-semibold text-white"
-            >
-              Return to path
-              <Icon name="home" />
-            </Link>
-          )}
-          <form action={startLessonAction}>
+          ) : null}
+          <Link
+            scroll={false}
+            href={`/home?notice=lesson-complete&lesson=${lessonId}`}
+            className="rounded-control border-primary bg-primary hover:bg-primary-hover text-body inline-flex min-h-14 items-center justify-center gap-2 border px-6 py-3.5 font-semibold text-white"
+          >
+            Return to path
+            <Icon name="home" />
+          </Link>
+          <form
+            className={nextLesson ? "sm:col-span-2" : undefined}
+            action={startLessonAction}
+          >
             <input type="hidden" name="lessonId" value={lessonId} />
             <Button
               type="submit"

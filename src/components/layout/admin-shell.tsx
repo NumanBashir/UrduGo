@@ -36,7 +36,10 @@ export function AdminShell({
   return (
     <PageContainer className="flex bg-neutral-100">
       <aside className="bg-brand-950 hidden w-64 shrink-0 flex-col px-4 py-6 text-white md:flex">
-        <Wordmark className="[&_[data-urdu]]:text-brand-200 mb-8 px-2 text-white" />
+        <Wordmark
+          href="/home"
+          className="[&_[data-urdu]]:text-brand-200 mb-8 px-2 text-white"
+        />
         <p className="text-brand-200 px-4 pb-3 text-xs font-bold tracking-[0.18em] uppercase">
           Administration
         </p>
@@ -83,7 +86,7 @@ export function AdminShell({
       <div className="min-w-0 flex-1">
         <header className="border-border bg-surface px-page-x sticky top-0 z-20 border-b py-3 md:hidden">
           <div className="flex items-center justify-between gap-3">
-            <Wordmark />
+            <Wordmark href="/home" />
             <form action={signOutAction}>
               <button
                 type="submit"

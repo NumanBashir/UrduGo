@@ -32,7 +32,8 @@ export function LessonSession({
       <header className="grid gap-3">
         <div className="flex items-center gap-3">
           <Link
-            href={practice ? "/practice" : "/home"}
+            href={practice ? "/practice" : `/home?lesson=${lessonId}`}
+            scroll={!!practice}
             aria-label={
               practice
                 ? "Pause and return to practice"

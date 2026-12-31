@@ -24,13 +24,21 @@ function LearnerNavLink({
   compact?: boolean;
 }) {
   const pathname = usePathname();
+  const lesson =
+    item.href === "/home" &&
+    pathname.match(/^\/learn\/([^/]+)(?:\/(session|result|complete))?$/);
   const active =
     item.href === pathname ||
     (item.href === "/progress" && pathname.startsWith("/progress/")) ||
     (item.href === "/home" && pathname.startsWith("/learn/"));
   return (
     <Link
-      href={item.href}
+      href={
+        lesson
+          ? `/home?lesson=${lesson[1]}${lesson[2] === "complete" ? "&notice=lesson-complete" : ""}`
+          : item.href
+      }
+      scroll={!lesson}
       aria-current={active ? "page" : undefined}
       className={cn(
         "rounded-control ease-standard min-h-touch flex items-center gap-3 font-semibold transition duration-[var(--motion-duration-fast)]",

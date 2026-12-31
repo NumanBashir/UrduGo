@@ -333,7 +333,7 @@ For every unit in steps 180–194, repeat this micro-cycle:
 
 - You encounter it throughout the unit in different exercise formats. Eventually, you might memorise that exact sentence without fully understanding how to construct new sentences --> so like make it more variated and more dynamic
 - ✅ Performance, it takes some time to load pages
-- ✅ Too long with the entire roadmap and track. Like can we maybe hide it or have a separate page to see the entire timeline or sections
+- ✅ Show every section in order, highlight the current section and unit, and collapse inactive lessons.
 - ✅ If Reviewed recording not available is like this, then dont show it in the units and sections, just fills up the screen 
 - ✅ Reveal roman urdu and show hint button should be below the answer that the user can choose
 - ✅ The question should be more visible, eg. alif was just the question, in section 3, but because it is just a vertical line, it was hard to notice the question
@@ -360,8 +360,8 @@ For every unit in steps 180–194, repeat this micro-cycle:
     - ✅ They should also have more variated questions, not just mcq. Now I haven’t done the other boss battles, maybe it is only the beginning that is like this
 - What is difference between checkpoint and boss battle? In terms of learning?
 - Have similar answers and something that seems a liked, making the choice harder to choose
-- When navigating back, you always end up in the top of the screen, should return you to where you clicked in on
-- Clicking the home button, should redirect to /home not root /
+- ✅ When navigating back, you always end up in the top of the screen, should return you to where you clicked in on
+- ✅ Clicking the home button, should redirect to /home not root /
 - ✅ Have to scroll way too far down
 - ✅ Hide Roman Urdu and hints on alphabet questions that test letter names and sounds.
 - Der hvor der står urdu på urdu, i button skriv urdu go på urdu

@@ -3,10 +3,16 @@ import Link from "next/link";
 import { UrduText } from "@/components/typography/urdu-text";
 import { cn } from "@/lib/cn";
 
-export function Wordmark({ className }: { className?: string }) {
+export function Wordmark({
+  className,
+  href = "/",
+}: {
+  className?: string;
+  href?: "/" | "/home";
+}) {
   return (
     <Link
-      href="/"
+      href={href}
       aria-label="UrduGo home"
       className={cn(
         "rounded-control min-h-touch inline-flex items-center gap-2 font-bold tracking-tight",

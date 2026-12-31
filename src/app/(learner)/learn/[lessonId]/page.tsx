@@ -30,7 +30,8 @@ export default async function LessonIntroPage({
   return (
     <div className="mx-auto grid max-w-3xl gap-6">
       <Link
-        href="/home"
+        href={`/home?lesson=${lessonId}`}
+        scroll={false}
         className="text-label text-primary inline-flex min-h-11 w-fit items-center gap-2"
       >
         <Icon name="arrow-left" />

@@ -14,7 +14,7 @@ import { LearningPath } from "@/features/lessons/learning-path";
 export default async function LearnerHomePage({
   searchParams,
 }: {
-  searchParams: Promise<{ notice?: string; track?: string }>;
+  searchParams: Promise<{ notice?: string; track?: string; lesson?: string }>;
 }) {
   const viewer = await requireViewer("/home");
   if (!viewer.onboardingCompletedAt) redirect("/onboarding");
@@ -22,7 +22,10 @@ export default async function LearnerHomePage({
   const params = await searchParams;
   const [rewards, dashboard] = await Promise.all([
     getRewards(),
-    getLearningDashboard(viewer.id, { track: params.track }),
+    getLearningDashboard(viewer.id, {
+      track: params.track,
+      lesson: params.lesson,
+    }),
   ]);
   const seconds =
     rewards?.seconds ??
@@ -142,7 +145,15 @@ export default async function LearnerHomePage({
             Learn from letters to stories
           </h2>
         </div>
-        <LearningPath key={dashboard.trackSlug} sections={dashboard.sections} />
+        <LearningPath
+          key={dashboard.trackSlug}
+          sections={dashboard.sections}
+          returnLesson={
+            params.notice === "lesson-complete"
+              ? (dashboard.currentLesson?.id ?? params.lesson)
+              : params.lesson
+          }
+        />
       </section>
 
       <section

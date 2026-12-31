@@ -282,11 +282,27 @@ test("email learner lifecycle is protected and isolated from admin", async ({
     page.getByText("Boss cleared — Joining Letters is now unlocked."),
   ).toBeVisible();
 
-  await page.goto("/home");
+  await page.getByRole("link", { name: "Return to path" }).click();
   await expect(page.getByText("90 XP", { exact: true })).toBeVisible();
+  const nextStep = page.getByRole("link", {
+    name: /Up next.*Joining Preview/i,
+  });
+  await expect(nextStep).toBeInViewport();
+  await expect(nextStep).toBeFocused();
   await expect(
-    page.getByRole("link", { name: /Up next.*Joining Preview/i }),
-  ).toBeVisible();
+    page.getByRole("button", { name: /^Section 1 / }),
+  ).toHaveAttribute("aria-expanded", "false");
+  await expect(
+    page.getByRole("button", { name: /^Section 2 .*You’re here/ }),
+  ).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("link", { name: "UrduGo home" })).toHaveAttribute(
+    "href",
+    "/home",
+  );
+  await nextStep.click();
+  await page.getByRole("link", { name: "Back to path" }).click();
+  await expect(nextStep).toBeInViewport();
+  await expect(nextStep).toBeFocused();
 
   await page.goto("/stories");
   await expect(
