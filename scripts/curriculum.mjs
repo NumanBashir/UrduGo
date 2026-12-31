@@ -105,12 +105,17 @@ const pages = drafts.map(({ section }, i) => {
      (l) => `<details><summary>${escapeText(l.title)}</summary>
  <p>${escapeText(l.objective)}</p>
  ${l.story?.segments.map(line).join("") ?? ""}
- ${l.exercises
+ ${(l.assessment
+   ? l.assessment.exerciseSlugs.map((slug) =>
+       l.exercises.find((q) => q.slug === slug),
+     )
+   : l.exercises
+ )
    .map(
      (
        q,
      ) => `<article>${q.config.variantGroup ? "<strong>Rotating question " + escapeText(q.config.variantGroup) + "</strong><br>" : ""}${escapeText(q.instructions)}${line(q.prompt)}
- <b lang="ur" dir="rtl">${escapeText(q.config.sentenceTemplate ?? q.config.tokens?.join(" · "))}</b>
+ <b lang="ur" dir="rtl">${escapeText(q.config.passageUrdu ?? q.config.sentenceTemplate ?? q.config.tokens?.join(" · "))}</b>
  ${q.pairs ? q.pairs.map((p) => line({ urdu: p.left, english: p.right })).join("") : q.answers.map((a) => `<div class="answer">${a.correct ? "✓" : ""}${line(a)}</div>`).join("")}
  ${escapeText(q.acceptedAnswers?.join(", "))}</article>`,
    )

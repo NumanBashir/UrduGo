@@ -1,0 +1,383 @@
+{
+  "alphabet": [
+    ["Match each symbol or word.", "ا|Alif", "ب|Bay", "آم|mango"],
+    ["Type the first letter of باد (wind).", "ب"],
+    [
+      "Type the first and last letters of ادب (respect), without a space.",
+      "اب"
+    ],
+    ["Abba brought water. Start with Abba.", "ابا پانی لائے"],
+    [
+      "Match the words to their meanings.",
+      "پانی|water",
+      "باپ|father",
+      "آم|mango"
+    ],
+    ["Type the last letter of کتاب (book).", "ب"],
+    ["Type the first letter of انار (pomegranate).", "ا"],
+    ["Build the word for mango, starting with Alif madd.", "آم"],
+    ["Father brought water. Use baap first.", "باپ پانی لائے"],
+    [
+      "Read the new line. What did Abba bring?",
+      "ابا پانی لائے۔",
+      "water",
+      "a mango",
+      "a book"
+    ]
+  ],
+  "meet-the-urdu-alphabet": [
+    ["Match the letters to their names.", "چ|che", "ج|jeem", "خ|khe"],
+    ["Type the first letter of باغ (garden).", "ب"],
+    ["Type the last letter of دودھ (milk), just the final character.", "ھ"],
+    [
+      "Which sound starts both words?",
+      "ٹھیک، ٹھنڈا",
+      "ṭh (ٹھ)",
+      "th (تھ)",
+      "kh (کھ)"
+    ],
+    ["Match each beginning to its sound.", "پھ|ph", "بھ|bh", "کھ|kh"],
+    ["Type the first letter of ٹوپی (hat).", "ٹ"],
+    ["Type the last letter of سورج (sun).", "ج"],
+    ["Type the middle letter of قلم (pen).", "ل"],
+    ["Type the first two letters of چھت (roof).", "چھ"],
+    ["Type the first and last letters of روشنی (light), without a space.", "ری"]
+  ],
+  "letters-in-detail": [
+    [
+      "Match each form of be to its position.",
+      "بـ|initial",
+      "ـبـ|middle",
+      "ـب|final"
+    ],
+    ["Type the letter shared by the starts of بادل and بہار.", "ب"],
+    ["Type the first letter of چاند (moon).", "چ"],
+    [
+      "How many words begin with the retroflex letter ḍāl (ڈ)?",
+      "ڈاک، دل، ڈبہ",
+      "Two",
+      "One",
+      "Three"
+    ],
+    ["Match the marked words.", "گُل|flower", "گِل|clay", "پُل|bridge"],
+    ["Type the middle letter in خبر (news).", "ب"],
+    ["Type the first and last letters of جہاز (plane) without a space.", "جز"],
+    ["Type the letter immediately after د in دنیا (world).", "ن"],
+    ["Type the two letters in بَس (bus), leaving out the vowel mark.", "بس"],
+    ["Type the first and last letters of چراغ (lamp), without a space.", "چغ"]
+  ],
+  "reading-foundations": [
+    ["Match the signs.", "دائیں|right", "بائیں|left", "سیدھا|straight ahead"],
+    ["Write the Urdu word for home (ghar).", "گھر"],
+    ["The school is near.", "اسکول قریب ہے"],
+    ["The market is closed.", "بازار بند ہے"],
+    ["Match the similar words.", "نام|name", "ناک|nose", "کان|ear"],
+    ["Write the Urdu word for outside (baahar).", "باہر"],
+    ["Who is inside?", "اندر کون ہے"],
+    ["The school is open.", "اسکول کھلا ہے"],
+    ["The market is far away.", "بازار دور ہے"],
+    [
+      "Read the sign. Which place is open?",
+      "اسکول بند ہے۔ بازار کھلا ہے۔",
+      "the market",
+      "the school",
+      "both places"
+    ]
+  ],
+  "people-and-everyday-objects": [
+    ["Match the classroom items.", "قلم|pen", "کاغذ|paper", "بستہ|schoolbag"],
+    ["Write the word for table (mez).", "میز"],
+    ["This blue book.", "یہ نیلی کتاب"],
+    ["The pen is on the chair.", "قلم کرسی پر ہے"],
+    ["Match the family members.", "امی|mother", "بھائی|brother", "بہن|sister"],
+    ["Write the Urdu word for book (kitaab).", "کتاب"],
+    ["My brother is at home. Start with my brother.", "میرا بھائی گھر پر ہے"],
+    ["The blue cup is on the table.", "نیلا کپ میز پر ہے"],
+    ["That black pen.", "وہ کالا قلم"],
+    [
+      "Where is the schoolbag?",
+      "کتاب میز پر ہے۔ بستہ کرسی پر ہے۔",
+      "on the chair",
+      "on the table",
+      "at school"
+    ]
+  ],
+  "greetings-and-introductions": [
+    [
+      "Match the polite expressions.",
+      "آئیے|please come",
+      "بیٹھیے|please sit",
+      "لیجیے|please take"
+    ],
+    ["Write the Urdu word for name (naam).", "نام"],
+    ["I am from Multan. Start with I.", "میں ملتان سے ہوں"],
+    ["This is Sara.", "یہ سارا ہے"],
+    ["Match the roles.", "استاد|teacher", "دوست|friend", "ڈاکٹر|doctor"],
+    ["Write the Urdu word for water (paani).", "پانی"],
+    ["My name is Ahmed.", "میرا نام احمد ہے"],
+    ["We are from Lahore.", "ہم لاہور سے ہیں"],
+    ["Please come here. Start with here.", "یہاں آئیے"],
+    [
+      "Who is from Karachi?",
+      "احمد لاہور سے ہے۔ علی کراچی سے ہے۔",
+      "Ali",
+      "Ahmed",
+      "both"
+    ]
+  ],
+  "actions-and-simple-sentences": [
+    ["Match the times.", "ابھی|right now", "صبح|morning", "شام|evening"],
+    ["Write the word for today (aaj).", "آج"],
+    ["Ali is going.", "علی جا رہا ہے"],
+    ["Sara is coming.", "سارا آ رہی ہے"],
+    ["Match the responses.", "ہاں|yes", "نہیں|no", "شاید|perhaps"],
+    ["Write the Urdu word for no (nahin).", "نہیں"],
+    ["The children are sleeping.", "بچے سو رہے ہیں"],
+    ["Is Ali playing? Start with kya.", "کیا علی کھیل رہا ہے"],
+    ["Sara reads a book. Start with Sara.", "سارا کتاب پڑھتی ہے"],
+    [
+      "Who is asleep?",
+      "علی کھیل رہا ہے۔ سارا سو رہی ہے۔",
+      "Sara",
+      "Ali",
+      "both"
+    ]
+  ],
+  "everyday-conversation": [
+    ["Match the travel words.", "بس|bus", "اڈہ|station", "ٹکٹ|ticket"],
+    ["Write the Urdu word for salt (namak).", "نمک"],
+    ["I want a ticket.", "مجھے ٹکٹ چاہیے"],
+    ["From the market to the school.", "بازار سے اسکول تک"],
+    ["Match the food words.", "روٹی|flatbread", "چاول|rice", "سبزی|vegetables"],
+    ["Write the word for price (qeemat).", "قیمت"],
+    ["I want vegetables.", "مجھے سبزی چاہیے"],
+    ["Give me water.", "پانی دیں"],
+    ["Meet on Monday at two? Start with Monday.", "پیر کو دو بجے ملیں"],
+    [
+      "When will we meet?",
+      "جمعے کو نہیں، پیر کو ملیں گے۔",
+      "Monday",
+      "Friday",
+      "both days"
+    ]
+  ],
+  "independent-reading-and-listening": [
+    ["Match the weather words.", "بارش|rain", "بادل|clouds", "دھوپ|sunshine"],
+    ["Write the word for message (paighaam).", "پیغام"],
+    ["Listen to the message again. Start with again.", "دوبارہ پیغام سنیں"],
+    ["The market is open today. Start with market.", "بازار آج کھلا ہے"],
+    ["Match the sequence.", "پہلے|first", "پھر|then", "آخر میں|finally"],
+    ["Write the word for rain (baarish).", "بارش"],
+    ["Not today but on Friday.", "آج نہیں بلکہ جمعہ کو"],
+    [
+      "There is a chance of rain in the evening. Begin with evening.",
+      "شام کو بارش کا امکان ہے"
+    ],
+    ["Call me again. Start with again.", "دوبارہ مجھے فون کریں"],
+    [
+      "Which action comes first?",
+      "پہلے مجھے فون کریں، پھر پیغام سنیں۔",
+      "call me",
+      "listen to the message",
+      "read the message"
+    ]
+  ],
+  "intermediate-urdu": [
+    ["Match the connectors.", "کیونکہ|because", "لیکن|but", "ورنہ|otherwise"],
+    ["Write the word for letter (khat).", "خط"],
+    ["Sara wrote a letter.", "سارا نے خط لکھا"],
+    ["Ali read a book.", "علی نے کتاب پڑھی"],
+    [
+      "Match the clauses.",
+      "جس نے کہا|the one who said",
+      "جو آیا|the one who came",
+      "جب میں آیا|when I came"
+    ],
+    ["Write the word for bread (roti).", "روٹی"],
+    ["We drank water.", "ہم نے پانی پیا"],
+    [
+      "If it rains, we will go home. Begin with if.",
+      "اگر بارش ہوئی تو ہم گھر جائیں گے"
+    ],
+    [
+      "We stopped because it was raining. Start with we stopped.",
+      "ہم رک گئے کیونکہ بارش ہو رہی تھی"
+    ],
+    [
+      "Why did they stop?",
+      "وقت تھا لیکن راستہ بند تھا، اس لیے ہم رک گئے۔",
+      "the road was closed",
+      "they had no time",
+      "the bus had left"
+    ]
+  ],
+  "advanced-and-specialised-urdu": [
+    [
+      "Match the reporting terms.",
+      "تصدیق|confirmation",
+      "تردید|denial",
+      "ذرائع|sources"
+    ],
+    ["Write the word for evidence (saboot).", "ثبوت"],
+    [
+      "According to the report, research is ongoing.",
+      "رپورٹ کے مطابق تحقیق جاری ہے"
+    ],
+    [
+      "Like the moon, like a flower. Put the moon first.",
+      "چاند کی طرح پھول کی طرح"
+    ],
+    [
+      "Match the literary terms.",
+      "تشبیہ|simile",
+      "استعارہ|metaphor",
+      "خاموشی|silence"
+    ],
+    ["Write the word for argument (daleel).", "دلیل"],
+    [
+      "According to sources, the decision is final.",
+      "ذرائع کے مطابق فیصلہ حتمی ہے"
+    ],
+    ["More evidence is needed.", "مزید ثبوت کی ضرورت ہے"],
+    [
+      "For now, the discussion continues. Begin with for now.",
+      "فی الحال بحث جاری ہے"
+    ],
+    [
+      "How certain is the report?",
+      "پل کل کھلنے کا امکان ہے، لیکن حکام نے تصدیق نہیں کی۔",
+      "possible but unconfirmed",
+      "confirmed by officials",
+      "officially denied"
+    ]
+  ],
+  "conversation": [
+    ["Match the directions.", "دائیں|right", "بائیں|left", "سیدھا|straight"],
+    ["Write the word for bank (bank).", "بینک"],
+    ["Turn left here. Begin with here.", "یہاں بائیں مڑیں"],
+    ["Ahmed is busy today. Start with Ahmed.", "احمد آج مصروف ہے"],
+    [
+      "Match the scheduling words.",
+      "مصروف|busy",
+      "فارغ|free",
+      "ملاقات|meeting"
+    ],
+    ["Write the word for route (raasta).", "راستہ"],
+    ["Where is the market? Begin with the market.", "بازار کہاں ہے"],
+    ["I am free tomorrow. Start with I.", "میں کل فارغ ہوں"],
+    [
+      "Please turn right near the school. Start with school.",
+      "اسکول کے پاس دائیں مڑیں"
+    ],
+    [
+      "When can Sara meet?",
+      "سارا کل مصروف ہے لیکن آج دو بجے فارغ ہے۔",
+      "today at two",
+      "tomorrow at two",
+      "neither day"
+    ]
+  ],
+  "reading-and-stories": [
+    ["Match the objects.", "چابی|key", "دروازہ|door", "گھڑی|clock"],
+    ["Write the word for table (mez).", "میز"],
+    ["Behind the chair.", "کرسی کے پیچھے"],
+    ["The key is on the table.", "چابی میز پر ہے"],
+    [
+      "Match the time expressions.",
+      "وقت پر|on time",
+      "دیر سے|late",
+      "پانچ منٹ پہلے|five minutes earlier"
+    ],
+    ["Write the word for passenger (musaafir).", "مسافر"],
+    ["The last train arrived on time.", "آخری ریل وقت پر آئی"],
+    ["The passenger arrived late.", "مسافر دیر سے پہنچا"],
+    ["The key was in front of the door.", "چابی دروازے کے سامنے تھی"],
+    [
+      "Where was the key found?",
+      "سارا نے کرسی کے نیچے دیکھا۔ چابی میز کے پیچھے تھی۔",
+      "behind the table",
+      "under the chair",
+      "beside the door"
+    ]
+  ],
+  "formal-urdu": [
+    ["Match the terms.", "اجلاس|meeting", "درخواست|request", "تجویز|proposal"],
+    ["Write the word for reply (jawaab).", "جواب"],
+    ["Kindly grant permission.", "براہ کرم اجازت دیجیے"],
+    [
+      "The meeting was postponed today. Start with today.",
+      "آج اجلاس ملتوی ہوا"
+    ],
+    [
+      "Match the administrative words.",
+      "اجازت|permission",
+      "منظوری|approval",
+      "فیصلہ|decision"
+    ],
+    ["Write the word for date (taareekh).", "تاریخ"],
+    ["Please state the date of the meeting.", "اجلاس کی تاریخ بتائیے"],
+    ["The request was approved.", "درخواست منظور کی گئی"],
+    ["The request was considered.", "درخواست پر غور کیا گیا"],
+    [
+      "What was postponed?",
+      "درخواست منظور کی گئی لیکن اجلاس ملتوی ہوا۔",
+      "the meeting",
+      "the approval",
+      "the request"
+    ]
+  ],
+  "islamic-urdu": [
+    [
+      "Match the places and objects.",
+      "مسجد|mosque",
+      "صحن|courtyard",
+      "قالین|carpet"
+    ],
+    ["Write the word for guest (mehman).", "مہمان"],
+    ["At the door of the mosque.", "مسجد کے دروازے پر"],
+    ["Near the mosque.", "مسجد کے پاس"],
+    [
+      "Match the words.",
+      "افطار|breaking the fast",
+      "دعوت|invitation",
+      "کھجوریں|dates (fruit)"
+    ],
+    ["Write the word for door (darwaaza).", "دروازہ"],
+    ["The guests are in the courtyard.", "مہمان صحن میں ہیں"],
+    ["We met near the door.", "ہم دروازے کے پاس ملے"],
+    [
+      "Come to our house in the evening. Start with evening.",
+      "شام کو ہمارے گھر آئیے"
+    ],
+    [
+      "Where did they meet first?",
+      "ہم پہلے صحن میں ملے، پھر مسجد کے باہر گئے۔",
+      "in the courtyard",
+      "outside the mosque",
+      "beside the door"
+    ]
+  ],
+  "academic-urdu": [
+    [
+      "Match the research terms.",
+      "سوال|question",
+      "طریقہ|method",
+      "نمونہ|sample"
+    ],
+    ["Write the word for research (tahqeeq).", "تحقیق"],
+    ["The purpose of research.", "تحقیق کا مقصد"],
+    ["The sample is small.", "نمونہ چھوٹا ہے"],
+    ["Match the terms.", "حدود|limitations", "ثبوت|evidence", "نتیجہ|result"],
+    ["Write the word for question (sawaal).", "سوال"],
+    ["We collected information.", "ہم نے معلومات جمع کیں"],
+    ["A clear difference between two schools.", "دو اسکولوں میں واضح فرق"],
+    ["We compared the data.", "ہم نے اعداد و شمار کا موازنہ کیا"],
+    [
+      "Why be cautious?",
+      "فرق واضح تھا، لیکن نمونہ چھوٹا تھا۔",
+      "the sample was small",
+      "there was no difference",
+      "no data were collected"
+    ]
+  ]
+}

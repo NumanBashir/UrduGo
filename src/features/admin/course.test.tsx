@@ -1,8 +1,16 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
-import { sectionImportSchema } from "../curriculum/import-schema";
-import { build } from "../../../curriculum/build";
+import {
+  exerciseImportSchema,
+  sectionImportSchema,
+} from "../curriculum/import-schema";
+import bank from "../../../curriculum/assessment-items.json";
+import {
+  assessmentAdditions,
+  assessmentOrder,
+  build,
+} from "../../../curriculum/build";
 import { createRow, fields, type Catalog } from "./catalog";
 import { planImport } from "./import";
 import { Preview } from "./preview";
@@ -149,4 +157,56 @@ it("prevents rotation in graded assessments", () => {
   expect(boss.kind).toBe("boss");
   boss.exercises[0].config.variantGroup = "skip";
   expect(sectionImportSchema.safeParse(copy).success).toBe(false);
+});
+
+it("keeps all 32 tests solvable and mixes new tasks into the original order", () => {
+  expect(Object.keys(bank)).toHaveLength(16);
+  for (const section of Object.keys(bank)) {
+    for (const kind of ["checkpoint", "boss"] as const) {
+      const checkpoint = kind === "checkpoint";
+      const start =
+        section === "alphabet"
+          ? checkpoint
+            ? 2
+            : 3
+          : (section === "meet-the-urdu-alphabet" ? 10 : 8) +
+            (checkpoint ? 0 : 2);
+      const extra = assessmentAdditions(section, kind, start, 1, "reading");
+      expect(extra).toHaveLength(kind === "boss" ? 6 : 4);
+      const old = Array.from({ length: start }, (_, i) => String(i));
+      const order = assessmentOrder(
+        old,
+        extra.map((q) => q.slug),
+      );
+      expect(order.filter((x) => old.includes(x))).toEqual(old);
+      expect(new Set(order).size).toBe(start + extra.length);
+      expect(order.at(-1)).toBe(extra.at(-1)?.slug);
+      expect(extra[0].pairs).toHaveLength(3);
+      expect(extra.some((q) => q.type === "type_short_answer")).toBe(true);
+      for (const item of extra) {
+        const q = exerciseImportSchema.parse(item);
+        const correct = q.answers.filter((a) => a.correct);
+        expect(correct).toHaveLength(1);
+        const answer = correct[0].urdu ?? "";
+        if (q.type === "type_short_answer") {
+          for (const letter of answer)
+            expect(q.config.keyboard).toContain(letter);
+        } else if (q.type === "arrange_sentence") {
+          expect(q.config.tokens).not.toEqual(answer.split(" "));
+          expect([...(q.config.tokens ?? [])].sort()).toEqual(
+            answer.split(" ").sort(),
+          );
+          expect(source).not.toContain(answer + "/");
+        } else if (q.pairs) {
+          expect(new Set(q.pairs.map((p) => p.left)).size).toBe(3);
+          expect(new Set(q.pairs.map((p) => p.right)).size).toBe(3);
+        } else {
+          expect(
+            q.type === "passage_comprehension" && q.config.passageUrdu,
+          ).toBeTruthy();
+          expect(new Set(q.answers.map((a) => a.english)).size).toBe(3);
+        }
+      }
+    }
+  }
 });

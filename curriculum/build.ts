@@ -1,3 +1,4 @@
+import bank from "./assessment-items.json" with { type: "json" };
 import { createHash } from "node:crypto";
 import type {
   LessonImport,
@@ -81,6 +82,104 @@ function mix<T>(items: T[], seed: string) {
     .sort((a, b) => a.rank.localeCompare(b.rank))
     .map((x) => x.item);
 }
+type AssessmentKind = "checkpoint" | "boss";
+type Skill = Lesson["skills"][number]["area"];
+
+// The pilot uses the same item bank as the generated sections. Existing exercise
+// slugs and answers are immutable so past attempts retain their original meaning.
+export function assessmentAdditions(
+  section: string,
+  kind: AssessmentKind,
+  start: number,
+  difficulty: number,
+  skillArea: Skill,
+): Exercise[] {
+  const rows = bank[section as keyof typeof bank];
+  if (rows?.length !== 10)
+    throw Error("Missing assessment items for " + section);
+  const added = kind === "checkpoint" ? rows.slice(0, 4) : rows.slice(4);
+  return added.map(([english, answer, ...options], i): Exercise => {
+    const base = {
+      slug: "apply-" + i,
+      order: start + i,
+      difficulty,
+      prompt: { english },
+    };
+    const seed = section + "-" + kind + i;
+    if (i === 0) {
+      const pairs = [answer, ...options].map((pair) => {
+        const [left, right] = pair.split("|");
+        if (!left || !right) throw Error(pair);
+        return { left, right };
+      });
+      return {
+        ...base,
+        type: "match_urdu_english",
+        pairs,
+        config: { skillArea, pairCount: pairs.length },
+        answers: pairs.map((pair, order) => ({
+          english: pair.right,
+          order,
+          correct: order === 0,
+        })),
+      };
+    }
+    if (options.length) {
+      return {
+        ...base,
+        type: "passage_comprehension",
+        config: { skillArea, passageUrdu: answer },
+        answers: mix(options, seed).map((text, order) => ({
+          english: text,
+          order,
+          correct: text === options[0],
+        })),
+      };
+    }
+    const words = answer.split(" ");
+    const answers = [{ order: 0, correct: true, urdu: answer }];
+    if (words.length > 1) {
+      const tokens = mix(words, seed);
+      if (tokens.join(" ") === answer) tokens.push(tokens.shift()!);
+      return {
+        ...base,
+        type: "arrange_sentence",
+        instructions: "Put the Urdu words in order.",
+        config: { skillArea, tokens },
+        answers,
+      };
+    }
+    // Include every required key plus lookalikes. Never present them in answer order.
+    const keys = [
+      ...new Set(answer + "ابتپٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنںوہھءیے"),
+    ];
+    const keyboard = mix(
+      keys.slice(0, Math.max(9, new Set(answer).size + 4)),
+      seed,
+    );
+    return {
+      ...base,
+      type: "type_short_answer",
+      instructions: "Use the Urdu keys below.",
+      config: { skillArea, inputMode: "urdu", keyboard },
+      answers,
+    };
+  });
+}
+
+export function assessmentOrder(existing: string[], extra: string[]) {
+  // Space the application tasks throughout the test, ending on a fresh prompt.
+  const result = [...existing];
+  extra.forEach((slug, i) =>
+    result.splice(
+      Math.ceil(((i + 1) * existing.length) / extra.length) + i,
+      0,
+      slug,
+    ),
+  );
+  return result;
+}
+
 type Recording = { normalAudioMediaSlug: string; slowAudioMediaSlug: string };
 export function build(
   source: string,
@@ -503,12 +602,24 @@ export function build(
               true,
             ),
           );
+          const extra = assessmentAdditions(
+            slug(title),
+            kind,
+            qs.length,
+            difficulty,
+            skill,
+          );
+          const exerciseSlugs = assessmentOrder(
+            qs.map((q) => q.slug),
+            extra.map((q) => q.slug),
+          );
           const l = lesson(
             title + " · " + kind,
             "Recall material from every unit in " + title + ".",
-            qs,
+            [...qs, ...extra],
             kind,
           );
+          l.estimatedMinutes = kind === "boss" ? 9 : 7;
           l.assessment = {
             slug: sectionSlug + "-" + kind,
             title: l.title,
@@ -518,9 +629,13 @@ export function build(
             failureGuidance:
               "Review the items you missed in " + title + " and try again.",
             coverage: [
-              { area: skill, minimumQuestions: qs.length, weight: 100 },
+              {
+                area: skill,
+                minimumQuestions: exerciseSlugs.length,
+                weight: 100,
+              },
             ],
-            exerciseSlugs: qs.map((q) => q.slug),
+            exerciseSlugs,
           };
         }
       }

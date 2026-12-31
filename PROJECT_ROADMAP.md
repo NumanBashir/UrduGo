@@ -332,11 +332,11 @@ For every unit in steps 180–194, repeat this micro-cycle:
 212. Review backup success and restore readiness regularly.
 
 - You encounter it throughout the unit in different exercise formats. Eventually, you might memorise that exact sentence without fully understanding how to construct new sentences --> so like make it more variated and more dynamic
-- Performance, it takes some time to load pages ✅
+- ✅ Performance, it takes some time to load pages
 - Too long with the entire roadmap and track. Like can we maybe hide it or have a separate page to see the entire timeline or sections
-- If Reviewed recording not available is like this, then dont show it in the units and sections, just fills up the screen ✅
-- Reveal roman urdu and show hint button should be below the answer that the user can choose ✅
-- The question should be more visible, eg. alif was just the question, in section 3, but because it is just a vertical line, it was hard to notice the question ✅
+- ✅ If Reviewed recording not available is like this, then dont show it in the units and sections, just fills up the screen 
+- ✅ Reveal roman urdu and show hint button should be below the answer that the user can choose
+- ✅ The question should be more visible, eg. alif was just the question, in section 3, but because it is just a vertical line, it was hard to notice the question
 - Harder options for the answer, dont have east and west as answers, as then the user can maybe just use that as hint for what is correct, rather than actually understanding why the answer is what is correct and understading
 - Where does reporting go to?
 - More interactive responses, like in duolingo, it like notifies, and makes a sound, like better feedback, especially visually, maybe even animated or something like that
@@ -346,13 +346,30 @@ For every unit in steps 180–194, repeat this micro-cycle:
 - Can one fast forward? Or like skip certain parts? Can we maybe make my account open all for testing? 
 - Can we make some fake users that I can test on? 
 - Shop for later
-- Mascot NEEDS to be better, looks like a human, should be real animal Markhor ✅
+- ✅ Mascot NEEDS to be better, looks like a human, should be real animal Markhor
 - completed tracks can be collapsed
 - Practice logo giver ikke mening
-- Det tager meget lang tid at skifte sider, generelt meget slow i navigation ✅
+- ✅ Det tager meget lang tid at skifte sider, generelt meget slow i navigation
 - Better font, not something generic, maybe we can even also improve the UI, colors etc.
 - Logo
 - How do I open all the locked paths?
+- Confusing with baRi he
+- this give away the answer ![alt text](<01.18 =.png>)
+- give boss battle a speciel red color or something to make it look harder, not because it has to be, but just giving it a little boss battle vibe 
+- ✅ Checkpoint and boss battle should have more questions and test more. Should be a little harder, still same learning points, but the scope or question can/should be somewhat outside what have been learned in the other units so something new that the user has not ben seen. Eg. Other words sentences
+    - ✅ They should also have more variated questions, not just mcq. Now I haven’t done the other boss battles, maybe it is only the beginning that is like this
+- What is difference between checkpoint and boss battle? In terms of learning?
+- Have similar answers and something that seems a liked, making the choice harder to choose
+- When navigating back, you always end up in the top of the screen, should return you to where you clicked in on
+- Clicking the home button, should redirect to /home not root /
+- Have to scroll way too far down
+- Der hvor der står urdu på urdu, i button skriv urdu go på urdu
+- Er section 1 og 2 bare test fra før? 
+- Hailstones is unnatural?
+- Zara for little? Er det ikke chota? Som om det er unnatural oversættelser
+- Der var en boss battle hvor man ikke fik svaret om det var korrekt eller forkert på det sidste spørgsmål den hoppede direkte til final screen
+- 
+
 
 **Phase gate:** The personal product is stable and educationally useful over sustained use.
 

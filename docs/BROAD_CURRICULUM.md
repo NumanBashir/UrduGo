@@ -49,3 +49,11 @@ The last two positions in Use it each contain one new example and one familiar a
 4. Only then import approved numbered batches through Admin, starting with First shapes. Verify the backup revision, stage visibility for the intended branch only, review the release diff, publish and check Home with a learner. Confirm prior pilot progress remains. Continue the editorial cycle above. Never reset a hosted database to load a course.
 
 For Phase 17 record the unit, what you tried, expected and actual behaviour, and whether it blocked learning. Include the device and approximate wait for slow pages.
+
+## Checkpoints and boss battles
+
+Each checkpoint adds four tasks and each boss adds six. The pilot has 6 and 9 questions. Later sections have 12 and 14, or 14 and 16 for Meet the Urdu Alphabet. Learners match sets of three, type with Urdu keys, build new phrases and interpret short texts. The first alphabet sections focus on recognising letters in unfamiliar words.
+
+Edit `curriculum/assessment-items.json` in section order. Rows 1–4 belong to the checkpoint and 5–10 to the boss. Start each set with three Urdu|meaning pairs. A single answer word creates a typing task, a phrase creates a word bank, and a passage followed by three choices uses the first as its key before shuffling. Run `npm run curriculum` for the course review. The original pilot lives in the database.
+
+For a copy of the original 32-assessment release only, run `node --experimental-strip-types scripts/assessment-upgrade.mjs snapshot.json > candidate.json` with a raw catalog snapshot. This generates a local review candidate including the pilot. It preserves existing exercise IDs, lives and pass marks and rejects an already expanded snapshot. Keep both files outside Git.
