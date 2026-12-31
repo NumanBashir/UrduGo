@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { createClient } from "@supabase/supabase-js";
 import { render, screen, cleanup } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
@@ -100,15 +101,27 @@ it.each([
     expect(dashboard.totalLessons).toBe(4);
     expect(dashboard.currentLesson?.id).toBe(next);
     render(<LearningPath sections={dashboard.sections} />);
-    expect(screen.getByRole("link", { name: /Jump to/ })).toHaveAttribute(
+    expect(screen.getByRole("heading")).toHaveAttribute("id", "unit-" + unit);
+    expect(screen.queryByText("Alif")).toBeNull();
+    const user = userEvent.setup();
+    const toggle = screen.getByRole("button", { name: "Full learning path" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await user.click(toggle);
+    await user.click(screen.getByRole("button", { name: /Section 1/ }));
+    expect(screen.queryByText("Alif")).toBeNull();
+    await user.click(screen.getByRole("button", { name: /Letters/ }));
+    expect(screen.getByRole("link", { name: /Alif/ })).toHaveAttribute(
       "href",
-      "#unit-" + unit,
+      "/learn/Alif",
     );
+    await user.click(toggle);
+    expect(screen.queryByText("Alif")).toBeNull();
     expect(screen.getByRole("link", { current: "step" })).toHaveAttribute(
       "href",
       "/learn/" + next,
     );
-    expect(screen.getByText("الفاظ")).toHaveAttribute("dir", "rtl");
+    if (unit === "b")
+      expect(screen.getByText("الفاظ")).toHaveAttribute("dir", "rtl");
     expect(screen.queryByText("Draft")).toBeNull();
   },
 );
@@ -127,6 +140,9 @@ it("keeps skipped lessons available without increasing the count", async () => {
   expect(path.completedLessons).toBe(1);
   expect(path.currentLesson?.id).toBe("Join");
   render(<LearningPath sections={path.sections} />);
+  const user = userEvent.setup();
+  for (const name of [/Full learning path/, /Section 1/, /Letters/, /Words/])
+    await user.click(screen.getByRole("button", { name }));
   expect(screen.getAllByRole("link", { name: /Skipped/ })).toHaveLength(2);
 });
 
@@ -183,9 +199,26 @@ it("keeps parallel tracks separate and offers only the server-approved challenge
   const path = await getLearningDashboard("user");
   expect(path.tracks[1]).toMatchObject({ slug: "advanced", locked: true });
   render(<LearningPath sections={path.sections} />);
+  const user = userEvent.setup();
+  for (const name of [/Full learning path/, /Section 1/, /Words/])
+    await user.click(screen.getByRole("button", { name }));
   expect(screen.getByRole("link", { name: /Try ahead/ })).toHaveAttribute(
     "href",
     "/learn/Read",
   );
   expect(screen.queryByRole("link", { name: /Join/ })).toBeNull();
+});
+
+it("keeps a completed track browsable without expanding every unit", async () => {
+  setup(["Alif", "Listen", "Read", "Join"]);
+  const { sections } = await getLearningDashboard("user");
+  render(<LearningPath sections={sections} />);
+  expect(screen.queryByRole("link")).toBeNull();
+  const user = userEvent.setup();
+  for (const name of [/Full learning path/, /Section 2/, /Pairs/])
+    await user.click(screen.getByRole("button", { name }));
+  expect(screen.getByRole("link", { name: /Join/ })).toHaveAttribute(
+    "href",
+    "/learn/Join",
+  );
 });

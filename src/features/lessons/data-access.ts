@@ -1,7 +1,7 @@
 import "server-only";
 
 import { practiceMode } from "./practice";
-import { exerciseSchema } from "./exercise-contract";
+import { exerciseSchema, isLetterQuestion } from "./exercise-contract";
 import { cache } from "react";
 import { z } from "zod";
 
@@ -374,6 +374,12 @@ export async function getAttemptSnapshot(attemptId: string) {
   const snapshot = attemptSnapshotSchema.parse(data) satisfies AttemptSnapshot;
   const question = snapshot.currentQuestion;
   if (question) {
+    if (isLetterQuestion(question)) {
+      question.romanSupportAllowed = false;
+      question.promptRomanUrdu = null;
+      question.hint = null;
+      delete question.config.hint;
+    }
     // Private reviewed media needs a short-lived server-issued URL.
     const media = [
       question.normalAudio,

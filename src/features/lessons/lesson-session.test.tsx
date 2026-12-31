@@ -125,7 +125,7 @@ it("keeps playback for a reviewed recording", () => {
 
 it("places both help controls after the choices and preserves the selected answer", async () => {
   const user = userEvent.setup();
-  const question = { ...first, promptUrdu: "ا", promptRomanUrdu: "Alif" };
+  const question = { ...first, promptUrdu: "کتاب", promptRomanUrdu: "kitaab" };
   render(
     <LessonSession
       initial={{ ...initial, currentQuestion: question }}
@@ -147,9 +147,37 @@ it("places both help controls after the choices and preserves the selected answe
   }
   await user.click(options[0]);
   await user.click(reveal);
-  expect(screen.getByText("Alif")).toBeVisible();
+  expect(
+    screen.getByText("kitaab", { selector: "p[role=status]" }),
+  ).toBeVisible();
   await user.click(hint);
   expect(screen.getByText(first.hint!)).toBeVisible();
   expect(options[0]).toBeChecked();
   expect(submit).not.toHaveBeenCalled();
+});
+
+it.each([
+  "match_urdu_english",
+  "match_urdu_roman",
+  "identify_letter_sound",
+] as const)("keeps alphabet answers out of %s help", (type) => {
+  const question = {
+    ...first,
+    type,
+    promptUrdu: "ط",
+    promptRomanUrdu: "toe",
+    hint: "toe · t",
+    leftItems: [],
+    rightItems: [],
+  };
+  render(
+    <LessonSession
+      initial={{ ...initial, currentQuestion: question }}
+      feedback={false}
+    />,
+  );
+  expect(
+    screen.queryByRole("button", { name: /Roman Urdu|Show hint/ }),
+  ).toBeNull();
+  expect(screen.getByRole("button", { name: "Check answer" })).toBeVisible();
 });

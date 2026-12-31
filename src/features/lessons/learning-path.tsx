@@ -1,10 +1,13 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 
 import { UrduText } from "@/components/typography/urdu-text";
 import { Card, Icon, Progress } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
-import type { PathLesson, PathSection } from "./types";
+import type { PathLesson, PathSection, PathUnit } from "./types";
 
 const kindLabels: Record<PathLesson["kind"], string> = {
   standard: "Lesson",
@@ -99,94 +102,144 @@ function LessonNode({ lesson }: { lesson: PathLesson }) {
   );
 }
 
-export function LearningPath({ sections }: { sections: PathSection[] }) {
-  const current = sections
-    .flatMap((section, index) =>
-      section.units.map((unit, position) => ({
-        unit,
-        sectionNumber: index + 1,
-        unitNumber: position + 1,
-      })),
-    )
-    .find(({ unit }) =>
-      unit.lessons.some((lesson) => lesson.state === "active"),
-    );
+function Lessons({ unit }: { unit: PathUnit }) {
   return (
-    <div className="grid grid-cols-1 gap-8">
-      {current && (
-        <a
-          href={`#unit-${current.unit.id}`}
-          className="text-primary text-label flex min-h-11 items-center gap-2 underline underline-offset-4"
-        >
-          Jump to section {current.sectionNumber}, unit {current.unitNumber} ·{" "}
-          {current.unit.title}
-        </a>
-      )}
-      {sections.map((section, sectionIndex) => (
-        <Card
-          key={section.id}
-          elevated={current?.sectionNumber === sectionIndex + 1}
-          className="grid grid-cols-1 gap-5 [contain-intrinsic-height:auto_1100px] [content-visibility:auto]"
-        >
-          <div className="grid gap-2">
-            <p className="text-label text-primary">
-              Section {sectionIndex + 1}
-            </p>
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h2 className="text-heading">{section.title}</h2>
-                {section.urduTitle ? (
-                  <UrduText className="text-muted mt-1 block text-xl">
-                    {section.urduTitle}
-                  </UrduText>
-                ) : null}
-              </div>
-              <span className="rounded-pill bg-primary-soft text-primary px-3 py-1 text-sm font-bold">
-                {section.completedLessons}/{section.totalLessons} complete
-              </span>
-            </div>
-            {section.description ? (
-              <p className="text-body text-muted max-w-2xl">
-                {section.description}
-              </p>
-            ) : null}
-            <Progress
-              value={section.completedLessons}
-              max={section.totalLessons}
-              label={`${section.title} progress`}
-            />
-          </div>
-
-          {section.units.map((unit, index) => (
-            <section key={unit.id} aria-labelledby={`unit-${unit.id}`}>
-              <h3
-                id={`unit-${unit.id}`}
-                tabIndex={-1}
-                className="text-label mb-3 scroll-mt-24"
-              >
-                <span className="text-caption text-muted block">
-                  Unit {index + 1} ·{" "}
-                  {unit.lessons.filter((l) => l.state === "completed").length}/
-                  {unit.lessons.length} complete
-                </span>
-                {unit.title}
-                {unit.urduTitle && (
-                  <UrduText className="text-muted block text-lg">
-                    {unit.urduTitle}
-                  </UrduText>
-                )}
-              </h3>
-              <div className="relative grid gap-3 before:absolute before:top-10 before:bottom-10 before:left-10 before:-z-0 before:w-0.5 before:bg-[var(--border-subtle)] sm:before:left-11">
-                {unit.lessons.map((lesson) => (
-                  <div key={lesson.id} className="relative z-10">
-                    <LessonNode lesson={lesson} />
-                  </div>
-                ))}
-              </div>
-            </section>
-          ))}
-        </Card>
+    <div className="relative grid grid-cols-1 gap-3 before:absolute before:top-10 before:bottom-10 before:left-10 before:w-0.5 before:bg-[var(--border-subtle)] sm:before:left-11">
+      {unit.lessons.map((lesson) => (
+        <div key={lesson.id} className="relative z-10">
+          <LessonNode lesson={lesson} />
+        </div>
       ))}
+    </div>
+  );
+}
+
+function Expand({
+  label,
+  children,
+}: {
+  label: ReactNode;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="grid grid-cols-1">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className="rounded-control text-primary hover:bg-primary-soft flex min-h-12 items-center justify-between gap-3 px-2 py-3 text-left font-semibold"
+      >
+        <span className="min-w-0">{label}</span>
+        <Icon
+          name="chevron-right"
+          className={cn("shrink-0", open && "rotate-90")}
+        />
+      </button>
+      {open && (
+        <div className="border-border grid grid-cols-1 gap-2 border-l pl-3 sm:pl-5">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function UnitLabel({ unit, index }: { unit: PathUnit; index: number }) {
+  return (
+    <>
+      <span className="text-caption text-muted block">
+        Unit {index + 1} ·{" "}
+        {unit.lessons.filter((l) => l.state === "completed").length}/
+        {unit.lessons.length} complete
+      </span>
+      {unit.title}
+      {unit.urduTitle && (
+        <UrduText className="text-muted block text-lg">
+          {unit.urduTitle}
+        </UrduText>
+      )}
+    </>
+  );
+}
+
+export function LearningPath({ sections }: { sections: PathSection[] }) {
+  const active = (unit: PathUnit) =>
+    unit.lessons.some((l) => l.state === "active");
+  const section = sections.find((s) => s.units.some(active));
+  const unit = section?.units.find(active);
+  if (!sections.length) return null;
+  return (
+    <div className="grid grid-cols-1 gap-3">
+      {section && unit && (
+        <Card elevated className="grid grid-cols-1 gap-4">
+          <div>
+            <p className="text-label text-primary">
+              Section {sections.indexOf(section) + 1} · {section.title}
+            </p>
+            {section.urduTitle && (
+              <UrduText className="text-muted block text-lg">
+                {section.urduTitle}
+              </UrduText>
+            )}
+            <h3
+              id={`unit-${unit.id}`}
+              tabIndex={-1}
+              className="text-heading mt-2 scroll-mt-24"
+            >
+              <UnitLabel unit={unit} index={section.units.indexOf(unit)} />
+            </h3>
+          </div>
+          <Progress
+            value={section.completedLessons}
+            max={section.totalLessons}
+            label="Section progress"
+          />
+          <Lessons unit={unit} />
+        </Card>
+      )}
+      <div className="rounded-card border-border bg-surface border p-2 sm:p-3">
+        <Expand key={unit?.id ?? "overview"} label="Full learning path">
+          {sections.map((s, i) => (
+            <Expand
+              key={s.id}
+              label={
+                <>
+                  <span className="text-caption text-muted block">
+                    Section {i + 1} · {s.completedLessons}/{s.totalLessons}{" "}
+                    complete{s === section ? " · Current" : ""}
+                  </span>
+                  {s.title}
+                  {s.urduTitle && (
+                    <UrduText className="text-muted block text-lg">
+                      {s.urduTitle}
+                    </UrduText>
+                  )}
+                </>
+              }
+            >
+              {s.description && (
+                <p className="text-body text-muted">{s.description}</p>
+              )}
+              {s.units.map((u, j) =>
+                u === unit ? (
+                  <a
+                    key={u.id}
+                    href={`#unit-${u.id}`}
+                    className="text-primary block min-h-12 px-2 py-3 font-semibold underline underline-offset-4"
+                  >
+                    Back to current unit · {j + 1}. {u.title}
+                  </a>
+                ) : (
+                  <Expand key={u.id} label={<UnitLabel unit={u} index={j} />}>
+                    <Lessons unit={u} />
+                  </Expand>
+                ),
+              )}
+            </Expand>
+          ))}
+        </Expand>
+      </div>
     </div>
   );
 }

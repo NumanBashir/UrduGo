@@ -38,7 +38,7 @@ export default async function LearnerHomePage({
     .find((lesson) => lesson.state === "challenge");
 
   return (
-    <div className="grid grid-cols-1 gap-8 [overflow-wrap:anywhere]">
+    <div className="grid grid-cols-1 gap-5 [overflow-wrap:anywhere]">
       {params.notice === "admin-required" ? (
         <Feedback tone="warning" title="Learner access only">
           <p>Your account does not have the database-admin role.</p>
@@ -58,30 +58,38 @@ export default async function LearnerHomePage({
       ) : null}
 
       {dashboard.tracks.length > 1 && (
-        <nav aria-label="Learning tracks" className="flex flex-wrap gap-3">
-          {dashboard.tracks.map((track) => (
-            <Link
-              key={track.slug}
-              href={`/home?track=${track.slug}`}
-              aria-current={
-                track.slug === dashboard.trackSlug ? "page" : undefined
-              }
-              className="rounded-control border-border text-primary aria-[current=page]:bg-primary border px-4 py-3 font-semibold aria-[current=page]:text-white"
-            >
-              {track.title}
-              {track.locked ? " · Locked" : track.started ? " · Started" : ""}
-            </Link>
-          ))}
-        </nav>
+        <details key={dashboard.trackSlug} className="text-primary">
+          <summary className="min-h-11 cursor-pointer py-2 font-semibold">
+            {dashboard.trackTitle} · Switch track
+          </summary>
+          <nav aria-label="Learning tracks" className="flex flex-wrap gap-3">
+            {dashboard.tracks.map((track) => (
+              <Link
+                key={track.slug}
+                href={`/home?track=${track.slug}`}
+                aria-current={
+                  track.slug === dashboard.trackSlug ? "page" : undefined
+                }
+                className="rounded-control border-border text-primary aria-[current=page]:bg-primary border px-4 py-3 font-semibold aria-[current=page]:text-white"
+              >
+                {track.title}
+                {track.locked ? " · Locked" : track.started ? " · Started" : ""}
+              </Link>
+            ))}
+          </nav>
+        </details>
       )}
       <section className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
         <div className="grid gap-3">
-          <p className="text-label text-primary tracking-[0.18em] uppercase">
-            {dashboard.trackTitle}
-          </p>
-          <h1 className="text-title tracking-tight">
-            Welcome, {viewer.displayName}
-          </h1>
+          {dashboard.tracks.length <= 1 && (
+            <p className="text-label text-primary">{dashboard.trackTitle}</p>
+          )}
+          <div className="flex items-center justify-between gap-2">
+            <h1 className="text-title tracking-tight">
+              Welcome, {viewer.displayName}
+            </h1>
+            <Markhor state="welcome" size="sm" className="shrink-0 md:hidden" />
+          </div>
           <p className="text-body-lg text-muted max-w-2xl">
             {dashboard.currentLesson
               ? `Continue with ${dashboard.currentLesson.title}. You have ${dashboard.currentLesson.lives} lives for this attempt.`
@@ -117,12 +125,29 @@ export default async function LearnerHomePage({
             </Link>
           )}
         </div>
-        <Markhor state="welcome" size="md" className="mx-auto" />
+        <Markhor
+          state="welcome"
+          size="md"
+          className="mx-auto hidden md:block"
+        />
+      </section>
+
+      <section
+        aria-labelledby="learning-path-heading"
+        className="grid grid-cols-1 gap-4"
+      >
+        <div>
+          <p className="text-label text-primary">Your path</p>
+          <h2 id="learning-path-heading" className="text-heading">
+            Learn from letters to stories
+          </h2>
+        </div>
+        <LearningPath key={dashboard.trackSlug} sections={dashboard.sections} />
       </section>
 
       <section
         aria-label="Learning summary"
-        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid grid-cols-2 gap-3 lg:grid-cols-4"
       >
         <Card>
           <p className="text-caption text-muted">Total XP</p>
@@ -186,19 +211,6 @@ export default async function LearnerHomePage({
           </Link>
         )}
       </Card>
-
-      <section
-        aria-labelledby="learning-path-heading"
-        className="grid grid-cols-1 gap-4"
-      >
-        <div>
-          <p className="text-label text-primary">Your path</p>
-          <h2 id="learning-path-heading" className="text-heading">
-            Learn from letters to stories
-          </h2>
-        </div>
-        <LearningPath sections={dashboard.sections} />
-      </section>
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card id="practice">

@@ -333,7 +333,7 @@ For every unit in steps 180–194, repeat this micro-cycle:
 
 - You encounter it throughout the unit in different exercise formats. Eventually, you might memorise that exact sentence without fully understanding how to construct new sentences --> so like make it more variated and more dynamic
 - ✅ Performance, it takes some time to load pages
-- Too long with the entire roadmap and track. Like can we maybe hide it or have a separate page to see the entire timeline or sections
+- ✅ Too long with the entire roadmap and track. Like can we maybe hide it or have a separate page to see the entire timeline or sections
 - ✅ If Reviewed recording not available is like this, then dont show it in the units and sections, just fills up the screen 
 - ✅ Reveal roman urdu and show hint button should be below the answer that the user can choose
 - ✅ The question should be more visible, eg. alif was just the question, in section 3, but because it is just a vertical line, it was hard to notice the question
@@ -347,7 +347,7 @@ For every unit in steps 180–194, repeat this micro-cycle:
 - Can we make some fake users that I can test on? 
 - Shop for later
 - ✅ Mascot NEEDS to be better, looks like a human, should be real animal Markhor
-- completed tracks can be collapsed
+- ✅ completed tracks can be collapsed
 - Practice logo giver ikke mening
 - ✅ Det tager meget lang tid at skifte sider, generelt meget slow i navigation
 - Better font, not something generic, maybe we can even also improve the UI, colors etc.
@@ -362,7 +362,8 @@ For every unit in steps 180–194, repeat this micro-cycle:
 - Have similar answers and something that seems a liked, making the choice harder to choose
 - When navigating back, you always end up in the top of the screen, should return you to where you clicked in on
 - Clicking the home button, should redirect to /home not root /
-- Have to scroll way too far down
+- ✅ Have to scroll way too far down
+- ✅ Hide Roman Urdu and hints on alphabet questions that test letter names and sounds.
 - Der hvor der står urdu på urdu, i button skriv urdu go på urdu
 - Er section 1 og 2 bare test fra før? 
 - Hailstones is unnatural?

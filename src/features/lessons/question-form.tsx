@@ -3,7 +3,11 @@
 import { startTransition, useActionState, useState } from "react";
 import { Button } from "@/components/ui";
 import { submitLessonAnswerAction } from "./actions";
-import { answerIsReady, type ExerciseAnswer } from "./exercise-contract";
+import {
+  answerIsReady,
+  isLetterQuestion,
+  type ExerciseAnswer,
+} from "./exercise-contract";
 import { ExerciseRenderer } from "./exercise-renderer";
 import type { AttemptQuestion, AttemptSnapshot } from "./types";
 
@@ -34,11 +38,10 @@ export function QuestionForm({
   const [showRoman, setShowRoman] = useState(false);
   const [usedRoman, setUsedRoman] = useState(false);
   const [usedHint, setUsedHint] = useState(false);
+  const allowHelp = !question.isChallenge && !isLetterQuestion(question);
   const canReveal =
-    romanSupportAllowed &&
-    question.romanSupportAllowed &&
-    !question.isChallenge;
-  const canHint = !!question.hint && !question.isChallenge;
+    romanSupportAllowed && question.romanSupportAllowed && allowHelp;
+  const canHint = !!question.hint && allowHelp;
   const ready = answerIsReady(question, answer);
   return (
     <form

@@ -65,6 +65,17 @@ export const exerciseSchema = z.object({
     .nullable()
     .transform((v) => v ?? []),
 });
+// Published alphabet lessons also use generic matching questions. In these
+// prompts the transliteration is the answer, even when support is enabled.
+export function isLetterQuestion(question: Exercise) {
+  return (
+    question.type === "identify_letter_sound" ||
+    question.instructions === "Choose the letter name and sound." ||
+    (question.type.startsWith("match_") &&
+      /^\p{Script=Arabic}\p{M}*$/u.test(question.promptUrdu?.trim() ?? ""))
+  );
+}
+
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type ExerciseAnswer =
   { optionId: string } | { text: string } | { pairs: Record<string, string> };
