@@ -58,6 +58,12 @@ async function waitForClient(page: Page) {
 }
 
 async function submitAndWaitForSave(page: Page, button: string) {
+  const submit = page.getByRole("button", { name: button, exact: true });
+  await expect(submit).toBeEnabled();
+  // Keep the submit target clear of the fixed mobile navigation during layout changes.
+  await submit.evaluate((element) =>
+    element.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
   const path = new URL(page.url()).pathname;
   const [response] = await Promise.all([
     page.waitForResponse(
@@ -67,7 +73,7 @@ async function submitAndWaitForSave(page: Page, button: string) {
         Boolean(response.request().headers()["next-action"]),
       { timeout: 15_000 },
     ),
-    page.getByRole("button", { name: button, exact: true }).click(),
+    submit.click(),
   ]);
   expect(response.status(), button + " server action").toBeLessThan(400);
 }
@@ -89,17 +95,16 @@ async function completeLesson(
   await page.getByRole("button", { name: "Start lesson" }).click();
 
   for (let index = 0; index < questionCount; index += 1) {
-    await page.getByRole("radio").first().check();
+    const choice = page.getByRole("radio").first();
+    await choice.check();
+    await expect(choice).toBeChecked();
+    await submitAndWaitForSave(page, "Check answer");
 
     if (index < questionCount - 1) {
-      await page.getByRole("button", { name: "Check answer" }).click();
       await expect(page.getByText("Correct", { exact: true })).toBeVisible();
       await page.getByRole("button", { name: "Continue" }).click();
     } else {
-      await Promise.all([
-        page.waitForURL(/\/complete\?attempt=/, { timeout: 15_000 }),
-        page.getByRole("button", { name: "Check answer" }).click(),
-      ]);
+      await expect(page).toHaveURL(/\/complete\?attempt=/, { timeout: 15_000 });
     }
   }
 
