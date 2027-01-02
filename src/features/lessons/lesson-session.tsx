@@ -23,8 +23,12 @@ export function LessonSession({
   const practice = snapshot.practiceMode;
   const question = snapshot.currentQuestion;
   if (!question) return null;
-  const promptUrdu =
-    question.promptUrdu || (!question.normalAudio && question.transcript);
+  // The transcript can repeat the English prompt when there is no recording.
+  const english = question.promptEnglish?.trim();
+  const fallback =
+    question.promptUrdu?.trim() ||
+    (!question.normalAudio && question.transcript?.trim());
+  const prompt = fallback !== english ? fallback : null;
   const showFeedback = feedbackVisible && snapshot.lastFeedback;
 
   return (
@@ -78,9 +82,18 @@ export function LessonSession({
               {question.instructions ?? "Choose the best answer."}
             </p>
             <h1 className="grid grid-cols-1 gap-3">
-              {promptUrdu && <UrduPrompt text={promptUrdu} />}
-              {question.promptEnglish ? (
-                <span className="text-heading">{question.promptEnglish}</span>
+              {prompt &&
+                (/^[^\p{L}]*\p{Script=Arabic}/u.test(prompt) ? (
+                  <UrduPrompt text={prompt} />
+                ) : (
+                  <span dir="auto" className="text-heading text-start">
+                    {prompt}
+                  </span>
+                ))}
+              {english ? (
+                <span lang="en" dir="ltr" className="text-heading text-left">
+                  {english}
+                </span>
               ) : null}
             </h1>
           </div>

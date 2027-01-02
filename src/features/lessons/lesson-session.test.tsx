@@ -181,3 +181,24 @@ it.each([
   ).toBeNull();
   expect(screen.getByRole("button", { name: "Check answer" })).toBeVisible();
 });
+
+it("shows an English matching prompt once, left to right, when the transcript repeats it", () => {
+  const text = "Match each letter to its name and sound.";
+  const question = {
+    ...first,
+    type: "match_urdu_english" as const,
+    promptUrdu: null,
+    promptEnglish: text,
+    transcript: text,
+  };
+  render(
+    <LessonSession
+      initial={{ ...initial, currentQuestion: question }}
+      feedback={false}
+    />,
+  );
+  expect(screen.getByText(text)).toHaveAttribute("dir", "ltr");
+  expect(
+    screen.getByRole("heading", { level: 1 }).querySelector("[data-urdu]"),
+  ).toBeNull();
+});

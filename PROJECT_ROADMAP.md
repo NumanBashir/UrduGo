@@ -354,7 +354,7 @@ For every unit in steps 180–194, repeat this micro-cycle:
 - Logo
 - How do I open all the locked paths?
 - Confusing with baRi he
-- this give away the answer ![alt text](<01.18 =.png>)
+- ✅ this give away the answer ![alt text](<01.18 =.png>)
 - give boss battle a speciel red color or something to make it look harder, not because it has to be, but just giving it a little boss battle vibe 
 - ✅ Checkpoint and boss battle should have more questions and test more. Should be a little harder, still same learning points, but the scope or question can/should be somewhat outside what have been learned in the other units so something new that the user has not ben seen. Eg. Other words sentences
     - ✅ They should also have more variated questions, not just mcq. Now I haven’t done the other boss battles, maybe it is only the beginning that is like this
@@ -369,7 +369,11 @@ For every unit in steps 180–194, repeat this micro-cycle:
 - Hailstones is unnatural?
 - Zara for little? Er det ikke chota? Som om det er unnatural oversættelser
 - Der var en boss battle hvor man ikke fik svaret om det var korrekt eller forkert på det sidste spørgsmål den hoppede direkte til final screen
-- 
+- Create more stories and reading, use from the website that I used to read from before, then look through all (or most of them) rank them from easy to hard 
+- ✅ Run failed in pipeline on GitHub 
+- Boss battle skal være lidt mere randomised spørgsmål, det er de samme hver gang 
+
+
 
 
 **Phase gate:** The personal product is stable and educationally useful over sustained use.
